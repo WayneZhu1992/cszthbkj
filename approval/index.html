@@ -103,11 +103,51 @@
   .decision legend span{color:var(--red);margin-right:5px}
   .decision label{display:flex;align-items:center;gap:7px;cursor:pointer}
   .dialog-actions{justify-content:flex-end;gap:8px;padding:14px 22px 22px}
-  .failure{margin-top:18px;border:1px solid #f3c9c4;background:#fff5f4;border-radius:5px;padding:12px;display:flex;gap:10px}
-  .failure .icon{color:var(--red);margin-top:2px}
-  .failure h3{color:var(--red);font-size:15px;margin:0 0 5px}
-  .failure p{margin:3px 0;color:#613e3a;font-size:13px;line-height:1.65}
-  .failure .reference{color:#78534c}
+  .progress-stage{padding:22px 22px 24px}
+  .progress-lead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .progress-lead strong{color:#344fdc;font-variant-numeric:tabular-nums}
+  .progress-track{appearance:none;display:block;width:100%;height:8px;margin:12px 0 15px;border:0;border-radius:6px;background:#ebeffa;overflow:hidden}
+  .progress-track::-webkit-progress-bar{background:#ebeffa;border-radius:6px}
+  .progress-track::-webkit-progress-value{background:var(--blue);border-radius:6px;transition:width .2s ease}
+  .progress-track::-moz-progress-bar{background:var(--blue);border-radius:6px}
+  .progress-current,.progress-counter{margin:0;font-size:13px;color:var(--muted)}
+  .progress-current{overflow-wrap:anywhere;min-height:19px}
+  .progress-counter{margin-top:10px}
+  .progress-note{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  dialog[data-stage=progress] .dialog-actions{display:none}
+  .spinner{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rotate .75s linear infinite}
+  @keyframes rotate{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.spinner{animation:none}.progress-track::-webkit-progress-value{transition:none}}
+  dialog[data-stage=result]{width:min(860px,calc(100% - 28px));overflow:hidden}
+  dialog[data-stage=result] #approval-form{display:flex;flex-direction:column;max-height:calc(100dvh - 112px)}
+  .result-stage{padding:16px 22px 0;min-height:0;display:flex;flex-direction:column;overflow:auto}
+  .result-stage:focus{outline:none}
+  .result-banner{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #f3c9c4;border-radius:5px;background:#fff5f4}
+  .result-banner .icon{color:var(--red);margin-top:2px}
+  .result-banner h3{margin:0 0 4px;color:var(--red);font-size:15px}
+  .result-banner p{margin:0;color:#613e3a;font-size:13px;line-height:1.6}
+  .result-banner.is-success{background:#eef9f2;border-color:#b9e1cc}
+  .result-banner.is-success .icon,.result-banner.is-success h3,.result-banner.is-success p{color:#206044}
+  .result-filters{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 10px}
+  .result-filter{min-height:30px;padding:3px 10px;border:1px solid var(--border);border-radius:4px;background:#fff;color:#4e5768}
+  .result-filter[aria-pressed=true]{border-color:#a9b6ff;background:#eef2ff;color:#344ed9}
+  .result-scroll{flex:1 1 auto;min-height:135px;max-height:342px;overflow:auto;border:1px solid var(--line);border-radius:4px}
+  .result-table{min-width:0;table-layout:fixed;white-space:normal;font-size:13px}
+  .result-table th,.result-table td{position:static;box-shadow:none;height:auto;padding:9px 12px;vertical-align:top;overflow-wrap:anywhere}
+  .result-table th{position:sticky;top:0;z-index:1;background:#f8f8f9}
+  .result-table th:first-child,.result-table td:first-child{width:auto;padding:9px 12px}
+  .result-table th:nth-child(1){width:24%}.result-table th:nth-child(2){width:29%}.result-table th:nth-child(3){width:14%}
+  .result-table tbody tr:last-child td{border-bottom:0}
+  .result-table .error-row{background:#fffaf9}
+  .result-table .empty{padding:24px 12px}
+  .result-status{display:inline-block;padding:1px 7px;border-radius:4px;white-space:nowrap;font-weight:600}
+  .result-status.ok{background:#e8f7ee;color:#18774c}
+  .result-status.error{background:#fdecea;color:var(--red)}
+  .result-reason{color:#535b6a}
+  @media(max-width:540px){
+    .result-stage{padding:12px 14px 0}
+    .result-table{min-width:575px}
+  }
   .toast{position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:5;padding:10px 18px;border:1px solid #b9e1cc;background:#eef9f2;color:#206044;border-radius:5px;box-shadow:0 3px 14px #22334b16}
   @media(max-width:1350px){
     .topbar{padding:0 22px}.header-actions{gap:14px}.workspace{grid-template-columns:184px minmax(0,1fr)}
@@ -136,6 +176,7 @@
   <symbol id="copy-icon" viewBox="0 0 24 24"><path d="M9 3H5v12h4m1-8h9v14h-9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v6m0 3h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <header class="topbar">
   <a class="brand" href="../index.html"><svg class="icon" aria-hidden="true"><use href="#logo"/></svg>楚数智通&nbsp; 可信数据空间</a>
@@ -234,7 +275,7 @@
       </section>
     </div>
     <div class="demo-note">
-      <label><input id="simulate-failure" type="checkbox"> 模拟 20 条审批提交失败</label>
+      <label><input id="simulate-failure" type="checkbox"> 模拟部分产品审批失败</label>
     </div>
   </main>
 </div>
@@ -244,26 +285,48 @@
       <h2 id="dialog-title">批量审批</h2>
       <button class="dialog-close" id="close-dialog" type="button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
     </div>
-    <div class="dialog-body">
+    <div class="dialog-body" id="confirm-stage">
       <p class="dialog-count" id="dialog-count"></p>
       <fieldset class="decision" id="decision">
         <legend><span aria-hidden="true">*</span>审批结果</legend>
         <label><input name="decision" value="通过" type="radio" checked required>通过</label>
         <label><input name="decision" value="驳回" type="radio">驳回</label>
       </fieldset>
-      <div class="failure" id="failure" role="alert" hidden>
-        <svg class="icon" aria-hidden="true"><use href="#alert"/></svg>
+    </div>
+    <div class="progress-stage" id="progress-stage" tabindex="-1" hidden>
+      <div class="progress-lead">
+        <span id="progress-label"><span class="spinner" aria-hidden="true"></span>正在向全域节点逐条提交</span>
+        <strong id="progress-count" aria-hidden="true"></strong>
+      </div>
+      <progress class="progress-track" id="batch-progress" aria-labelledby="progress-label" value="0"></progress>
+      <p class="progress-current" id="progress-current"></p>
+      <p class="progress-counter" id="progress-counter" role="status"></p>
+      <p class="progress-note">请等待处理完成。本批次的产品明细将在完成后显示。</p>
+    </div>
+    <div class="result-stage" id="result-stage" tabindex="-1" aria-labelledby="result-summary" hidden>
+      <div class="result-banner" id="result-banner">
+        <svg class="icon" aria-hidden="true"><use id="result-icon" href="#alert"/></svg>
         <div>
-          <h3>批量审批提交失败</h3>
-          <p id="failure-summary"></p>
-          <p>已保留勾选项和审批决定。可稍后重试，或返回列表减少本次勾选条数后重新提交。</p>
-          <p class="reference" id="failure-reference"></p>
+          <h3 id="result-summary"></h3>
+          <p id="result-description"></p>
         </div>
+      </div>
+      <div class="result-filters" id="result-filters" role="group" aria-label="筛选处理结果">
+        <button class="result-filter" type="button" data-outcome="all" aria-pressed="true">全部</button>
+        <button class="result-filter" type="button" data-outcome="success" aria-pressed="false">成功</button>
+        <button class="result-filter" type="button" data-outcome="failed" aria-pressed="false">失败</button>
+      </div>
+      <div class="result-scroll" id="result-scroll" tabindex="0" aria-label="产品处理结果明细">
+        <table class="result-table" aria-label="逐条审批结果">
+          <thead><tr><th scope="col">审批编号</th><th scope="col">产品名称</th><th scope="col">处理结果</th><th scope="col">失败原因</th></tr></thead>
+          <tbody id="result-rows"></tbody>
+        </table>
       </div>
     </div>
     <div class="dialog-actions">
       <button class="btn" id="cancel-dialog" type="button">取 消</button>
       <button class="btn btn-primary" id="confirm" type="submit">确 定</button>
+      <button class="btn btn-primary" id="retry-failed" type="button" hidden>重试失败项</button>
     </div>
   </form>
 </dialog>
@@ -298,13 +361,14 @@
   let pageSize = 10;
   let currentRows = [];
   let batch = [];
-  let submitting = false;
+  let isBatchApproval = false;
+  let dialogStage = 'confirm';
   let rememberedDecision = '通过';
-  let simulatedFailureUsed = false;
+  let outcomes = [];
+  let outcomeFilter = 'all';
   let toastTimer;
 
   $('simulate-failure').checked = new URLSearchParams(location.search).get('scenario') === 'failure';
-  $('simulate-failure').addEventListener('change', () => { simulatedFailureUsed = false; });
 
   function matchingRecords() {
     const matching = records.filter(record =>
@@ -508,7 +572,7 @@
   function openApproval(keys, isBatch) {
     if (!keys.length || keys.length > MAX_SELECTION) return;
     batch = keys;
-    $('failure').hidden = true;
+    isBatchApproval = isBatch;
     $('dialog-title').textContent = isBatch ? '批量审批' : '产品审批';
     $('dialog-count').textContent = `本次审批 ${keys.length} 条${isBatch ? `，单次最多 ${MAX_SELECTION} 条` : ''}`;
     if (isBatch && filters.length) {
@@ -517,78 +581,159 @@
       if (outsideFilters) $('dialog-count').textContent += `（含 ${outsideFilters} 条不在当前筛选结果中的已选记录）`;
     }
     $('approval-form').elements.decision.value = isBatch ? rememberedDecision : '通过';
+    setDialogStage('confirm');
     $('approval-dialog').showModal();
   }
 
+  function setDialogStage(stage, canRetry = false) {
+    dialogStage = stage;
+    $('approval-dialog').dataset.stage = stage;
+    for (const name of ['confirm', 'progress', 'result']) {
+      $(`${name}-stage`).hidden = name !== stage;
+    }
+    const busy = stage === 'progress';
+    $('close-dialog').hidden = busy;
+    $('cancel-dialog').hidden = busy;
+    $('cancel-dialog').textContent = stage === 'result' ? '返回列表' : '取 消';
+    $('confirm').hidden = stage !== 'confirm';
+    $('confirm').disabled = stage !== 'confirm';
+    $('retry-failed').hidden = stage !== 'result' || !canRetry;
+  }
+
   function closeApproval() {
-    if (submitting) return;
+    if (dialogStage === 'progress') return;
     $('approval-dialog').close();
   }
   $('cancel-dialog').addEventListener('click', closeApproval);
   $('close-dialog').addEventListener('click', closeApproval);
   $('approval-dialog').addEventListener('cancel', event => {
-    if (submitting) event.preventDefault();
+    if (dialogStage === 'progress') event.preventDefault();
   });
 
-  function submissionState(busy) {
-    submitting = busy;
-    $('decision').disabled = busy;
-    $('close-dialog').disabled = busy;
-    $('cancel-dialog').disabled = busy;
-    $('confirm').disabled = busy;
-    $('confirm').textContent = busy ? '正在提交…' : '确 定';
-    if (busy) $('confirm').setAttribute('aria-busy', 'true');
-    else $('confirm').removeAttribute('aria-busy');
+  // These simulated node responses explicitly decline the request before applying a decision.
+  const simulatedReasons = [
+    '全域节点审批服务繁忙，请稍后重试。',
+    '全域节点任务队列已满，请稍后重试。',
+    '全域节点正在切换服务，暂未受理本条审批。',
+    '全域节点审批服务暂不可用，请稍后重试。'
+  ];
+
+  function simulatedFailurePlan(total) {
+    // Spread the demo failures across the batch so processing continues after an error.
+    const count = Math.ceil(total / 5);
+    return new Map(Array.from({length:count}, (_, index) => [
+      Math.floor((index + 0.5) * total / count),
+      simulatedReasons[index]
+    ]));
   }
 
-  $('approval-form').addEventListener('submit', async event => {
-    event.preventDefault();
-    if (submitting || !batch.length || batch.length > MAX_SELECTION) return;
+  function updateProgress(processed, total, successful, current, decision) {
+    $('batch-progress').max = total;
+    $('batch-progress').value = processed;
+    $('progress-count').textContent = `${processed} / ${total}`;
+    $('progress-current').textContent = current
+      ? `当前处理第 ${processed + 1} 条｜${current.name}`
+      : '全部记录已处理';
+    $('progress-counter').textContent = `已处理 ${processed} / ${total} 条 · ${decision}成功 ${successful} 条 · 失败 ${processed - successful} 条`;
+  }
 
-    const decision = $('approval-form').elements.decision.value;
-    const keys = new Set(batch);
-    const failureScenario = $('simulate-failure').checked && batch.length === MAX_SELECTION && !simulatedFailureUsed;
-    $('failure').hidden = true;
-    $('cancel-dialog').textContent = '取 消';
-    submissionState(true);
-    await new Promise(resolve => setTimeout(resolve, 380));
-    submissionState(false);
-
-    // 演示服务明确在写入前拒绝这笔请求。超时或未知结果应另行核对审批记录。
-    if (failureScenario) {
-      simulatedFailureUsed = true;
-      rememberedDecision = decision;
-      const reference = Math.random().toString(36).slice(2, 8).toUpperCase();
-      $('failure-summary').textContent = `审批服务繁忙，本次 ${batch.length} 条均未提交成功。`;
-      $('failure-reference').textContent = `错误编号：APPROVAL_BUSY　请求编号：DEMO-${reference}`;
-      $('failure').hidden = false;
-      $('cancel-dialog').textContent = '返回列表';
-      $('confirm').textContent = '重试提交';
-      $('confirm').focus();
-      return;
+  function renderOutcomes() {
+    const successful = outcomes.filter(item => !item.reason).length;
+    const failed = outcomes.length - successful;
+    const counts = {all:outcomes.length, success:successful, failed};
+    const labels = {all:'全部', success:'成功', failed:'失败'};
+    for (const button of $('result-filters').querySelectorAll('[data-outcome]')) {
+      const key = button.dataset.outcome;
+      button.textContent = `${labels[key]}（${counts[key]}）`;
+      button.setAttribute('aria-pressed', key === outcomeFilter);
     }
 
-    const time = new Date().toLocaleString('zh-CN', {hour12:false});
-    let processed = 0;
-    for (const record of records) {
-      if (!keys.has(record.approval)) continue;
-      selected.delete(record.approval);
-      if (record.result) continue;
-      record.result = decision;
-      record.time = time;
-      processed++;
+    const visible = outcomes.filter(item =>
+      outcomeFilter === 'all' || (outcomeFilter === 'failed' ? Boolean(item.reason) : !item.reason)
+    );
+    // Only local mock records and fixed mock failure reasons are shown in the prototype.
+    $('result-rows').innerHTML = visible.map(({record, decision, reason}) => `
+      <tr${reason ? ' class="error-row"' : ''}>
+        <td class="code">${record.approval}</td><td>${record.name}</td>
+        <td><span class="result-status ${reason ? 'error' : 'ok'}">${reason ? '处理失败' : decision + '成功'}</span></td>
+        <td class="result-reason">${reason || '—'}</td>
+      </tr>`).join('') || '<tr><td colspan="4" class="empty">没有符合条件的记录</td></tr>';
+    $('result-scroll').scrollTop = 0;
+  }
+
+  function showBatchResult(decision, successful, total, retry) {
+    const failed = total - successful;
+    $('dialog-title').textContent = retry ? '失败项重试结果' : '批量审批结果';
+    $('result-summary').textContent = failed
+      ? (successful ? '部分产品审批失败' : '本批次审批失败')
+      : '审批处理完成';
+    $('result-description').textContent = `本次提交${decision} ${total} 条，成功 ${successful} 条，失败 ${failed} 条。` +
+      (failed ? '失败项保留在待审批列表，可单独重试。' : '处理成功的产品可在审批记录中查看。');
+    $('result-banner').classList.toggle('is-success', !failed);
+    $('result-icon').setAttribute('href', failed ? '#alert' : '#check-circle');
+    outcomeFilter = 'all';
+    renderOutcomes();
+    setDialogStage('result', Boolean(failed));
+    $('result-stage').focus();
+  }
+
+  async function processApproval(keys, decision, retry = false) {
+    const pendingKeys = new Set(keys);
+    const queue = records.filter(record => pendingKeys.has(record.approval) && !record.result);
+    if (!queue.length || queue.length > MAX_SELECTION) return;
+    const total = queue.length;
+    const failurePlan = isBatchApproval && !retry && $('simulate-failure').checked
+      ? simulatedFailurePlan(total) : new Map();
+    outcomes = [];
+    let successful = 0;
+    $('dialog-title').textContent = retry ? '正在重试失败项' : isBatchApproval ? '批量审批处理中' : '审批处理中';
+    updateProgress(0, total, successful, queue[0], decision);
+    setDialogStage('progress');
+    $('progress-stage').focus();
+
+    for (const [index, record] of queue.entries()) {
+      // Wait for each simulated node response before submitting the next product.
+      await new Promise(resolve => setTimeout(resolve, total <= 3 ? 630 : 425));
+      const reason = failurePlan.get(index) || '';
+      if (!reason) {
+        record.result = decision;
+        record.time = new Date().toLocaleString('zh-CN', {hour12:false});
+        selected.delete(record.approval);
+        successful++;
+      }
+      outcomes.push({record, decision, reason});
+      updateProgress(index + 1, total, successful, queue[index + 1], decision);
     }
-    rememberedDecision = '通过';
-    closeApproval();
+
     renderTable();
-    const focusTarget = $('batch-button').disabled ? $('pending-tab') : $('batch-button');
-    focusTarget.focus();
-    showToast(`审批完成，已${decision} ${processed} 条`);
+    rememberedDecision = successful < total ? decision : '通过';
+    if (isBatchApproval) {
+      showBatchResult(decision, successful, total, retry);
+    } else {
+      setDialogStage('confirm');
+      closeApproval();
+      $('pending-tab').focus();
+      showToast(`审批完成，${decision}成功`);
+    }
+  }
+
+  $('approval-form').addEventListener('submit', event => {
+    event.preventDefault();
+    if (dialogStage !== 'confirm' || !batch.length || batch.length > MAX_SELECTION) return;
+    processApproval(batch, $('approval-form').elements.decision.value);
   });
 
-  $('approval-dialog').addEventListener('close', () => {
-    $('cancel-dialog').textContent = '取 消';
-    $('confirm').textContent = '确 定';
+  $('result-filters').addEventListener('click', event => {
+    const button = event.target.closest('[data-outcome]');
+    if (!button) return;
+    outcomeFilter = button.dataset.outcome;
+    renderOutcomes();
+  });
+  $('retry-failed').addEventListener('click', () => {
+    if (dialogStage !== 'result') return;
+    const failed = outcomes.filter(item => item.reason);
+    if (!failed.length) return;
+    processApproval(failed.map(item => item.record.approval), failed[0].decision, true);
   });
   renderTable();
 </script>
