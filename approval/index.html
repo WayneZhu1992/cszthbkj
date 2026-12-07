@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据产品审批 · 楚数智通可信数据空间</title>
+<style>
+  :root{--blue:#4964ff;--ink:#24272e;--muted:#646b77;--border:#dcdfe6;--line:#eef0f3;--bg:#f3f3f3;--selected:#eff3ff;--red:#b42318}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+  button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default}a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid #264bea;outline-offset:2px}
+  [hidden]{display:none!important}
+  .icon{width:18px;height:18px;flex:none;vertical-align:middle}
+  .topbar{height:78px;display:flex;align-items:center;gap:12px;padding:0 42px;color:#fff;background:linear-gradient(106deg,#3549ce 0%,#759af5 46%,#cad4fb 88%,#e3e7f9 100%)}
+  .brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:700;white-space:nowrap}
+  .brand .icon{width:26px;height:26px}
+  .brand-divider{height:22px;border-left:1px solid #ffffff56}
+  .space{display:flex;align-items:center;gap:8px;color:#f5f7ff;white-space:nowrap}
+  .joined{padding:0 5px;background:#edf9f1;color:#208346;font-size:12px;border-radius:2px}
+  .header-actions{margin-left:auto;display:flex;align-items:center;gap:26px;color:#24334f}
+  .header-button{white-space:nowrap;padding:5px 18px;color:#3453da;border:1px solid #6b85f5;border-radius:3px;font-size:13px}
+  a.header-button:hover{background:#edf2ff}
+  .identity{display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .avatar{width:44px;height:44px;border-radius:50%;background:#f9fbff}
+  .identity small{display:block;width:max-content;margin-top:4px;color:#3656d6;background:#dbe4ff;border-radius:2px;padding:1px 5px}
+  .workspace{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 78px);position:relative;isolation:isolate}
+  .workspace::before{content:"";position:absolute;z-index:-2;inset:0 0 auto;height:245px;background:linear-gradient(#a7c0fb72,transparent),linear-gradient(151deg,transparent 26%,#a3c0e254 26.2%,transparent 26.6%),linear-gradient(27deg,transparent 52%,#93b3dc65 52.2%,transparent 52.5%),linear-gradient(157deg,#cad7f780 16%,#e7f1ff80 48%,#d4e4f770 48.2%,#f1f7fd99 97%)}
+  .header-art{position:absolute;z-index:-1;right:22px;top:-14px;width:min(31%,500px);height:210px;opacity:.65;pointer-events:none}
+  aside{background:#eef0f588;color:#353941;padding-bottom:32px;border-right:1px solid #e9ebef;white-space:nowrap;overflow:hidden}
+  .sidebar-item,.sidebar-heading,.sidebar-sub{display:flex;min-height:39px;align-items:center;gap:10px;padding:0 16px}
+  .sidebar-item .icon{color:#737781}
+  .sidebar-item .chevron{margin-left:auto;width:13px;height:13px}
+  .sidebar-home{border-bottom:1px solid #dce2ee}
+  .sidebar-heading{font-size:12px;color:#727783;margin-top:5px;min-height:36px}
+  .sidebar-group{font-weight:700}
+  .sidebar-sub{padding-left:46px}
+  .sidebar-sub[aria-current]{position:relative;font-weight:700;background:#ffffff9c}
+  .sidebar-sub[aria-current]::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#087add}
+  .sidebar-divider{margin-top:5px;border-top:1px solid #e0e2e8}
+  main{min-width:0;padding:14px 20px 28px}
+  h1{font-size:18px;margin:0 0 18px;font-weight:700}
+  .tab-bar{display:flex;gap:32px;border-bottom:1px solid #eff2fa91;margin-bottom:15px}
+  .tab{padding:10px 0 11px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink)}
+  .tab[aria-selected=true]{color:var(--blue);border-color:var(--blue);font-weight:600}
+  .filters{background:#fff;border-radius:6px;padding:20px;display:flex;align-items:center;gap:18px;margin-bottom:16px;flex-wrap:wrap}
+  .filter-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px;flex:1}
+  .filter-fields label{display:flex;align-items:center;gap:16px;white-space:nowrap}
+  .filter-fields input{min-width:0;width:100%}
+  input:not([type=radio],[type=checkbox]),select{height:32px;border:1px solid var(--border);padding:0 10px;border-radius:4px;background:#fff;color:var(--ink)}
+  input::placeholder{color:#9197a1}
+  .filter-actions,.selection,.panel-title,.pagination,.dialog-actions{display:flex;align-items:center}
+  .filter-actions{gap:8px}
+  .btn{background:#fff;border:1px solid var(--border);border-radius:4px;color:#303641;min-height:32px;padding:0 15px;white-space:nowrap}
+  .btn:hover{border-color:#a1aeff;color:#304de2}
+  .btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn-primary:hover{background:#3953e5;border-color:#3953e5;color:#fff}
+  .btn:disabled,.btn:disabled:hover{color:#7e8593;background:#f4f5f8;border-color:#e3e6ed}
+  .link{background:none;border:0;color:#3e57e5;padding:3px 0;white-space:nowrap}
+  .link:hover{text-decoration:underline}
+  .panel{background:white;padding:18px 20px 24px;border-bottom:1px solid #e8e8e8}
+  .panel-title{gap:8px;min-height:34px;margin:0;font-size:16px;white-space:nowrap}
+  .panel-title::before{content:"";height:13px;width:4px;background:#1460e8}
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .selection{gap:14px;margin-left:auto;flex-wrap:wrap;color:var(--muted)}
+  .selection strong{color:#3654e8;font-weight:700}
+  .limit{color:#985304}
+  .table-scroll{overflow:auto;border-bottom:1px solid var(--line)}
+  table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;text-align:left;font-size:14px}
+  th,td{height:50px;border-bottom:1px solid var(--line);padding:0 10px}
+  th{height:46px;background:#f8f8f9;font-weight:600}
+  th:first-child,td:first-child{width:32px;padding-left:9px;padding-right:3px}
+  tbody tr:nth-child(even){background:#fcfcfd}
+  tbody tr:hover{background:#f6f8ff}
+  tbody tr.is-selected{background:var(--selected)}
+  th:last-child,td:last-child{position:sticky;right:0;z-index:1;box-shadow:-3px 0 5px #151e3810;background:inherit}
+  th:last-child{background:#f8f8f9}
+  tbody tr{background:white}
+  input[type=checkbox],input[type=radio]{margin:0;accent-color:var(--blue);vertical-align:middle;width:16px;height:16px;cursor:pointer}
+  input[type=checkbox]:disabled{cursor:default;opacity:.65}
+  .code{font-variant-numeric:tabular-nums}.product-code{color:#535b6a}
+  .copy .icon{width:14px;height:14px;margin-left:4px}
+  .empty{text-align:center;height:155px;color:var(--muted)}
+  .status-approved{color:#18774c}.status-rejected{color:#a5221e}
+  .panel-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;color:var(--muted)}
+  .pagination{gap:8px;flex-wrap:wrap;color:var(--ink)}
+  .page{height:32px;min-width:32px;border:0;border-radius:4px;background:white;color:var(--ink)}
+  .page:hover{background:#eef2ff;color:#3452e0}.page[aria-current=page]{color:#fff;background:var(--blue)}
+  .page:disabled{color:#a8adb7;background:#fff}
+  .page-jump{display:flex;align-items:center;gap:7px}
+  #page-number{width:53px;text-align:center;padding:0 3px}
+  .demo-note{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding-top:10px;color:#5c6677;font-size:13px}
+  .demo-note label{display:flex;align-items:center;gap:6px;cursor:pointer}
+  dialog{margin:0 auto;top:min(9.25vh,100px);border:1px solid #e8e9ee;border-radius:5px;padding:0;width:min(520px,calc(100% - 28px));max-height:calc(100dvh - 110px);box-shadow:0 8px 28px #18254435;color:var(--ink)}
+  dialog::backdrop{background:#10131b76}
+  .dialog-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 22px}
+  .dialog-header h2{margin:0;font-size:18px;font-weight:600}
+  .dialog-close{border:0;background:none;color:#737a88;line-height:1;padding:3px}
+  .dialog-body{padding:18px 22px 8px}
+  .dialog-count{margin:0 0 16px;color:var(--muted)}
+  .decision{border:0;margin:0;padding:0;display:flex;align-items:center;gap:18px}
+  .decision legend{float:left;width:116px;margin:0}
+  .decision legend span{color:var(--red);margin-right:5px}
+  .decision label{display:flex;align-items:center;gap:7px;cursor:pointer}
+  .dialog-actions{justify-content:flex-end;gap:8px;padding:14px 22px 22px}
+  .failure{margin-top:18px;border:1px solid #f3c9c4;background:#fff5f4;border-radius:5px;padding:12px;display:flex;gap:10px}
+  .failure .icon{color:var(--red);margin-top:2px}
+  .failure h3{color:var(--red);font-size:15px;margin:0 0 5px}
+  .failure p{margin:3px 0;color:#613e3a;font-size:13px;line-height:1.65}
+  .failure .reference{color:#78534c}
+  .toast{position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:5;padding:10px 18px;border:1px solid #b9e1cc;background:#eef9f2;color:#206044;border-radius:5px;box-shadow:0 3px 14px #22334b16}
+  @media(max-width:1350px){
+    .topbar{padding:0 22px}.header-actions{gap:14px}.workspace{grid-template-columns:184px minmax(0,1fr)}
+    .filter-fields{gap:12px}.filter-fields label{gap:9px}th,td{height:46px}
+  }
+  @media(max-width:1110px){
+    .filter-fields{min-width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.filter-actions{margin-left:auto}
+    .identity .company,.space{display:none}.brand-divider{display:none}
+  }
+  @media(max-width:680px){
+    .topbar{height:64px;padding:0 12px;gap:4px}.brand{font-size:16px;gap:5px}.brand .icon{width:20px}
+    .header-actions{gap:8px}.header-button{padding:3px 10px}.role,.identity{display:none}
+    .workspace{display:block;min-height:calc(100vh - 64px)}aside{display:none}
+    main{padding:14px 10px 22px}.filters,.panel{padding:12px}.filter-fields label{display:grid;gap:5px}
+    .selection{margin-left:0;gap:8px}.toolbar{gap:9px}.panel-title{min-width:100%}
+    .header-art{width:58%}
+  }
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="logo" viewBox="0 0 32 32"><path fill="none" stroke="#39d4b0" stroke-width="4" stroke-linecap="round" d="M8 10h9a10 10 0 0 1 10 10v3M12 16h5a5 5 0 0 1 5 5v2"/><circle fill="#ffe258" cx="9" cy="15" r="3"/><circle fill="#79e873" cx="16" cy="24" r="3"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 4h18v15H3zM3 8h18M7 15l3-3 3 2 4-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="stack" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM7 7h10M7 11h10M7 15h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><path d="M9 3H5v12h4m1-8h9v14h-9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v6m0 3h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+<header class="topbar">
+  <a class="brand" href="../index.html"><svg class="icon" aria-hidden="true"><use href="#logo"/></svg>楚数智通&nbsp; 可信数据空间</a>
+  <span class="brand-divider"></span>
+  <div class="space">湖北可信数据空间 <span class="joined">已入驻</span><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></div>
+  <div class="header-actions">
+    <a class="header-button" href="../index.html">门户</a>
+    <span class="header-button role">全部角色 <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></span>
+    <div class="identity">
+      <svg class="avatar" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#f3f7ff"/><path d="M8 48v-4c0-8 7-13 16-13s16 5 16 13v4" fill="#b7caf0"/><path d="m19 34 5 6 5-6-3-4h-4z" fill="#fff"/><path d="m24 38 3 10h-6z" fill="#4868dd"/><path d="M15 17a9 9 0 0 1 18 0v6a9 9 0 0 1-18 0z" fill="#f4cdb7"/><path d="M14 20v-6a10 10 0 0 1 19-2l1 8-4-5-10 1-4 5z" fill="#465678"/></svg>
+      <div>演示用户 <span class="company">　示例数据运营机构</span><small>法人经办人</small></div>
+    </div>
+  </div>
+</header>
+<div class="workspace">
+  <svg class="header-art" aria-hidden="true" viewBox="0 0 520 220" fill="none">
+    <defs><linearGradient id="art" x1="210" y1="10" x2="390" y2="160" gradientUnits="userSpaceOnUse"><stop stop-color="#515be9"/><stop offset="1" stop-color="#ddebff"/></linearGradient></defs>
+    <path d="M4 192 292 10l192 84 25 84-265 39Z" fill="#dce9f8" fill-opacity=".58" stroke="#98b8ee" stroke-width="3"/>
+    <path d="m250 177 82-157 100 152z" fill="url(#art)" fill-opacity=".7" stroke="#edf5ff" stroke-width="4"/>
+    <path d="m295 103 92 20-55-103-6 173m81-50 28 39-196 13" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+    <path d="m186 57 81-25v108l-81 24z" fill="#dce8fc" stroke="#829ee5" stroke-width="5"/>
+    <path d="m207 70 45-13m-45 26 32-10m-32 22 42-13" stroke="#a1b8f2" stroke-width="5" stroke-linecap="round"/>
+    <path d="m207 124 12-15 6 9 21-21" stroke="#f1c282" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <aside aria-label="应用中心菜单">
+    <a class="sidebar-item sidebar-home" href="../index.html"><svg class="icon" aria-hidden="true"><use href="#home"/></svg>首页</a>
+    <div class="sidebar-heading">数据专区运营中心</div>
+    <div class="sidebar-item">用户管理<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></div>
+    <div class="sidebar-item">数据管理<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></div>
+    <div class="sidebar-item">订单管理</div>
+    <div class="sidebar-item">数据服务商管理</div>
+    <div class="sidebar-item sidebar-group">审批管理<svg class="icon chevron" aria-hidden="true" style="transform:rotate(180deg)"><use href="#chevron"/></svg></div>
+    <div class="sidebar-sub">用户角色审批</div>
+    <div class="sidebar-sub">数据资源审批</div>
+    <div class="sidebar-sub" aria-current="page">数据产品审批</div>
+    <div class="sidebar-sub">数据需求审批</div>
+    <div class="sidebar-sub">数据案例审批</div>
+    <div class="sidebar-item">运行监测<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></div>
+    <div class="sidebar-item">全域目录<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></div>
+    <div class="sidebar-heading sidebar-divider">供方应用中心</div>
+    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>我的数据资源</div>
+    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>我响应的需求</div>
+    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>我的产品</div>
+    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>我的订单</div>
+    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>数字合约管理</div>
+    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>数据使用授权</div>
+    <div class="sidebar-heading sidebar-divider">需方应用中心</div>
+    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>我的需求</div>
+    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>我的产品</div>
+  </aside>
+  <main>
+    <h1>数据产品审批</h1>
+    <div class="tab-bar" role="tablist" aria-label="审批状态">
+      <button id="pending-tab" class="tab" role="tab" aria-controls="approval-content" aria-selected="true" type="button">待审批</button>
+      <button id="history-tab" class="tab" role="tab" aria-controls="approval-content" aria-selected="false" tabindex="-1" type="button">审批记录</button>
+    </div>
+    <div id="approval-content" role="tabpanel" aria-labelledby="pending-tab">
+      <form class="filters" id="filters">
+        <div class="filter-fields">
+          <label>审批编号<input name="approval" type="text" placeholder="请输入审批编号"></label>
+          <label>产品编号<input name="product" type="text" placeholder="请输入产品编号"></label>
+          <label>产品标识<input name="identifier" type="text" placeholder="请输入产品标识"></label>
+          <label>产品名称<input name="name" type="text" placeholder="请输入产品名称"></label>
+          <label id="provider-filter" hidden>提供主体<input name="provider" type="text" placeholder="请输入提供主体名称" disabled></label>
+        </div>
+        <div class="filter-actions">
+          <button class="link" id="expand-filters" type="button" aria-expanded="false" aria-controls="provider-filter">展开 <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+          <button class="btn" type="reset">重 置</button>
+          <button class="btn btn-primary" type="submit">查 询</button>
+        </div>
+      </form>
+      <section class="panel" aria-labelledby="table-title">
+        <div class="toolbar">
+          <h2 class="panel-title" id="table-title">审批列表</h2>
+          <div class="selection" id="selection-controls">
+            <span id="selection-count" role="status">已选 <strong>0</strong> / 20 条</span>
+            <span id="selection-hint">表头仅选择当前页</span>
+            <button class="link" id="clear-selection" type="button" hidden>清空已选</button>
+            <button class="btn btn-primary" id="batch-button" type="button" disabled>批量审批</button>
+          </div>
+        </div>
+        <div class="table-scroll" tabindex="0" aria-label="审批列表，可横向滚动">
+          <table aria-labelledby="table-title">
+            <thead><tr id="columns"></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="panel-footer">
+          <span id="total">共 224 条记录</span>
+          <nav class="pagination" aria-label="审批列表分页">
+            <span id="pages"></span>
+            <select id="page-size" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select>
+            <form class="page-jump" id="page-jump"><label for="page-number">跳至</label><input id="page-number" type="text" inputmode="numeric" pattern="[0-9]+" aria-label="跳至页码" required><span>页</span></form>
+          </nav>
+        </div>
+      </section>
+    </div>
+    <div class="demo-note">
+      <label><input id="simulate-failure" type="checkbox"> 模拟 20 条审批提交失败</label>
+    </div>
+  </main>
+</div>
+<dialog id="approval-dialog" aria-labelledby="dialog-title">
+  <form id="approval-form">
+    <div class="dialog-header">
+      <h2 id="dialog-title">批量审批</h2>
+      <button class="dialog-close" id="close-dialog" type="button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-count" id="dialog-count"></p>
+      <fieldset class="decision" id="decision">
+        <legend><span aria-hidden="true">*</span>审批结果</legend>
+        <label><input name="decision" value="通过" type="radio" checked required>通过</label>
+        <label><input name="decision" value="驳回" type="radio">驳回</label>
+      </fieldset>
+      <div class="failure" id="failure" role="alert" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#alert"/></svg>
+        <div>
+          <h3>批量审批提交失败</h3>
+          <p id="failure-summary"></p>
+          <p>已保留勾选项和审批决定。可稍后重试，或返回列表减少本次勾选条数后重新提交。</p>
+          <p class="reference" id="failure-reference"></p>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" id="cancel-dialog" type="button">取 消</button>
+      <button class="btn btn-primary" id="confirm" type="submit">确 定</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+  const MAX_SELECTION = 20;
+  const $ = id => document.getElementById(id);
+  const icons = name => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
+  const templates = [
+    ['示例园区能耗汇总', '制造业'], ['示例企业公开名录', '租赁和商务服务业', true],
+    ['示例展馆客流统计', '文化、体育和娱乐业'], ['示例设备运行指标', '制造业'],
+    ['示例城区气象观测', '科学研究和技术服务业'], ['示例路段通行指数', '交通运输、仓储和邮政业'],
+    ['示例仓库周转分析', '交通运输、仓储和邮政业', true], ['示例商圈客流趋势', '批发和零售业', true],
+    ['示例社区设施目录', '公共管理、社会保障和社会组织'], ['示例农产品价格指数', '农、林、牧、渔业']
+  ];
+  const records = Array.from({length:224}, (_, index) => {
+    const [name, industry, authorized = false] = templates[index % templates.length];
+    const sequence = String(index + 1).padStart(5, '0');
+    return {
+      approval: `A20261207${sequence}`,
+      product: `P20260831${sequence}`,
+      identifier: `691420111000000000${sequence}`,
+      name: index < 10 ? name : `${name}（样例 ${String(index + 1).padStart(3, '0')}）`,
+      industry, authorized, provider:'示例数据服务有限公司', result:'', time:''
+    };
+  });
+
+  const selected = new Set();
+  let filters = [];
+  let view = 'pending';
+  let page = 1;
+  let pageSize = 10;
+  let currentRows = [];
+  let batch = [];
+  let submitting = false;
+  let rememberedDecision = '通过';
+  let simulatedFailureUsed = false;
+  let toastTimer;
+
+  $('simulate-failure').checked = new URLSearchParams(location.search).get('scenario') === 'failure';
+  $('simulate-failure').addEventListener('change', () => { simulatedFailureUsed = false; });
+
+  function matchingRecords() {
+    const matching = records.filter(record =>
+      Boolean(record.result) === (view === 'history') &&
+      filters.every(([key, value]) => record[key].toLowerCase().includes(value))
+    );
+    return view === 'history' ? matching.sort((a,b) => b.time.localeCompare(a.time)) : matching;
+  }
+
+  function renderTable() {
+    const matching = matchingRecords();
+    const pageCount = Math.max(1, Math.ceil(matching.length / pageSize));
+    page = Math.max(1, Math.min(page, pageCount));
+    currentRows = matching.slice((page - 1) * pageSize, page * pageSize);
+
+    const pending = view === 'pending';
+    const headers = ['审批编号','产品名称','产品编号','产品标识','行业分类','地域分类','产品类型','数据类型','授权使用','提供主体类型','提供主体名称'];
+    if (!pending) headers.push('审批时间');
+    headers.push(pending ? '操作' : '审批结果');
+    $('columns').innerHTML = (pending
+      ? '<th scope="col"><input id="select-page" type="checkbox" aria-label="全选当前页"></th>'
+      : '') + headers.map(label => `<th scope="col">${label}</th>`).join('');
+
+    $('rows').innerHTML = currentRows.map(record => {
+      const key = record.approval;
+      return `<tr>${pending ? `<td><input type="checkbox" data-select="${key}" aria-label="选择 ${record.name}"></td>` : ''}
+        <td class="code">${key}</td><td>${record.name}</td><td class="code">${record.product}</td>
+        <td class="code product-code" title="${record.identifier}">${record.identifier.slice(0,8)}…${record.identifier.slice(-5)}
+          <button class="link copy" type="button" data-copy="${record.identifier}" aria-label="复制 ${record.name} 的产品标识">${icons('copy-icon')}</button></td>
+        <td>${record.industry}</td><td>－</td><td>API产品</td><td>企业数据</td><td>${record.authorized ? '是' : '否'}</td>
+        <td>法人</td><td>${record.provider}</td>
+        ${pending ? `<td><button class="link" type="button" data-approve="${key}" aria-label="审批 ${record.name}">审批</button></td>`
+          : `<td>${record.time}</td><td class="status-${record.result === '通过' ? 'approved' : 'rejected'}">${record.result}</td>`}</tr>`;
+    }).join('') || `<tr><td class="empty" colspan="${headers.length + Number(pending)}">${pending ? '没有符合条件的待审批数据' : '暂无符合条件的审批记录'}</td></tr>`;
+
+    $('total').textContent = `共 ${matching.length} 条记录`;
+    renderPages(pageCount);
+    syncSelection();
+  }
+
+  function renderPages(pageCount) {
+    const displayed = new Set([1, pageCount]);
+    const first = Math.min(Math.max(1, page - 2), Math.max(1, pageCount - 4));
+    for (let number = first; number < first + 5 && number <= pageCount; number++) displayed.add(number);
+
+    const pageButton = (target, label, title, disabled = false) =>
+      `<button class="page" type="button" data-page="${target}" aria-label="${title}" ${disabled ? 'disabled' : ''} ${title === `第 ${page} 页` ? 'aria-current="page"' : ''}>${label}</button>`;
+
+    let markup = pageButton(page - 1, '‹', '上一页', page === 1);
+    let previous = 0;
+    for (const number of [...displayed].sort((a,b) => a - b)) {
+      if (previous && number > previous + 1) markup += '<span aria-hidden="true">…</span>';
+      markup += pageButton(number, number, `第 ${number} 页`);
+      previous = number;
+    }
+    $('pages').innerHTML = markup + pageButton(page + 1, '›', '下一页', page === pageCount);
+    $('page-number').value = '';
+  }
+
+  function syncSelection() {
+    const pending = view === 'pending';
+    const full = selected.size === MAX_SELECTION;
+    if (!selected.size) rememberedDecision = '通过';
+    $('selection-controls').hidden = !pending;
+    $('table-title').textContent = pending ? '审批列表' : '审批记录';
+    if (!pending) return;
+
+    $('selection-count').querySelector('strong').textContent = selected.size;
+    $('selection-hint').textContent = full ? '已达上限，请先取消部分选择' : '表头仅选择当前页';
+    $('selection-hint').classList.toggle('limit', full);
+    $('clear-selection').hidden = !selected.size;
+    $('batch-button').disabled = !selected.size;
+
+    let onPage = 0;
+    for (const checkbox of $('rows').querySelectorAll('[data-select]')) {
+      const checked = selected.has(checkbox.dataset.select);
+      checkbox.checked = checked;
+      checkbox.disabled = full && !checked;
+      checkbox.closest('tr').classList.toggle('is-selected', checked);
+      if (checked) onPage++;
+    }
+    const header = $('select-page');
+    header.checked = Boolean(currentRows.length) && onPage === currentRows.length;
+    header.indeterminate = onPage > 0 && !header.checked;
+    header.disabled = !currentRows.length || (full && !onPage);
+    const removePage = header.checked || (header.indeterminate && full);
+    header.setAttribute('aria-label', removePage ? '取消选择当前页' : '全选当前页');
+    header.title = removePage ? '取消选择当前页' : '选择当前页，最多累计 20 条';
+  }
+
+  function showView(next) {
+    view = next;
+    page = 1;
+    const pending = view === 'pending';
+    $('pending-tab').setAttribute('aria-selected', pending);
+    $('history-tab').setAttribute('aria-selected', !pending);
+    $('pending-tab').tabIndex = pending ? 0 : -1;
+    $('history-tab').tabIndex = pending ? -1 : 0;
+    $('approval-content').setAttribute('aria-labelledby', pending ? 'pending-tab' : 'history-tab');
+    renderTable();
+  }
+
+  $('pending-tab').addEventListener('click', () => showView('pending'));
+  $('history-tab').addEventListener('click', () => showView('history'));
+  document.querySelector('.tab-bar').addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 'pending' : event.key === 'End' ? 'history' : view === 'pending' ? 'history' : 'pending';
+    showView(next);
+    $(`${next}-tab`).focus();
+  });
+
+  function readFilters() {
+    filters = [...new FormData($('filters'))]
+      .map(([key, value]) => [key, value.trim().toLowerCase()])
+      .filter(([, value]) => value);
+    page = 1;
+    renderTable();
+  }
+  $('filters').addEventListener('submit', event => {
+    event.preventDefault();
+    readFilters();
+  });
+  $('filters').addEventListener('reset', () => {
+    filters = [];
+    page = 1;
+    renderTable();
+  });
+  $('expand-filters').addEventListener('click', () => {
+    const field = $('provider-filter');
+    field.hidden = !field.hidden;
+    field.querySelector('input').disabled = field.hidden;
+    $('expand-filters').setAttribute('aria-expanded', !field.hidden);
+    $('expand-filters').innerHTML = `${field.hidden ? '展开' : '收起'} ${icons('chevron')}`;
+    if (field.hidden && filters.some(([key]) => key === 'provider')) readFilters();
+  });
+
+  $('columns').addEventListener('change', event => {
+    if (event.target.id !== 'select-page') return;
+    const removePage = event.target.getAttribute('aria-label') === '取消选择当前页';
+    for (const record of currentRows) {
+      if (removePage) selected.delete(record.approval);
+      else if (selected.size < MAX_SELECTION) selected.add(record.approval);
+    }
+    syncSelection();
+  });
+  $('rows').addEventListener('change', event => {
+    const key = event.target.dataset.select;
+    if (!key) return;
+    if (!event.target.checked) selected.delete(key);
+    else if (selected.size < MAX_SELECTION) selected.add(key);
+    syncSelection();
+  });
+  $('clear-selection').addEventListener('click', () => {
+    selected.clear();
+    syncSelection();
+    $('select-page')?.focus();
+  });
+
+  $('pages').addEventListener('click', event => {
+    const button = event.target.closest('button[data-page]');
+    if (!button) return;
+    page = Number(button.dataset.page);
+    renderTable();
+    $('pages').querySelector('[aria-current="page"]').focus();
+  });
+  $('page-size').addEventListener('change', event => {
+    pageSize = Number(event.target.value);
+    page = 1;
+    renderTable();
+  });
+  $('page-jump').addEventListener('submit', event => {
+    event.preventDefault();
+    page = Number($('page-number').value);
+    renderTable();
+    $('pages').querySelector('[aria-current="page"]').focus();
+  });
+
+  function showToast(message) {
+    clearTimeout(toastTimer);
+    $('toast').textContent = message;
+    $('toast').hidden = false;
+    toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3200);
+  }
+
+  $('rows').addEventListener('click', async event => {
+    const approve = event.target.closest('[data-approve]');
+    const copy = event.target.closest('[data-copy]');
+    if (approve) openApproval([approve.dataset.approve], false);
+    if (!copy) return;
+    try {
+      await navigator.clipboard.writeText(copy.dataset.copy);
+      showToast('已复制产品标识');
+    } catch {
+      showToast(`产品标识：${copy.dataset.copy}`);
+    }
+  });
+
+  $('batch-button').addEventListener('click', () => openApproval([...selected], true));
+
+  function openApproval(keys, isBatch) {
+    if (!keys.length || keys.length > MAX_SELECTION) return;
+    batch = keys;
+    $('failure').hidden = true;
+    $('dialog-title').textContent = isBatch ? '批量审批' : '产品审批';
+    $('dialog-count').textContent = `本次审批 ${keys.length} 条${isBatch ? `，单次最多 ${MAX_SELECTION} 条` : ''}`;
+    if (isBatch && filters.length) {
+      const matchingKeys = new Set(matchingRecords().map(record => record.approval));
+      const outsideFilters = keys.filter(key => !matchingKeys.has(key)).length;
+      if (outsideFilters) $('dialog-count').textContent += `（含 ${outsideFilters} 条不在当前筛选结果中的已选记录）`;
+    }
+    $('approval-form').elements.decision.value = isBatch ? rememberedDecision : '通过';
+    $('approval-dialog').showModal();
+  }
+
+  function closeApproval() {
+    if (submitting) return;
+    $('approval-dialog').close();
+  }
+  $('cancel-dialog').addEventListener('click', closeApproval);
+  $('close-dialog').addEventListener('click', closeApproval);
+  $('approval-dialog').addEventListener('cancel', event => {
+    if (submitting) event.preventDefault();
+  });
+
+  function submissionState(busy) {
+    submitting = busy;
+    $('decision').disabled = busy;
+    $('close-dialog').disabled = busy;
+    $('cancel-dialog').disabled = busy;
+    $('confirm').disabled = busy;
+    $('confirm').textContent = busy ? '正在提交…' : '确 定';
+    if (busy) $('confirm').setAttribute('aria-busy', 'true');
+    else $('confirm').removeAttribute('aria-busy');
+  }
+
+  $('approval-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submitting || !batch.length || batch.length > MAX_SELECTION) return;
+
+    const decision = $('approval-form').elements.decision.value;
+    const keys = new Set(batch);
+    const failureScenario = $('simulate-failure').checked && batch.length === MAX_SELECTION && !simulatedFailureUsed;
+    $('failure').hidden = true;
+    $('cancel-dialog').textContent = '取 消';
+    submissionState(true);
+    await new Promise(resolve => setTimeout(resolve, 380));
+    submissionState(false);
+
+    // 演示服务明确在写入前拒绝这笔请求。超时或未知结果应另行核对审批记录。
+    if (failureScenario) {
+      simulatedFailureUsed = true;
+      rememberedDecision = decision;
+      const reference = Math.random().toString(36).slice(2, 8).toUpperCase();
+      $('failure-summary').textContent = `审批服务繁忙，本次 ${batch.length} 条均未提交成功。`;
+      $('failure-reference').textContent = `错误编号：APPROVAL_BUSY　请求编号：DEMO-${reference}`;
+      $('failure').hidden = false;
+      $('cancel-dialog').textContent = '返回列表';
+      $('confirm').textContent = '重试提交';
+      $('confirm').focus();
+      return;
+    }
+
+    const time = new Date().toLocaleString('zh-CN', {hour12:false});
+    let processed = 0;
+    for (const record of records) {
+      if (!keys.has(record.approval)) continue;
+      selected.delete(record.approval);
+      if (record.result) continue;
+      record.result = decision;
+      record.time = time;
+      processed++;
+    }
+    rememberedDecision = '通过';
+    closeApproval();
+    renderTable();
+    const focusTarget = $('batch-button').disabled ? $('pending-tab') : $('batch-button');
+    focusTarget.focus();
+    showToast(`审批完成，已${decision} ${processed} 条`);
+  });
+
+  $('approval-dialog').addEventListener('close', () => {
+    $('cancel-dialog').textContent = '取 消';
+    $('confirm').textContent = '确 定';
+  });
+  renderTable();
+</script>
+</body>
+</html>
