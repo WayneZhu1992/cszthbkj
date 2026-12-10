@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>应用中心首页 · 楚数智通可信数据空间</title>
+<style>
+:root {
+  --blue:#4964ff; --ink:#282828; --muted:#777; --line:#eaeaea;
+  --green:#00be93; --orange:#ff9700; --red:#ff483a; --sidebar:220px; --header:78px;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:#f2f2f2; font:14px/1.45 "PingFang SC","Microsoft YaHei",Arial,sans-serif }
+button,input { font:inherit }
+button { cursor:pointer }
+button,a,summary,input { -webkit-tap-highlight-color:transparent }
+:focus-visible { outline:2px solid #3658fc; outline-offset:2px }
+a { text-decoration:none; color:inherit }
+[hidden] { display:none!important }
+svg { display:inline-block; vertical-align:middle }
+.icon { width:18px; height:18px; flex:none }
+.topbar {
+  height:var(--header); position:sticky; top:0; z-index:5; display:flex; align-items:center;
+  padding:0 42px; gap:8px; white-space:nowrap; color:white;
+  background:linear-gradient(104deg,#4055d3 0%,#4058dc 12%,#91b3f8 51%,#f9f9fa 100%);
+}
+.brand { display:flex; align-items:center; gap:10px; font-size:24px; font-weight:700 }
+.brand .icon { width:26px; height:28px }
+.brand-divider { height:19px; border-left:1px solid #ffffff66; margin-left:2px }
+.space { display:flex; align-items:center; gap:9px; font-size:16px }
+.space .icon { width:12px; height:12px }
+.joined { padding:1px 6px; color:#00a756; font-size:12px; background:#e9fff3; border-radius:2px }
+.header-actions { margin-left:auto; display:flex; align-items:center; gap:28px; color:#242424 }
+.header-button,.role-select summary {
+  display:flex; justify-content:center; align-items:center; gap:3px; min-width:68px; height:32px;
+  padding:0 17px; border:1px solid var(--blue); border-radius:4px; color:#3654ec;
+}
+.header-button:hover,.role-select summary:hover { background:#ffffff55 }
+.role-select,.account { position:relative }
+summary { list-style:none; cursor:pointer }
+summary::-webkit-details-marker { display:none }
+.role-menu {
+  position:absolute; z-index:6; top:calc(100% + 7px); right:0; min-width:144px;
+  padding:4px; border:1px solid #e5e8f1; border-radius:4px; background:white; box-shadow:0 4px 14px #23315122;
+}
+.role-menu a,.role-menu button { display:block; width:100%; border:0; text-align:left; background:white; padding:8px 10px; border-radius:3px; white-space:nowrap }
+.role-menu a:hover,.role-menu button:hover { background:#eef2ff; color:#3654ec }
+.account { margin-left:10px }
+.identity { display:flex; align-items:center; gap:8px }
+.avatar { width:42px; height:42px; border-radius:50% }
+.identity small { display:block; width:max-content; margin-top:4px; background:#cbd9ff; border:1px solid #a6b7fc; color:#3654ec; padding:1px 4px }
+.identity .icon { width:12px; height:12px; margin-left:3px; color:#7f8490 }
+.layout { display:grid; grid-template-columns:var(--sidebar) minmax(0,1fr); min-height:calc(100vh - var(--header)) }
+.sidebar {
+  display:flex; flex-direction:column; align-self:start; position:sticky; top:var(--header);
+  height:calc(100dvh - var(--header)); background:#fff; border-right:1px solid #ededef;
+}
+.sidebar nav { overflow:auto; min-height:0; flex:1; scrollbar-width:thin }
+.nav-row { min-height:40px; display:flex; align-items:center; gap:10px; padding:0 16px; color:#444; white-space:nowrap }
+.nav-row .icon { width:20px; height:20px; color:#858585 }
+.nav-row .chevron { width:14px; height:14px; margin-left:auto; color:#5e5e5e }
+details[open] > summary .chevron { transform:rotate(180deg) }
+.nav-row[href]:hover,.nav-row:is(summary):hover { background:#f4f6ff; color:var(--blue) }
+.nav-row[aria-current] { padding-left:12px; border-left:4px solid var(--blue); color:var(--blue); font-weight:600 }
+.nav-row[aria-current] .icon { color:var(--blue) }
+.nav-child { padding-left:46px }
+.nav-section { border-top:1px solid #f0f0f0 }
+.nav-heading { margin:0; padding:16px 16px 10px; font-size:12px; font-weight:400; color:#777 }
+.nav-end { border-bottom:1px solid #f0f0f0 }
+.sidebar-toggle { flex:none; text-align:left; height:44px; background:#f4f6f8; border:0; color:#858585; padding:0 16px }
+.layout.is-collapsed { --sidebar:58px }
+.is-collapsed .sidebar nav { visibility:hidden }
+.is-collapsed .sidebar-toggle { transform:scaleX(-1); text-align:right }
+main { min-width:0; position:relative; isolation:isolate; padding:16px 34px 20px 20px }
+main::before {
+  content:""; position:absolute; z-index:-2; inset:0 0 auto; height:132px;
+  background:linear-gradient(180deg,#cbd8f3 0%,#e3ebfa95 48%,#f2f2f2 100%),
+    linear-gradient(161deg,transparent 53%,#a0bfe6 54%,transparent 55%),
+    linear-gradient(21deg,transparent 50%,#a6c6eb 51%,transparent 52%);
+}
+.header-art { position:absolute; z-index:-1; right:25px; top:-42px; width:355px; height:146px; opacity:.5; pointer-events:none }
+.panel { background:#fff; padding:12px; margin:0 0 16px; box-shadow:0 1px 4px #00000014; min-width:0 }
+.panel:last-child { margin-bottom:0 }
+.panel-header,.chart-header { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px }
+.panel-header h1,.panel-header h2 { display:flex; align-items:center; gap:4px; font-size:16px; font-weight:500; margin:0; color:#181818 }
+.panel-header h1 .icon,.panel-header h2 .icon { width:16px; height:16px; color:#007bd6 }
+.range-bar { display:flex; align-items:center; gap:16px; flex-wrap:wrap; color:#626262; font-size:12px }
+.range-presets { display:flex; align-items:center; gap:16px; white-space:nowrap }
+.range-presets button { border:0; padding:4px 0; background:transparent; color:inherit }
+.range-presets button[aria-pressed=true],.range-presets button:hover { color:#3457ff }
+.range-picker { position:relative }
+.range-picker summary {
+  display:flex; justify-content:space-between; align-items:center; height:32px; width:264px;
+  padding:0 11px; border:1px solid #d8d8d8; border-radius:4px; color:#737373; font-size:14px;
+}
+.range-picker summary.placeholder { color:#aaa }
+.range-picker summary .icon { width:15px; height:15px; opacity:.85 }
+.date-label { min-width:88px; white-space:nowrap }
+.range-popover {
+  position:absolute; top:calc(100% + 6px); right:0; width:min(300px,calc(100vw - 40px)); z-index:4;
+  background:#fff; box-shadow:0 4px 20px #2223; border:1px solid #e5e7ed; border-radius:5px; padding:12px;
+}
+.range-popover label { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px }
+.range-popover input { width:168px; padding:5px; border:1px solid #d9d9df; border-radius:3px; color:var(--ink) }
+.range-popover p { color:#b62318; margin:4px 0 8px }
+.range-actions { display:flex; justify-content:flex-end; gap:8px }
+.range-actions button { border:1px solid #d9d9df; border-radius:3px; background:#fff; padding:4px 10px; color:#444 }
+.range-actions button[type=submit] { background:var(--blue); border-color:var(--blue); color:#fff }
+.summary-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px }
+.metric-card { border:1px solid #e9edff; min-width:0 }
+.metric-card.mint { border-color:#dff5ee }
+.band-title { margin:0; padding:3px 16px; color:#3d5cff; background:#f0f2ff; font-size:12px; font-weight:400; border-radius:3px 3px 0 0 }
+.mint .band-title { color:#00a783; background:#eaf9f4 }
+.metric-values { display:grid; gap:5px; padding:5px 16px 8px; min-width:0 }
+.two { grid-template-columns:1fr 1fr }
+.bills .two { grid-template-columns:35% 1fr }
+.four { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.five { grid-template-columns:repeat(5,minmax(0,1fr)) }
+.metric { margin:0; min-width:0 }
+.metric dt,.order-state dt { color:#515151; white-space:nowrap }
+.metric dd,.order-state dd { margin:0; display:flex; align-items:baseline; gap:6px }
+.number {
+  display:inline-block; font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  font-size:23px; font-weight:800; line-height:1.12; font-variant-numeric:tabular-nums;
+  transform:scaleX(.79); transform-origin:left; margin-right:-.12em;
+}
+.metric dd small,.order-state small { font-size:13px }
+.blue { color:var(--blue) }.green { color:var(--green) }.orange { color:var(--orange) }.red { color:var(--red) }
+.order-body { display:grid; grid-template-columns:minmax(168px,17.65%) minmax(0,1fr); padding:12px 10px 14px; gap:14px }
+.order-states { display:grid; grid-template-rows:repeat(6,1fr); gap:8px }
+.order-state {
+  margin:0; display:grid; grid-template-columns:1fr 1fr; justify-content:center; align-items:center; gap:20px;
+  padding:0 14px; border:1px solid #e0e8ff; border-radius:5px; background:#f5f6fa; min-height:42px;
+}
+.order-state dt { justify-self:end; font-size:16px }
+.order-state dd { color:#5c5c5c; gap:3px }
+.order-state small { color:#808080 }
+.card { border:1px solid #d0d0d0; border-radius:4px; padding:12px; min-width:0 }
+.card h3,.card h4 { margin:0; font-size:14px; font-weight:500 }
+.trend-card { display:flex; flex-direction:column }
+.trend-card .chart-header { margin-bottom:7px }
+.trend-card .range-picker summary { width:282px }
+.chart-unit { color:var(--muted); font-size:12px }
+.trend-plot { position:relative; flex:1; min-height:194px; margin:7px 12px 3px 27px; border-bottom:24px solid transparent }
+.trend-plot canvas { width:100%; height:100%; position:absolute; inset:0 }
+.axis-y { position:absolute; left:-27px; width:19px; text-align:right; color:#777; font-size:12px; transform:translateY(-50%) }
+.axis-x { position:absolute; width:100%; top:calc(100% + 5px); left:0; display:grid; grid-template-columns:repeat(var(--ticks,7),minmax(0,1fr)); text-align:center; font-size:12px; color:#777 }
+.products { display:grid; grid-template-columns:1.385fr 1fr 1fr; gap:16px }
+.product-overview { border-color:#e4e8ff; background:#f7f8fd; padding:12px 16px }
+.product-overview h3 { margin-bottom:9px }
+.product-overview .metric-card { background:#fff }
+.product-overview .metric-card + .metric-card { margin-top:16px }
+.product-overview .metric-values { padding-top:10px; min-height:69px }
+.product-overview .two { grid-template-columns:35% 1fr }
+.type-card,.sales-card { min-height:374px }
+.type-chart { width:172px; height:145px; display:grid; place-items:center; margin:0 auto 6px; position:relative }
+.type-chart::before {
+  content:""; position:absolute; width:161px; height:135px; border:5px solid #f1f4f5; border-top-color:transparent;
+  border-bottom-color:transparent; border-radius:50%;
+}
+.donut { position:relative; width:120px; height:120px; border-radius:50%; display:grid; place-items:center }
+.donut::before { content:""; position:absolute; width:101px; height:101px; border:4px solid #f0f1ff; background:white; border-radius:50% }
+.donut canvas { z-index:1; width:85px; height:85px }
+.type-legend { margin:0 auto; padding:0; list-style:none; max-width:270px }
+.type-legend li { display:grid; align-items:center; grid-template-columns:1fr 60px 44px; min-height:36px; font-size:12px; color:#707070 }
+.type-legend li span:nth-child(n+2) { text-align:right; color:#4f4f4f }
+.swatch { display:inline-block; width:8px; height:8px; margin-right:4px }
+.sales-list { margin:16px 0 0; padding:0; list-style:none }
+.sales-list li + li { margin-top:12px }
+.rank-name { display:flex; align-items:center; gap:4px; margin-bottom:5px; min-height:21px }
+.rank {
+  width:40px; height:22px; flex:none; display:grid; place-items:center; border-radius:4px;
+  background:#eaf1fb; color:#505050; font-size:12px;
+}
+.rank.medal { background:transparent }
+.rank.medal .icon { width:22px; height:22px }
+.sales-track { height:18px; border:4px solid transparent; border-radius:5px; background:var(--track); display:flex; align-items:center; gap:4px }
+.sales-fill { display:block; height:10px; max-width:calc(100% - 14px); border-radius:4px; background:linear-gradient(90deg,var(--from),var(--to)) }
+.sales-count { color:var(--count); font-weight:700; font-size:14px }
+.no-sales { color:#777; padding-top:10px }
+@media(max-width:1450px) {
+  main { padding-right:20px }
+  .header-actions { gap:16px }
+  .topbar { padding-inline:26px }
+}
+@media(max-width:1160px) {
+  :root { --sidebar:185px }
+  .company { display:none }
+  .products { grid-template-columns:1fr 1fr }
+  .product-overview { grid-column:1/-1 }
+  .order-state { gap:10px;padding-inline:8px }
+  .axis-x { font-size:10px }
+}
+@media(max-width:860px) {
+  :root { --sidebar:155px; --header:66px }
+  .topbar { padding-inline:14px }
+  .brand { font-size:18px; gap:6px }
+  .brand-divider,.space { display:none }
+  main { padding:12px }
+  .summary-grid { grid-template-columns:1fr }
+  .order-body { grid-template-columns:1fr }
+  .order-states { grid-template-columns:repeat(3,1fr);grid-template-rows:none }
+  .axis-x span:nth-child(even) { visibility:hidden }
+  .chart-header { gap:6px }
+}
+@media(max-width:620px) {
+  :root { --header:58px }
+  .layout,.layout.is-collapsed { grid-template-columns:minmax(0,1fr) }
+  .sidebar { position:relative; top:auto; height:auto; border:0; max-height:62vh; }
+  .sidebar:not(.mobile-expanded) nav { display:none }
+  .sidebar-toggle { height:34px; background:#fff }
+  .sidebar nav { order:2 }
+  .header-button { min-width:48px; padding:0 9px }
+  .role-select summary { min-width:0; padding:0 7px }
+  .header-actions { gap:8px }
+  .account { display:none }
+  .products { grid-template-columns:1fr }
+  .metric-values { padding-inline:9px }
+  .order-state dt { font-size:14px }
+  .range-picker summary,.trend-card .range-picker summary { width:238px }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="logo" viewBox="0 0 32 32"><path d="M7 6v21m7-25v28m7-22v19" stroke="#43b5a2" stroke-width="4" stroke-linecap="round"/><path d="M4 17c11-8 23-4 25 7" stroke="#d3d44b" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="12" cy="25" r="3" fill="#92c747"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M2.5 4h19v16h-19zM3 9h18m-15-2.5h1m3 0h1M7 16v-2m5 2v-4m5 4v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c5 4 5 14 0 18-5-4-5-14 0-18Z" stroke="currentColor" stroke-width="1.6" fill="none"/></symbol>
+  <symbol id="notes" viewBox="0 0 24 24"><path d="M12 21H3V3h18v8M6 7h11M6 11h8M6 15h5m5 5 5-5-2-2-5 5v2h2Z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M9 2h6v6H9zM2 14h7v7H2zm13 0h7v7h-7zm-3-6v6m-7 0v-3h14v3" stroke="currentColor" stroke-width="1.6" fill="none"/></symbol>
+  <symbol id="ticket" viewBox="0 0 24 24"><path d="M1.5 3.5h21v5a3.5 3.5 0 0 0 0 7v5h-21v-5a3.5 3.5 0 0 0 0-7zM7 8h10M7 12h10M7 16h10" stroke="currentColor" stroke-width="1.6" fill="none"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 2v6m10-6v6M3 10h18" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 0 10 5.5v13L12 24 2 18.5v-13z" fill="currentColor"/><path d="m12 3 6.5 3.5-6.5 3.7-6.5-3.7z" fill="white"/></symbol>
+  <symbol id="pie" viewBox="0 0 24 24"><path d="M11 2.5a10 10 0 1 0 10.5 10.4H11zM13 1.4V11h9.6A10 10 0 0 0 13 1.4z" fill="currentColor"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 4h18M3 20h18M10 9h11m-11 6h11M7 9l-4 3 4 3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="medal" viewBox="0 0 24 24"><path d="M5 1h5l2 7H7zm9 0h5l-2 7h-5z" fill="var(--ribbon,#fa7853)"/><circle cx="12" cy="15" r="7.5" fill="currentColor"/><circle cx="12" cy="15" r="5.5" stroke="#fff9" fill="none"/></symbol>
+</svg>
+<header class="topbar">
+  <a class="brand" href="index.html"><svg class="icon" aria-hidden="true"><use href="#logo"/></svg>楚数智通&nbsp; 可信数据空间</a>
+  <span class="brand-divider" aria-hidden="true"></span>
+  <div class="space">湖北可信数据空间 <span class="joined">已入驻</span><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></div>
+  <div class="header-actions">
+    <a class="header-button" href="../index.html">门户</a>
+    <details class="role-select">
+      <summary>供数方 <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+      <div class="role-menu"><button type="button" data-close-menu>供数方首页</button><a href="../approval/index.html">数据产品审批</a></div>
+    </details>
+    <details class="account">
+      <summary class="identity">
+        <svg class="avatar" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#f3f7ff"/><path d="M8 48v-4c0-8 7-13 16-13s16 5 16 13v4" fill="#b7caf0"/><path d="m19 34 5 6 5-6-3-4h-4z" fill="#fff"/><path d="m24 38 3 10h-6z" fill="#4868dd"/><path d="M15 17a9 9 0 0 1 18 0v6a9 9 0 0 1-18 0z" fill="#f4cdb7"/><path d="M14 20v-6a10 10 0 0 1 19-2l1 8-4-5-10 1-4 5z" fill="#465678"/></svg>
+        <div>演示用户 <span class="company">　示例数据运营机构</span><small>法人经办人</small></div>
+        <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+      </summary>
+      <div class="role-menu"><button type="button" data-close-menu>退出登录</button></div>
+    </details>
+  </div>
+</header>
+<div class="layout" id="layout">
+  <aside class="sidebar" aria-label="应用中心菜单">
+    <nav id="sidebar-nav">
+      <a class="nav-row" href="index.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#home"/></svg>首页</a>
+      <section class="nav-section">
+        <h2 class="nav-heading">供方应用中心</h2>
+        <details><summary class="nav-row"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>我的数据资源<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary><div class="nav-row nav-child">资源列表</div></details>
+        <div class="nav-row"><svg class="icon" aria-hidden="true"><use href="#notes"/></svg>我响应的需求</div>
+        <details open><summary class="nav-row"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>我的产品<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary><div class="nav-row nav-child">我发布的产品</div></details>
+        <details open>
+          <summary class="nav-row"><svg class="icon" aria-hidden="true"><use href="#ticket"/></svg>我的订单<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary>
+          <div class="nav-row nav-child">未完成订单</div><div class="nav-row nav-child">已完成订单</div><div class="nav-row nav-child">订单交付记录</div><div class="nav-row nav-child">计费清算</div>
+        </details>
+        <div class="nav-row"><svg class="icon" aria-hidden="true"><use href="#ticket"/></svg>数字合约管理</div>
+        <details><summary class="nav-row"><svg class="icon" aria-hidden="true"><use href="#ticket"/></svg>数据使用授权<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary><div class="nav-row nav-child">授权记录</div></details>
+      </section>
+      <section class="nav-section nav-end">
+        <h2 class="nav-heading">通用功能中心</h2>
+        <div class="nav-row">连接器管理</div>
+        <div class="nav-row">数据管理</div>
+        <div class="nav-row">应用服务管理</div>
+        <details><summary class="nav-row">数据加工<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary><a class="nav-row nav-child" href="../index.html">数据加工工具</a></details>
+        <details><summary class="nav-row">用户中心<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary><div class="nav-row nav-child">个人信息</div></details>
+        <div class="nav-row">消息中心</div>
+      </section>
+    </nav>
+    <button class="sidebar-toggle" type="button" aria-label="折叠菜单" aria-controls="sidebar-nav" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="#collapse"/></svg></button>
+  </aside>
+  <main>
+    <svg class="header-art" aria-hidden="true" viewBox="0 0 520 220" fill="none">
+    <defs><linearGradient id="art" x1="210" y1="10" x2="390" y2="160" gradientUnits="userSpaceOnUse"><stop stop-color="#515be9"/><stop offset="1" stop-color="#ddebff"/></linearGradient></defs>
+    <path d="M4 192 292 10l192 84 25 84-265 39Z" fill="#dce9f8" fill-opacity=".58" stroke="#98b8ee" stroke-width="3"/>
+    <path d="m250 177 82-157 100 152z" fill="url(#art)" fill-opacity=".7" stroke="#edf5ff" stroke-width="4"/>
+    <path d="m295 103 92 20-55-103-6 173m81-50 28 39-196 13" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+    <path d="m186 57 81-25v108l-81 24z" fill="#dce8fc" stroke="#829ee5" stroke-width="5"/>
+    <path d="m207 70 45-13m-45 26 32-10m-32 22 42-13" stroke="#a1b8f2" stroke-width="5" stroke-linecap="round"/>
+    <path d="m207 124 12-15 6 9 21-21" stroke="#f1c282" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+    <section class="panel" aria-labelledby="orders-title">
+      <header class="panel-header">
+        <h1 id="orders-title"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>订单数据中心</h1>
+        <div class="range-bar" data-range="orders" data-default="week" aria-label="账单和交付统计周期"></div>
+      </header>
+      <div class="summary-grid">
+        <section class="metric-card mint bills">
+          <h2 class="band-title">账单数据</h2>
+          <div class="metric-values two" id="bill-values"></div>
+        </section>
+        <section class="metric-card">
+          <h2 class="band-title">交付数据</h2>
+          <div class="metric-values five" id="delivery-values"></div>
+        </section>
+      </div>
+      <section class="metric-card mint">
+        <h2 class="band-title">订单数据</h2>
+        <div class="order-body">
+          <div class="order-states" id="order-states"></div>
+          <section class="card trend-card" aria-labelledby="trend-title">
+            <header class="chart-header">
+              <h3 id="trend-title">新增订单量趋势</h3>
+              <div class="range-bar" data-range="trend" data-default="week" aria-label="订单量趋势统计周期"></div>
+            </header>
+            <div class="chart-unit">订单数（次）</div>
+            <div class="trend-plot">
+              <canvas id="trend" role="img" aria-label="新增订单量趋势"></canvas>
+              <span class="axis-y" id="axis-top" style="top:0"></span>
+              <span class="axis-y" style="top:100%">0</span>
+              <div class="axis-x" id="axis-x" aria-hidden="true"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </section>
+    <section class="panel" aria-labelledby="products-title">
+      <header class="panel-header">
+        <h2 id="products-title"><svg class="icon" aria-hidden="true"><use href="#pie"/></svg>产品数据</h2>
+        <div class="range-bar" data-range="products" data-default="year" aria-label="产品统计周期"></div>
+      </header>
+      <div class="products">
+        <section class="card product-overview">
+          <h3>产品概况</h3>
+          <section class="metric-card"><h4 class="band-title">上架数据</h4><div class="metric-values two" id="list-values"></div></section>
+          <section class="metric-card"><h4 class="band-title">登记数据</h4><div class="metric-values four" id="register-values"></div></section>
+          <section class="metric-card"><h4 class="band-title">撤销数据</h4><div class="metric-values two" id="remove-values"></div></section>
+        </section>
+        <section class="card type-card">
+          <h3>产品类型占比</h3>
+          <div class="type-chart"><div class="donut" id="donut"><canvas id="globe-art" width="170" height="170" aria-hidden="true"></canvas></div></div>
+          <ul class="type-legend" id="type-legend"></ul>
+        </section>
+        <section class="card sales-card">
+          <h3>产品销量排行TOP 10</h3>
+          <ol class="sales-list" id="sales-list"></ol>
+          <p class="no-sales" id="no-sales" hidden>该日期范围暂无销量数据</p>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const snapshot = '2026-12-09';
+const dayMs = 86400000;
+const toMs = date => Date.parse(date + 'T00:00:00Z');
+const asDate = millis => new Date(millis).toISOString().slice(0,10);
+const get = id => document.getElementById(id);
+const periodDays = {week:7,month:30,year:365};
+const periodNames = {week:'近一周',month:'近一月',year:'近一年'};
+const periodBounds = name => [asDate(toMs(snapshot) - (periodDays[name]-1)*dayMs), snapshot];
+const ranges = {orders:periodBounds('week'),trend:periodBounds('week'),products:periodBounds('year')};
+const orderGroups = [
+  {date:'2026-12-03', bills:[0,0], delivery:[0,0,0,0,0], states:[0,1,0,5,1,0]},
+  {date:'2026-11-18', bills:[480,960], delivery:[3,1,2,0,1], states:[2,3,1,4,1,1]},
+  {date:'2026-08-10', bills:[2200,780], delivery:[8,3,1,1,5], states:[1,4,2,5,2,1]}
+];
+const newOrders = [['2026-11-16',2],['2026-11-23',1],['2026-11-30',3],['2026-08-10',4],['2026-09-02',2]];
+const productTypes = [['数据集','#4964ff'],['API产品','#24c2ce'],['数据应用','#ffa016'],['数据报告','#7715fa'],['其他','#999']];
+const productGroups = [
+  {date:'2026-12-05', status:[7,0,0,2,0,1,0,0], types:[7,2,1,0,0]},
+  {date:'2026-11-20', status:[21,0,0,4,0,3,1,0], types:[22,4,1,0,0]},
+  {date:'2026-08-18', status:[88,0,0,7,0,13,1,0], types:[85,13,4,1,1]}
+];
+const sales = [
+  {name:'产品文件', dates:['2026-08-05','2026-11-20','2026-12-05']},
+  {name:'文件产品', dates:['2026-08-17','2026-08-18','2026-12-05']},
+  {name:'加工', dates:['2026-11-24']},
+  {name:'示例城市群跨区域政务服务数据', dates:['2026-08-08']}
+];
+const rankColors = [
+  ['#ffe78d','#ffc814','#fff4e5','#e68d00','#ffb928','#ff7653'],
+  ['#c6d5e0','#8396a1','#efedf4','#7b7b89','#a8bcf8','#5f82e9'],
+  ['#e8cd9e','#825e37','#f2eeee','#825e37','#dab099','#b9633d'],
+  ['#9cc1f1','#9cc1f1','#ecf3fc','#1465d8','#9cc1f1','#9cc1f1']
+];
+const icon = name => '<svg class="icon" aria-hidden="true"><use href="#'+name+'"/></svg>';
+const inRange = (date,range) => date >= range[0] && date <= range[1];
+function valuesFor(rows, key, width, range) {
+  const sum = Array(width).fill(0);
+  for (const row of rows) if (inRange(row.date,range)) row[key].forEach((value,index) => { sum[index] += value; });
+  return sum;
+}
+function setMetrics(id, names, values, colors = [], suffix = '') {
+  get(id).innerHTML = names.map((name,index) =>
+    '<dl class="metric"><dt>'+name+'</dt><dd><strong class="number '+(colors[index] || '')+'">'+values[index]+
+    '</strong>'+(suffix ? '<small>'+suffix+'</small>' : '')+'</dd></dl>').join('');
+}
+function renderOrders() {
+  const range = ranges.orders;
+  setMetrics('bill-values',['已支付总金额','待支付总金额'],valuesFor(orderGroups,'bills',2,range),['green'],'元');
+  setMetrics('delivery-values',['已交付','未交付','交付中','中止交付','已结束'],valuesFor(orderGroups,'delivery',5,range),['blue']);
+  const counts = valuesFor(orderGroups,'states',6,range);
+  get('order-states').innerHTML = ['待签约','已签约','待提交','已提交','协商中','待确认'].map((name,index) =>
+    '<dl class="order-state"><dt>'+name+'</dt><dd><strong class="number">'+counts[index]+'</strong><small>次</small></dd></dl>').join('');
+}
+function renderTrend() {
+  const canvas = get('trend');
+  const {width,height} = canvas.getBoundingClientRect();
+  if (!width || !height) return;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width*ratio);
+  canvas.height = Math.round(height*ratio);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio,ratio);
+  const [begin,end] = ranges.trend.map(toMs);
+  const days = (end-begin)/dayMs+1;
+  const count = Math.min(days,7);
+  const bins = Array(count).fill(0);
+  for (const [date,amount] of newOrders) {
+    const d = (toMs(date)-begin)/dayMs;
+    if (d >= 0 && d < days) bins[Math.min(count-1,Math.floor(d*count/days))] += amount;
+  }
+  const max = Math.max(1,...bins);
+  get('axis-top').textContent = max;
+  get('axis-x').style.setProperty('--ticks',count);
+  const dates = bins.map((_,i) => asDate(begin+Math.floor(i*days/count)*dayMs));
+  get('axis-x').innerHTML = dates.map(date => '<span>'+date+'</span>').join('');
+  canvas.setAttribute('aria-label','新增订单量趋势。'+dates.map((date,i) => date+'，'+bins[i]+'次').join('；'));
+
+  ctx.strokeStyle = '#d8e4f2';
+  ctx.beginPath(); ctx.moveTo(0,0.5); ctx.lineTo(width,0.5); ctx.stroke();
+  ctx.strokeStyle = '#cdcdcd';
+  ctx.beginPath(); ctx.moveTo(0.5,0); ctx.lineTo(0.5,height-1); ctx.lineTo(width,height-1); ctx.stroke();
+
+  const points = bins.map((value,i) => [width*(i+.5)/count,2+(height-4)*(1-value/max)]);
+  ctx.strokeStyle = '#1f5cff';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  points.forEach(([x,y],index) => index ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.stroke();
+  for (const [x,y] of points) {
+    ctx.beginPath(); ctx.arc(x,y,2,0,2*Math.PI);
+    ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke();
+  }
+}
+function renderProducts() {
+  const range = ranges.products;
+  const counts = valuesFor(productGroups,'status',8,range);
+  setMetrics('list-values',['已上架','上架审核中'],counts.slice(0,2),['blue']);
+  setMetrics('register-values',['已登记','待登记','登记审核中','登记驳回'],counts.slice(2,6),['','','','red']);
+  setMetrics('remove-values',['已撤销','撤销审核中'],counts.slice(6),['orange']);
+  const types = valuesFor(productGroups,'types',5,range);
+  const total = types.reduce((a,b) => a+b,0);
+  let stop = 0;
+  const bands = [];
+  get('type-legend').innerHTML = productTypes.map(([label,color],i) => {
+    if (types[i]) {
+      const start = stop;
+      stop += types[i]/total*360;
+      bands.push(color+' '+start+'deg '+Math.max(start,stop-.65)+'deg','#fff '+Math.max(start,stop-.65)+'deg '+stop+'deg');
+    }
+    return '<li><span><i class="swatch" style="background:'+color+'"></i>'+label+'</span><span>'+types[i]+'个</span><span>'+
+      (total ? Math.round(types[i]/total*100) : 0)+'%</span></li>';
+  }).join('');
+  get('donut').style.background = total ? 'conic-gradient('+bands.join(',')+')' : '#e9edf2';
+
+  const ranking = sales.map(item => ({name:item.name, count:item.dates.filter(date=>inRange(date,range)).length}))
+    .filter(item=>item.count).sort((a,b)=>b.count-a.count).slice(0,10);
+  get('no-sales').hidden = Boolean(ranking.length);
+  get('sales-list').innerHTML = ranking.map((item,i) => {
+    const [from,to,track,count,medal,ribbon] = rankColors[Math.min(i,3)];
+    const medalMarkup = i<3
+      ? '<span class="rank medal" style="color:'+medal+';--ribbon:'+ribbon+'" aria-label="第 '+(i+1)+' 名">'+icon('medal')+'</span>'
+      : '<span class="rank">'+String(i+1).padStart(2,'0')+'</span>';
+    return '<li><div class="rank-name">'+medalMarkup+'<span>'+item.name+'</span></div>'+
+      '<div class="sales-track" style="--from:'+from+';--to:'+to+';--track:'+track+';--count:'+count+'">'+
+      '<span class="sales-fill" style="width:'+item.count/ranking[0].count*100+'%"></span><span class="sales-count">'+item.count+'</span></div></li>';
+  }).join('');
+}
+
+function drawGlobe() {
+  const canvas = get('globe-art');
+  const ctx = canvas.getContext('2d');
+  const center = 85;
+  const radius = 70;
+  const shade = ctx.createRadialGradient(65,58,5,center,center,radius);
+  shade.addColorStop(0,'#e8f8ff'); shade.addColorStop(.75,'#eff9fe'); shade.addColorStop(1,'#c0e2f7');
+  ctx.beginPath(); ctx.arc(center,center,radius,0,2*Math.PI); ctx.fillStyle = shade; ctx.fill();
+  ctx.strokeStyle = '#90cbe9aa'; ctx.lineWidth = 1.15;
+  for (let longitude = -60; longitude <= 60; longitude += 30) {
+    ctx.beginPath();
+    ctx.ellipse(center,center,Math.max(5,Math.abs(longitude)*1.14),radius,-.32,0,2*Math.PI);
+    ctx.stroke();
+  }
+  for (let latitude = -60; latitude <= 60; latitude += 20) {
+    const offset = Math.sin(latitude*Math.PI/180)*radius*.8;
+    ctx.beginPath(); ctx.ellipse(center,center+offset,Math.sqrt(radius*radius-offset*offset),8,-.2,0,2*Math.PI); ctx.stroke();
+  }
+  ctx.save();
+  ctx.beginPath(); ctx.arc(center,center,radius-1,0,2*Math.PI); ctx.clip();
+  for (let y=29;y<145;y+=4) {
+    for (let x=25;x<151;x+=4) {
+      const land = (((x-99)/38)**2+((y-63)/22)**2<1) ||
+        (((x-80)/19)**2+((y-99)/33)**2<1) || (((x-128)/15)**2+((y-116)/12)**2<1) ||
+        (((x-45)/18)**2+((y-55)/18)**2<1);
+      if (!land || (x*7+y*11)%19<5) continue;
+      ctx.fillStyle = (x+y)%3 ? '#45acd282' : '#1879b086';
+      ctx.fillRect(x,y,1.8,1.8);
+    }
+  }
+  ctx.restore();
+}
+const renders = {orders:renderOrders,trend:renderTrend,products:renderProducts};
+document.querySelectorAll('[data-range]').forEach(bar => {
+  const key = bar.dataset.range;
+  const defaultPeriod = bar.dataset.default;
+  bar.innerHTML = '<div class="range-presets">'+Object.entries(periodNames).map(([name,label]) =>
+    '<button type="button" data-period="'+name+'" aria-pressed="'+(name===defaultPeriod)+'">'+label+'</button>').join('')+
+    '</div><details class="range-picker"><summary class="placeholder" aria-label="选择日期范围">'+
+    '<span class="date-label">开始日期</span><span aria-hidden="true">→</span><span class="date-label">结束日期</span>'+icon('calendar')+
+    '</summary><form class="range-popover"><label>开始日期 <input type="date" name="start" required></label>'+
+    '<label>结束日期 <input type="date" name="end" required></label><p role="alert" hidden></p>'+
+    '<div class="range-actions"><button type="button" data-reset>重置</button><button type="submit">确定</button></div></form></details>';
+  const picker = bar.querySelector('details');
+  const summary = picker.querySelector('summary');
+  const fields = [...picker.querySelectorAll('input')];
+  const labels = [...summary.querySelectorAll('.date-label')];
+  const warning = picker.querySelector('[role=alert]');
+  const buttons = [...bar.querySelectorAll('[data-period]')];
+  function applyRange(range, period) {
+    ranges[key] = range;
+    buttons.forEach(button => button.setAttribute('aria-pressed',button.dataset.period===period));
+    summary.classList.toggle('placeholder',Boolean(period));
+    labels[0].textContent = period ? '开始日期' : range[0];
+    labels[1].textContent = period ? '结束日期' : range[1];
+    fields.forEach((field,i) => {field.value = period ? '' : range[i];});
+    warning.hidden = true;
+    picker.open = false;
+    renders[key]();
+  }
+  buttons.forEach(button => button.addEventListener('click',() => applyRange(periodBounds(button.dataset.period),button.dataset.period)));
+  picker.querySelector('[data-reset]').addEventListener('click',() => applyRange(periodBounds(defaultPeriod),defaultPeriod));
+  picker.querySelector('form').addEventListener('submit',event => {
+    event.preventDefault();
+    const [start,end] = fields.map(field => field.value);
+    if (end<start) {
+      warning.textContent = '结束日期不能早于开始日期';
+      warning.hidden = false;
+      return;
+    }
+    applyRange([start,end],null);
+  });
+});
+document.querySelector('.sidebar-toggle').addEventListener('click',event => {
+  const mobile = window.matchMedia('(max-width:620px)').matches;
+  const expanded = mobile
+    ? document.querySelector('.sidebar').classList.toggle('mobile-expanded')
+    : !get('layout').classList.toggle('is-collapsed');
+  event.currentTarget.setAttribute('aria-expanded',String(expanded));
+  event.currentTarget.setAttribute('aria-label',expanded ? '折叠菜单' : '展开菜单');
+});
+if (window.matchMedia('(max-width:620px)').matches) {
+  const toggle = document.querySelector('.sidebar-toggle');
+  toggle.setAttribute('aria-expanded','false');
+  toggle.setAttribute('aria-label','展开菜单');
+}
+document.addEventListener('click',event => {
+  event.target.closest('[data-close-menu]')?.closest('details').removeAttribute('open');
+  document.querySelectorAll('.range-picker[open],.role-select[open],.account[open]').forEach(menu => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+});
+document.addEventListener('keydown',event => {
+  if (event.key !== 'Escape') return;
+  const menu = document.activeElement?.closest('.range-picker[open],.role-select[open],.account[open]');
+  if (menu) { menu.open = false; menu.querySelector('summary').focus(); }
+});
+renderOrders();
+renderProducts();
+drawGlobe();
+new ResizeObserver(renderTrend).observe(document.querySelector('.trend-plot'));
+</script>
+</body>
+</html>
