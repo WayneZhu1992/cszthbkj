@@ -45,6 +45,7 @@ summary::-webkit-details-marker { display:none }
 }
 .role-menu a,.role-menu button { display:block; width:100%; border:0; text-align:left; background:white; padding:8px 10px; border-radius:3px; white-space:nowrap }
 .role-menu a:hover,.role-menu button:hover { background:#eef2ff; color:#3654ec }
+.role-menu a[aria-current=true] { background:#eef2ff; color:#3654ec; font-weight:600 }
 .account { margin-left:10px }
 .identity { display:flex; align-items:center; gap:8px }
 .avatar { width:42px; height:42px; border-radius:50% }
@@ -243,6 +244,84 @@ main::before {
 .rank-badge { display:inline-grid; place-items:center; width:23px; height:23px; border-radius:4px; color:#606060; background:#eef1f7 }
 .rank-table tr:nth-child(-n+3) .rank-badge { color:#fff; background:#4964ff }
 .no-ranking { padding:28px 12px; color:#888; text-align:center }
+.buyer-home { display:none }
+[data-app-role=buyer] .buyer-home { display:block }
+[data-app-role=buyer] .supplier-home { display:none }
+.buyer-shortcuts,.buyer-recommended { display:flex; flex-wrap:wrap; gap:12px 26px; padding:10px 4px 6px }
+.buyer-quick-empty { min-height:76px; display:flex; justify-content:center; align-items:center; gap:16px; color:var(--muted) }
+.buyer-quick-empty > .icon { width:44px; height:44px; padding:9px; color:var(--blue); background:#eff4ff; border-radius:10px }
+.buyer-shortcut { display:grid; justify-items:center; gap:7px; min-width:64px; color:#424853; font-size:13px }
+.buyer-shortcut .icon { width:32px; height:32px; padding:7px; color:#fff; border-radius:4px; background:var(--shortcut-color,#3974e9) }
+.buyer-shortcut-settings { margin:0 auto; width:max-content; max-width:100% }
+.buyer-shortcut-settings summary { width:max-content; margin:auto; padding:5px 12px; color:#3654ec; border:1px solid #6c87ff; border-radius:4px }
+.buyer-shortcut-settings fieldset { display:flex; flex-wrap:wrap; gap:6px 14px; margin:10px 0 0; padding:9px; border:1px solid #e5eaf5; color:#444 }
+.buyer-order-grid { display:grid; grid-template-columns:minmax(0,.43fr) minmax(0,1fr); gap:16px }
+.buyer-order-grid .metric-card { background:#fbfdff }
+.buyer-bills .metric-values { gap:16px; padding-block:12px }
+.buyer-order-stats { display:grid; gap:14px }
+.buyer-order-stats .metric-values { grid-template-columns:repeat(var(--buyer-columns),minmax(0,1fr)); padding-block:10px }
+.buyer-main-grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:16px; margin-bottom:16px }
+.buyer-main-grid .panel { margin:0 }
+.buyer-demand-stack { display:grid; gap:8px }
+.buyer-demand-stack .metric-values { grid-template-columns:repeat(var(--buyer-columns,1),minmax(0,1fr)); min-height:62px }
+.buyer-products-grid { display:grid; grid-template-columns:minmax(0,.43fr) minmax(0,1fr); gap:12px }
+.buyer-owned {
+  display:flex; flex-direction:column; gap:16px; min-height:252px; padding:16px; border:1px solid #c2d9ff; border-radius:4px;
+  background:radial-gradient(ellipse at 88% 94%,#eff5ff 5%,transparent 37%),
+    repeating-linear-gradient(152deg,transparent 0 42px,#fff4 44px 51px,transparent 54px 68px),linear-gradient(130deg,#edf4ff,#d5e6ff,#eaf2ff);
+}
+.buyer-owned .metric { padding:13px; background:#fdfdff; border-radius:4px }
+.buyer-owned .metric dt { display:flex; align-items:center; gap:6px }
+.buyer-owned .metric dt .icon { color:#858585 }
+.buyer-owned .metric dd { padding:6px 0 0 23px }
+.buyer-analytics { display:grid; gap:12px }
+#buyer-product-analytics,#buyer-product-usage { scroll-margin-top:calc(var(--header) + 12px) }
+.buyer-operation-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+.buyer-operation-metrics .metric { padding:10px 14px; border:1px solid #e5ebfa; border-radius:4px; background:#f7f9ff }
+.buyer-operation-metrics .metric dd { margin-top:4px }
+.buyer-type-cards { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin-top:12px }
+.buyer-type-card { display:grid; gap:4px; padding:10px 12px; text-align:left; background:#f7f9ff; border:1px solid #e5ebfa; border-radius:4px; color:#515966; cursor:pointer }
+.buyer-type-card:hover,.buyer-type-card[aria-pressed=true] { border-color:#5975f3; background:#eef3ff }
+.buyer-type-card[aria-pressed=true] { box-shadow:inset 0 2px #5975f3; color:#304bc8 }
+.buyer-type-card .number { font-size:20px; font-variant-numeric:tabular-nums }
+.buyer-type-card small { margin-left:4px; color:var(--muted); font-size:12px }
+.buyer-ranking-header { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:5px 12px; margin-top:16px }
+.buyer-ranking-meta,.buyer-pagination { color:var(--muted); font-size:12px }
+.buyer-detail-scroll { max-width:100%; overflow:auto; margin-top:10px }
+.buyer-detail-table { width:100%; min-width:630px; border-collapse:collapse; text-align:left; font-size:13px; font-variant-numeric:tabular-nums }
+.buyer-detail-table th,.buyer-detail-table td { padding:8px 12px; white-space:nowrap; border-bottom:1px solid var(--line) }
+.buyer-detail-table th { background:#f5f7fb; color:#515966; font-weight:500 }
+.buyer-detail-table :is(th,td):nth-child(n+4):nth-child(-n+6) { text-align:right }
+.buyer-detail-table :is(th,td):first-child { width:56px; text-align:center }
+.buyer-detail-table td:nth-child(4) { color:#3858eb; font-weight:600 }
+.buyer-detail-table .buyer-leading-rank { display:inline-grid; place-items:center; min-width:22px; min-height:22px; border-radius:4px; background:#edf2ff; color:#3858eb; font-weight:600 }
+.buyer-detail-table td[colspan] { padding-block:20px; text-align:center; color:var(--muted) }
+.buyer-pagination { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px 12px; margin-top:12px }
+.buyer-page-buttons { display:flex; flex-wrap:wrap; gap:4px }
+.buyer-page-buttons button { min-width:28px; min-height:28px; padding:3px 7px; color:inherit; background:white; border:1px solid var(--line); border-radius:4px; cursor:pointer }
+.buyer-page-buttons button:not(:disabled):hover,.buyer-page-buttons button[aria-current=page] { color:#3858eb; border-color:#5975f3; background:#f3f6ff }
+.buyer-page-buttons button:disabled { color:#9299a6; cursor:default }
+.buyer-operation-note { margin:8px 0 0; color:#666; font-size:12px }
+@media(max-width:1160px) {
+  .buyer-main-grid { grid-template-columns:1fr }
+}
+@media(max-width:1020px) {
+  .buyer-type-cards { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:860px) {
+  .buyer-order-grid { grid-template-columns:1fr }
+  .buyer-order-stats .metric-values { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:8px }
+}
+@media(max-width:480px) {
+  .buyer-type-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .buyer-products-grid { grid-template-columns:1fr }
+  .buyer-owned { flex-direction:row; min-height:0; gap:8px }
+  .buyer-owned .metric { flex:1 }
+  .buyer-analytics .updated-at { white-space:normal }
+  .buyer-operation-metrics { gap:5px }
+  .buyer-operation-metrics .metric { padding:8px }
+  .buyer-operation-metrics .metric dt { font-size:12px; white-space:normal }
+}
 @media(max-width:1450px) {
   main { padding-right:20px }
   .header-actions { gap:16px }
@@ -275,12 +354,14 @@ main::before {
   .layout,.layout.is-collapsed { grid-template-columns:minmax(0,1fr) }
   .sidebar { position:relative; top:auto; height:auto; border:0; max-height:62vh; }
   .sidebar:not(.mobile-expanded) nav { display:none }
+  .is-collapsed .sidebar nav { visibility:visible }
   .sidebar-toggle { height:34px; background:#fff }
   .sidebar nav { order:2 }
   .header-button { min-width:48px; padding:0 9px }
   .role-select summary { min-width:0; padding:0 7px }
   .header-actions { gap:8px }
   .account { display:none }
+  .role-select .role-menu { min-width:max-content }
   .products { grid-template-columns:1fr }
   .usage-chart { height:238px }
   .usage-x-axis { font-size:10px }
@@ -297,6 +378,14 @@ main::before {
   .metric-values { padding-inline:9px }
   .order-state dt { font-size:14px }
   .range-picker summary,.trend-card .range-picker summary { width:238px }
+}
+@media(max-width:420px) {
+  .topbar { padding-inline:9px }
+  .brand { font-size:14px; gap:4px }
+  .brand .icon { width:20px; height:22px }
+  .header-actions { gap:5px }
+  .role-select summary { font-size:12px }
+  .role-select summary .icon { width:12px }
 }
 </style>
 </head>
@@ -322,8 +411,8 @@ main::before {
   <div class="header-actions">
     <a class="header-button" href="../index.html">门户</a>
     <details class="role-select">
-      <summary>供数方 <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-      <div class="role-menu"><button type="button" data-close-menu>供数方首页</button><a href="../approval/index.html">数据产品审批</a></div>
+      <summary><span data-current-role>供数方</span><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+      <div class="role-menu" aria-label="可切换角色"></div>
     </details>
     <details class="account">
       <summary class="identity">
@@ -337,30 +426,7 @@ main::before {
 </header>
 <div class="layout" id="layout">
   <aside class="sidebar" aria-label="应用中心菜单">
-    <nav id="sidebar-nav">
-      <a class="nav-row" href="index.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#home"/></svg>首页</a>
-      <section class="nav-section">
-        <h2 class="nav-heading">供方应用中心</h2>
-        <details><summary class="nav-row"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>我的数据资源<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary><div class="nav-row nav-child">资源列表</div></details>
-        <div class="nav-row"><svg class="icon" aria-hidden="true"><use href="#notes"/></svg>我响应的需求</div>
-        <details open><summary class="nav-row"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>我的产品<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary><div class="nav-row nav-child">我发布的产品</div></details>
-        <details open>
-          <summary class="nav-row"><svg class="icon" aria-hidden="true"><use href="#ticket"/></svg>我的订单<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary>
-          <div class="nav-row nav-child">未完成订单</div><div class="nav-row nav-child">已完成订单</div><div class="nav-row nav-child">订单交付记录</div><div class="nav-row nav-child">计费清算</div>
-        </details>
-        <div class="nav-row"><svg class="icon" aria-hidden="true"><use href="#ticket"/></svg>数字合约管理</div>
-        <details><summary class="nav-row"><svg class="icon" aria-hidden="true"><use href="#ticket"/></svg>数据使用授权<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary><div class="nav-row nav-child">授权记录</div></details>
-      </section>
-      <section class="nav-section nav-end">
-        <h2 class="nav-heading">通用功能中心</h2>
-        <div class="nav-row">连接器管理</div>
-        <div class="nav-row">数据管理</div>
-        <div class="nav-row">应用服务管理</div>
-        <details><summary class="nav-row">数据加工<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary><a class="nav-row nav-child" href="../index.html">数据加工工具</a></details>
-        <details><summary class="nav-row">用户中心<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></summary><div class="nav-row nav-child">个人信息</div></details>
-        <div class="nav-row">消息中心</div>
-      </section>
-    </nav>
+    <nav id="sidebar-nav" data-app-navigation="home" aria-label="角色菜单"></nav>
     <button class="sidebar-toggle" type="button" aria-label="折叠菜单" aria-controls="sidebar-nav" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="#collapse"/></svg></button>
   </aside>
   <main>
@@ -373,6 +439,7 @@ main::before {
     <path d="m207 70 45-13m-45 26 32-10m-32 22 42-13" stroke="#a1b8f2" stroke-width="5" stroke-linecap="round"/>
     <path d="m207 124 12-15 6 9 21-21" stroke="#f1c282" stroke-width="4" stroke-linecap="round"/>
   </svg>
+    <div class="supplier-home">
     <section class="panel" aria-labelledby="orders-title">
       <header class="panel-header">
         <h1 id="orders-title"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>订单数据中心</h1>
@@ -483,8 +550,117 @@ main::before {
         </section>
       </div>
     </section>
+    </div>
+    <div class="buyer-home">
+      <section class="panel" aria-labelledby="buyer-quick-title">
+        <header class="panel-header"><h2 id="buyer-quick-title"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>常用功能</h2></header>
+        <div id="buyer-quick-empty" class="buyer-quick-empty">
+          <svg class="icon" aria-hidden="true"><use href="#cube"/></svg>
+          <span>未配置常用功能</span>
+        </div>
+        <div id="buyer-shortcuts" class="buyer-shortcuts" hidden></div>
+        <details class="buyer-shortcut-settings">
+          <summary id="buyer-shortcuts-action">立即配置</summary>
+          <fieldset id="buyer-shortcut-options"><legend>选择常用功能</legend></fieldset>
+        </details>
+      </section>
+      <section class="panel" aria-labelledby="buyer-recommended-title">
+        <header class="panel-header"><h2 id="buyer-recommended-title"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>推荐功能</h2></header>
+        <div id="buyer-recommended" class="buyer-recommended"></div>
+      </section>
+      <section class="panel" aria-labelledby="buyer-orders-title">
+        <header class="panel-header">
+          <h2 id="buyer-orders-title"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>订单数据中心</h2>
+          <div class="range-bar" data-range="buyerOrders" data-default="week" aria-label="需数方订单统计周期"></div>
+        </header>
+        <div class="buyer-order-grid">
+          <section class="metric-card mint buyer-bills"><h3 class="band-title">账单数据</h3><div class="metric-values" id="buyer-bills"></div></section>
+          <div class="buyer-order-stats">
+            <section class="metric-card"><h3 class="band-title">订单数据</h3><div class="metric-values" id="buyer-order-counts" style="--buyer-columns:6"></div></section>
+            <section class="metric-card"><h3 class="band-title">交付数据</h3><div class="metric-values" id="buyer-delivery-counts" style="--buyer-columns:5"></div></section>
+          </div>
+        </div>
+      </section>
+      <div class="buyer-main-grid">
+        <section class="panel" aria-labelledby="buyer-demand-title">
+          <header class="panel-header">
+            <h2 id="buyer-demand-title"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>我的需求</h2>
+            <div class="range-bar" data-range="buyerDemand" data-default="week" aria-label="需求统计周期"></div>
+          </header>
+          <div class="buyer-demand-stack">
+            <section class="metric-card"><h3 class="band-title">提交需求</h3><div class="metric-values" id="buyer-demand-submit"></div></section>
+            <section class="metric-card mint"><h3 class="band-title">审核需求</h3><div class="metric-values" id="buyer-demand-review" style="--buyer-columns:3"></div></section>
+            <section class="metric-card"><h3 class="band-title">下架需求</h3><div class="metric-values" id="buyer-demand-remove"></div></section>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="buyer-products-title">
+          <header class="panel-header">
+            <h2 id="buyer-products-title"><svg class="icon" aria-hidden="true"><use href="#pie"/></svg>我的产品</h2>
+            <div class="range-bar" data-range="buyerProducts" data-default="year" aria-label="需数方产品统计周期"></div>
+          </header>
+          <div class="buyer-products-grid">
+            <div class="buyer-owned">
+              <dl class="metric"><dt><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>我买到的</dt><dd><strong class="number blue" id="buyer-purchased"></strong><small>个</small></dd></dl>
+              <dl class="metric"><dt><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>我收藏的</dt><dd><strong class="number orange" id="buyer-favorites"></strong><small>个</small></dd></dl>
+            </div>
+            <section class="card">
+              <h3>数据用量TOP 5</h3>
+              <ol class="sales-list" id="buyer-ranking"></ol>
+              <p class="no-sales" id="buyer-no-ranking" hidden>该日期范围暂无调用数据</p>
+            </section>
+          </div>
+        </section>
+      </div>
+      <section class="panel" id="buyer-product-analytics" aria-labelledby="buyer-analytics-title">
+        <header class="panel-header">
+          <h2 id="buyer-analytics-title"><svg class="icon" aria-hidden="true"><use href="#pie"/></svg><span class="red">产品运营数据</span></h2>
+          <span class="chart-unit">与「我的产品」共用统计周期</span>
+        </header>
+        <div class="buyer-analytics">
+          <div class="buyer-operation-metrics" id="buyer-operation-metrics" aria-live="polite"></div>
+          <section class="card" aria-labelledby="buyer-trend-title">
+            <header class="chart-header">
+              <h3 class="red" id="buyer-trend-title">已购产品调用趋势</h3>
+              <time class="updated-at" id="buyer-updated"></time>
+            </header>
+            <div class="chart-unit" id="buyer-usage-chart-unit" aria-live="polite"></div>
+            <div class="usage-chart" id="buyer-usage-plot">
+              <canvas id="buyer-usage-chart" role="img" aria-describedby="buyer-usage-chart-unit"></canvas>
+              <div class="usage-y-axis" id="buyer-usage-y-axis" aria-hidden="true"></div>
+              <div class="usage-x-axis" id="buyer-usage-x-axis" aria-hidden="true"></div>
+              <output class="usage-tooltip" id="buyer-usage-tooltip" hidden></output>
+              <div class="usage-empty" id="buyer-usage-empty" hidden>该日期范围暂无使用数据</div>
+            </div>
+            <p class="buyer-operation-note">调用按发生时间统计，包含以前购买的产品在所选周期内的调用。</p>
+          </section>
+          <section class="card" id="buyer-product-usage" aria-labelledby="buyer-usage-title">
+            <h3 class="red" id="buyer-usage-title">已购产品使用统计</h3>
+            <div class="buyer-type-cards" id="buyer-type-filter" role="group" aria-label="按产品类型筛选调用排行"></div>
+            <div class="buyer-ranking-header">
+              <h4 class="red" id="buyer-ranking-title">产品调用排行 TOP 20</h4>
+              <span class="buyer-ranking-meta" id="buyer-usage-total" aria-live="polite"></span>
+            </div>
+            <div class="buyer-detail-scroll" tabindex="0" role="region" aria-label="已购产品调用明细">
+              <table class="buyer-detail-table" aria-labelledby="buyer-ranking-title">
+                <thead><tr><th scope="col">排名</th><th scope="col">产品名称</th><th scope="col">产品类型</th><th scope="col" aria-sort="descending">调用总次数</th><th scope="col">成功次数</th><th scope="col">失败次数</th><th scope="col">周期内最近调用</th></tr></thead>
+                <tbody id="buyer-usage-details"></tbody>
+              </table>
+            </div>
+            <nav class="buyer-pagination" aria-label="调用排行分页">
+              <span id="buyer-page-status" aria-live="polite"></span>
+              <div class="buyer-page-buttons" id="buyer-page-buttons">
+                <button type="button" data-page="prev">上一页</button>
+                <button type="button" data-page="next">下一页</button>
+              </div>
+            </nav>
+            <p class="buyer-operation-note">卡片统计所选周期内的全部调用（含成功和失败）；排行只展示当前类型有调用的前 20 个产品。</p>
+          </section>
+        </div>
+      </section>
+    </div>
   </main>
 </div>
+<script src="../app-navigation.js"></script>
 <script>
 const dayMs = 86400000;
 const toMs = date => Date.parse(date + 'T00:00:00Z');
@@ -509,6 +685,8 @@ const periodNames = {week:'近一周',month:'近一月',year:'近一年'};
 const periodBounds = (name,end = snapshot) => [asDate(toMs(end) - (periodDays[name]-1)*dayMs), end];
 const ranges = {orders:periodBounds('week'),trend:periodBounds('week'),products:periodBounds('year',productClock.date)};
 let productPeriod = 'year';
+const buyerPeriods = {buyerOrders:'week',buyerDemand:'week',buyerProducts:'year'};
+for (const [key,period] of Object.entries(buyerPeriods)) ranges[key] = periodBounds(period,productClock.date);
 const orderGroups = [
   {date:'2026-12-03', bills:[0,0], delivery:[0,0,0,0,0], states:[0,1,0,5,1,0]},
   {date:'2026-11-18', bills:[480,960], delivery:[3,1,2,0,1], states:[2,3,1,4,1,1]},
@@ -687,8 +865,13 @@ function renderProducts() {
 
   const ranking = sales.map(item => ({name:item.name, count:item.dates.filter(date=>inRange(date,range)).length}))
     .filter(item=>item.count).sort((a,b)=>b.count-a.count).slice(0,10);
-  get('no-sales').hidden = Boolean(ranking.length);
-  get('sales-list').innerHTML = ranking.map((item,i) => {
+  renderSalesRanking('sales-list','no-sales',ranking);
+  renderProductActivity();
+}
+
+function renderSalesRanking(list,empty,ranking) {
+  get(empty).hidden = Boolean(ranking.length);
+  get(list).innerHTML = ranking.map((item,i) => {
     const [from,to,track,count,medal,ribbon] = rankColors[Math.min(i,3)];
     const medalMarkup = i<3
       ? '<span class="rank medal" style="color:'+medal+';--ribbon:'+ribbon+'" aria-label="第 '+(i+1)+' 名">'+icon('medal')+'</span>'
@@ -697,7 +880,6 @@ function renderProducts() {
       '<div class="sales-track" style="--from:'+from+';--to:'+to+';--track:'+track+';--count:'+count+'">'+
       '<span class="sales-fill" style="width:'+item.count/ranking[0].count*100+'%"></span><span class="sales-count">'+item.count+'</span></div></li>';
   }).join('');
-  renderProductActivity();
 }
 
 function renderProductActivity() {
@@ -731,18 +913,22 @@ function getUsageTrendSeries(days, range, monthly) {
 }
 
 function renderUsageTrend() {
-  const canvas = get('usage-chart');
+  const label = trendMetric === 'orders' ? '订购' : '调用';
+  const total = trendMetric === 'orders' ? productActivity.orders : productActivity.metrics.calls;
+  drawUsageTrend('usage',usageTrendSeries,ranges.products,trendMetric,label,total);
+}
+
+function drawUsageTrend(prefix,series,range,metric,label,total) {
+  const canvas = get(prefix+'-chart');
   const {width,height} = canvas.getBoundingClientRect();
   if (!width || !height) return;
 
-  const label = trendMetric === 'orders' ? '订购' : '调用';
-  const total = trendMetric === 'orders' ? productActivity.orders : productActivity.metrics.calls;
-  const {rows,firstIndex,count,dateAt,monthly} = usageTrendSeries;
+  const {rows,firstIndex,count,dateAt,monthly} = series;
   const interval = monthly ? '每月' : '每日';
-  get('usage-chart-unit').textContent = `${interval}${label}次数（次） · 所选周期共 ${countFormat.format(total)} 次`;
-  canvas.setAttribute('aria-label',`${interval}${label}次数趋势，${ranges.products[0]} 至 ${ranges.products[1]}`);
-  get('usage-tooltip').hidden = true;
-  get('usage-empty').hidden = rows.length > 0;
+  get(prefix+'-chart-unit').textContent = `${interval}${label}次数（次） · 所选周期共 ${countFormat.format(total)} 次`;
+  canvas.setAttribute('aria-label',`${interval}${label}次数趋势，${range[0]} 至 ${range[1]}`);
+  get(prefix+'-tooltip').hidden = true;
+  get(prefix+'-empty').hidden = rows.length > 0;
 
   const ratio = window.devicePixelRatio || 1;
   canvas.width = Math.round(width*ratio);
@@ -752,17 +938,17 @@ function renderUsageTrend() {
   const plotWidth = width - 8;
   const plotHeight = height - 8;
   const xFor = index => 4 + (count > 1 ? index/(count-1) : .5)*plotWidth;
-  const peak = Math.max(4,...rows.map(row => row[trendMetric]));
+  const peak = Math.max(4,...rows.map(row => row[metric]));
   const magnitude = 10**Math.floor(Math.log10(peak/4));
   const step = Math.max(1,Math.ceil(peak/4/magnitude)*magnitude);
   const top = step*4;
-  get('usage-y-axis').innerHTML = [4,3,2,1,0].map(tick =>
+  get(prefix+'-y-axis').innerHTML = [4,3,2,1,0].map(tick =>
     `<span style="top:${(4-tick)*25}%">${countFormat.format(tick*step)}</span>`).join('');
   const maxTicks = monthly ? Math.floor(width/76) : Math.min(8,Math.floor(width/105));
   const tickCount = Math.min(count,Math.max(2,maxTicks));
   const ticks = Array.from({length:tickCount},(_,index) =>
     tickCount === 1 ? 0 : Math.round(index*(count-1)/(tickCount-1)));
-  get('usage-x-axis').innerHTML = ticks.map(index =>
+  get(prefix+'-x-axis').innerHTML = ticks.map(index =>
     `<span style="left:${xFor(index)/width*100}%">${dateAt(index)}</span>`).join('');
 
   ctx.strokeStyle = '#e8edf5';
@@ -773,7 +959,7 @@ function renderUsageTrend() {
     ctx.lineTo(width,y);
     ctx.stroke();
   }
-  const points = rows.map((row,index) => [xFor(firstIndex+index),4+plotHeight*(1-row[trendMetric]/top)]);
+  const points = rows.map((row,index) => [xFor(firstIndex+index),4+plotHeight*(1-row[metric]/top)]);
   if (!points.length) return;
 
   const fill = ctx.createLinearGradient(0,0,0,height);
@@ -871,7 +1057,193 @@ function drawGlobe() {
   }
   ctx.restore();
 }
-const renders = {orders:renderOrders,trend:renderTrend,products:renderProducts};
+const buyerSampleDay = toMs(productClock.date);
+const buyerDate = daysAgo => asDate(buyerSampleDay - daysAgo*dayMs);
+const buyerSubscriptions = [
+  {name:'产业园区监测分析',type:'数据应用',subscribed:buyerDate(177),delivered:buyerDate(175),price:480,calls:[168,135,79,27,3]},
+  {name:'企业经营核验',type:'API产品',subscribed:buyerDate(134),delivered:buyerDate(132),price:300,calls:[124,58,12]},
+  {name:'产业链企业名录',type:'数据集',subscribed:buyerDate(92),delivered:buyerDate(87),price:260,calls:[70,15]},
+  {name:'区域产业运行报告',type:'数据报告',subscribed:buyerDate(63),delivered:buyerDate(61),price:180,calls:[43]},
+  {name:'物流需求分析',type:'数据应用',subscribed:buyerDate(37),delivered:buyerDate(33),price:200,calls:[]},
+  {name:'园区配套服务清单',type:'其他',subscribed:buyerDate(14),delivered:null,price:150,calls:[]}
+].map(product => ({
+  ...product,
+  orderCreated:asDate(toMs(product.subscribed)-dayMs),
+  calls:product.calls.map(offset => ({date:buyerDate(offset),hour:0,success:offset !== 12}))
+}));
+buyerSubscriptions[0].calls.push({date:buyerDate(0),hour:10,success:true});
+// Exercise both ranking pages and include calls from products below the Top 20.
+const buyerUsageSamples = {
+  API产品:['企业资质核验','统一社会信用代码校验','企业地址标准化','公共信用查询','企业关联关系查询','专利信息检索','经营异常核验','司法风险核验','招投标信息查询','企业变更记录查询','行业分类核验','企业存续状态核验'],
+  数据集:['重点企业名录','产业园区基础数据','区域物流线路数据'],
+  数据报告:['园区招商分析报告','行业景气度报告','区域用工趋势报告'],
+  数据应用:['企业风险监测','产业地图分析','供应链趋势分析'],
+  其他:['数据字典服务','行业指标口径手册','园区资源检索服务']
+};
+let buyerSampleIndex = 0;
+for (const [type,names] of Object.entries(buyerUsageSamples)) {
+  for (const name of names) {
+    const index = buyerSampleIndex++;
+    buyerSubscriptions.push({
+      name,type,orderCreated:buyerDate(117+index),subscribed:buyerDate(116+index),
+      delivered:buyerDate(114+index),price:120+index*15,
+      calls:Array.from({length:2+(index*7)%23},(_,call) => ({
+        date:buyerDate(8+(index*13+call*7)%96),hour:9,success:(index+call)%11 !== 0
+      }))
+    });
+  }
+}
+const buyerSavedDate = buyerDate(18);
+const buyerDemands = [
+  {date:buyerDate(87),status:'已上架'}, {date:buyerDate(64),status:'审核不通过'},
+  {date:buyerDate(52),status:'已下架'}, {date:buyerDate(24),status:'上架审核中'},
+  {date:buyerDate(19),status:'待提交'}
+];
+let buyerTrendSeries;
+let buyerCallTotal = 0;
+let buyerUsageRows = [];
+let buyerSelectedType = 'all';
+const buyerRankingLimit = 20;
+const buyerPageSize = 5;
+let buyerUsagePage = 1;
+const buyerTypeFilter = get('buyer-type-filter');
+buyerTypeFilter.innerHTML = [['all','全部类型'],...['数据集','API产品','数据报告','数据应用','其他'].map(type => [type,type])]
+  .map(([value,label]) => `<button class="buyer-type-card" type="button" data-value="${value}" aria-controls="buyer-usage-details"
+    aria-pressed="${value === buyerSelectedType}"><span>${label}</span><span>调用 <strong class="number blue">0</strong><small>次</small></span></button>`).join('');
+const buyerTypeCards = [...buyerTypeFilter.querySelectorAll('button')];
+const buyerPageControls = get('buyer-page-buttons');
+buyerPageControls.querySelector('[data-page="next"]').insertAdjacentHTML('beforebegin',
+  Array.from({length:Math.ceil(buyerRankingLimit/buyerPageSize)},(_,index) => {
+    const page = index+1;
+    return `<button type="button" data-page="${page}" aria-label="第 ${page} 页">${page}</button>`;
+  }).join(''));
+const buyerPageButtons = [...buyerPageControls.querySelectorAll('button')];
+
+function renderBuyerOrders() {
+  const range = ranges.buyerOrders;
+  const subscriptions = buyerSubscriptions.filter(product => inRange(product.subscribed,range));
+  const delivered = subscriptions.filter(product => product.delivered && product.delivered <= range[1]).length;
+  const paid = subscriptions.reduce((total,product) => total+product.price,0);
+  setMetrics('buyer-bills',['已支付总金额','待支付总金额'],[countFormat.format(paid),0],['green'],'元');
+  setMetrics('buyer-order-counts',['待签约','已签约','待提交','已提交','协商中','待确认'],[0,subscriptions.length,0,0,0,0],['blue']);
+  setMetrics('buyer-delivery-counts',['已交付','未交付','交付中','中止交付','已结束'],[delivered,subscriptions.length-delivered,0,0,0],['blue']);
+}
+
+function renderBuyerDemand() {
+  const range = ranges.buyerDemand;
+  const count = status => buyerDemands.filter(demand => demand.status === status && inRange(demand.date,range)).length;
+  const review = ['上架审核中','审核不通过','已上架'];
+  setMetrics('buyer-demand-submit',['待提交'],[count('待提交')],['orange']);
+  setMetrics('buyer-demand-review',review,review.map(count),['','red','blue']);
+  setMetrics('buyer-demand-remove',['已下架'],[count('已下架')],['blue']);
+}
+
+function renderBuyerProducts() {
+  const range = ranges.buyerProducts;
+  const [start,end] = range;
+  const products = buyerSubscriptions.filter(product => inRange(product.subscribed,range));
+  const isReported = call => call.date < productClock.date ||
+    (call.date === productClock.date && productClock.dayFraction >= call.hour/24);
+  const activity = new Map();
+  const firstDay = Math.max(toMs(start),buyerSampleDay - 364*dayMs);
+  for (let day=firstDay; day<=toMs(end); day+=dayMs) {
+    const date = asDate(day);
+    activity.set(date,{date,orders:0,calls:0});
+  }
+  buyerUsageRows = buyerSubscriptions.filter(product => product.subscribed <= end).map(product => {
+    const calls = product.calls.filter(call => product.delivered && call.date >= product.delivered &&
+      inRange(call.date,range) && isReported(call));
+    for (const call of calls) {
+      activity.get(call.date).calls++;
+    }
+    const success = calls.filter(call => call.success).length;
+    return {name:product.name,type:product.type,count:calls.length,success,failed:calls.length-success,
+      latest:calls.reduce((date,call) => date < call.date ? call.date : date,'')};
+  }).sort((a,b) => b.count-a.count || a.name.localeCompare(b.name,'zh-CN'));
+  const daily = [...activity.values()];
+  buyerCallTotal = buyerUsageRows.reduce((sum,product) => sum+product.count,0);
+  buyerTrendSeries = getUsageTrendSeries(daily,range,buyerPeriods.buyerProducts === 'year');
+  get('buyer-purchased').textContent = countFormat.format(products.length);
+  get('buyer-favorites').textContent = inRange(buyerSavedDate,range) ? '1' : '0';
+  const usedProducts = buyerUsageRows.filter(product => product.count);
+  renderSalesRanking('buyer-ranking','buyer-no-ranking',usedProducts.slice(0,5));
+  const newOrders = buyerSubscriptions.filter(product => inRange(product.orderCreated,range)).length;
+  const metrics = [
+    ['新增订单数',newOrders,'笔','按订单创建日期统计'],
+    ['已购产品调用总次数',buyerCallTotal,'次','包含成功和失败调用'],
+    ['有调用的已购产品',usedProducts.length,'个','按产品去重']
+  ];
+  get('buyer-operation-metrics').innerHTML = metrics.map(([label,value,unit,description]) =>
+    `<dl class="metric"><dt>${label}</dt><dd><strong class="number blue">${countFormat.format(value)}</strong><small>${unit}</small></dd>
+      <dd class="buyer-operation-note">${description}</dd></dl>`).join('');
+  const updated = get('buyer-updated');
+  updated.dateTime = productClock.instant.toISOString();
+  updated.textContent = `模拟数据截至 ${productClock.date} ${productClock.time}（北京时间）`;
+  renderBuyerTrend();
+  renderBuyerUsageDetails();
+}
+
+function renderBuyerTrend() {
+  drawUsageTrend('buyer-usage',buyerTrendSeries,ranges.buyerProducts,'calls','调用',buyerCallTotal);
+}
+
+function renderBuyerUsageDetails() {
+  const totals = new Map([['all',buyerCallTotal]]);
+  for (const {type,count} of buyerUsageRows) totals.set(type,(totals.get(type) || 0)+count);
+  for (const button of buyerTypeCards) {
+    const total = countFormat.format(totals.get(button.dataset.value) || 0);
+    const number = button.querySelector('.number');
+    if (number.textContent !== total) number.textContent = total;
+  }
+  const called = buyerUsageRows.filter(product => product.count > 0 &&
+    (buyerSelectedType === 'all' || product.type === buyerSelectedType));
+  const ranking = called.slice(0,buyerRankingLimit);
+  const pageCount = Math.ceil(ranking.length/buyerPageSize);
+  buyerUsagePage = Math.min(buyerUsagePage,Math.max(1,pageCount));
+  const offset = (buyerUsagePage-1)*buyerPageSize;
+  const rows = ranking.slice(offset,offset+buyerPageSize);
+  const label = buyerSelectedType === 'all' ? '全部类型' : buyerSelectedType;
+  get('buyer-usage-total').textContent =
+    `${label} · 有调用的产品 ${countFormat.format(called.length)} 个 · 上榜 ${ranking.length} 个`;
+  get('buyer-usage-details').innerHTML = rows.length ? rows.map((product,index) => {
+    const rank = offset+index+1;
+    return `<tr><td><span${rank <= 3 ? ' class="buyer-leading-rank"' : ''}>${rank}</span></td>
+      <td>${product.name}</td><td>${product.type}</td><td>${countFormat.format(product.count)}</td>
+      <td>${countFormat.format(product.success)}</td><td>${countFormat.format(product.failed)}</td><td>${product.latest}</td></tr>`;
+  }).join('') : '<tr><td colspan="7">所选周期内，该范围暂无产品调用记录</td></tr>';
+  get('buyer-page-status').textContent = rows.length ?
+    `第 ${offset+1}–${offset+rows.length} 条，共 ${ranking.length} 条 · 每页 ${buyerPageSize} 条` : '共 0 条';
+  for (const button of buyerPageButtons) {
+    const value = button.dataset.page;
+    const page = Number(value);
+    button.hidden = Number.isFinite(page) && page > Math.max(1,pageCount);
+    button.disabled = !pageCount || (value === 'prev' && buyerUsagePage === 1) ||
+      (value === 'next' && buyerUsagePage === pageCount);
+    if (pageCount && page === buyerUsagePage) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  }
+}
+
+const buyerShortcuts = [
+  ['发布需求','notes','#087ad8'], ['创建合约','ticket','#f29616'],
+  ['注册接入连接器身份','globe','#16b9c3'], ['新建应用','grid','#6cba45']
+];
+const shortcutMarkup = ([label,symbol,color]) =>
+  `<div class="buyer-shortcut" style="--shortcut-color:${color}">${icon(symbol)}<span>${label}</span></div>`;
+get('buyer-recommended').innerHTML = buyerShortcuts.map(shortcutMarkup).join('');
+const shortcutOptions = get('buyer-shortcut-options');
+shortcutOptions.insertAdjacentHTML('beforeend',buyerShortcuts.map(([label],index) =>
+  `<label><input type="checkbox" value="${index}"> ${label}</label>`).join(''));
+shortcutOptions.addEventListener('change',() => {
+  const selected = Array.from(shortcutOptions.querySelectorAll('input:checked'),field => buyerShortcuts[Number(field.value)]);
+  get('buyer-shortcuts').innerHTML = selected.map(shortcutMarkup).join('');
+  get('buyer-shortcuts').hidden = !selected.length;
+  get('buyer-quick-empty').hidden = Boolean(selected.length);
+  get('buyer-shortcuts-action').textContent = selected.length ? '调整常用功能' : '立即配置';
+});
+
+const renders = {orders:renderOrders,trend:renderTrend,products:renderProducts,
+  buyerOrders:renderBuyerOrders,buyerDemand:renderBuyerDemand,buyerProducts:renderBuyerProducts};
 function bindProductFilter(id, onChange) {
   const buttons = [...get(id).querySelectorAll('button')];
   buttons.forEach(button => button.addEventListener('click',() => {
@@ -887,20 +1259,41 @@ bindProductFilter('usage-filter', value => {
   usageType = value;
   renderUsageMetrics();
 });
-get('usage-chart').addEventListener('pointermove', event => {
-  const tooltip = get('usage-tooltip');
-  const {rows,firstIndex,count} = usageTrendSeries;
-  if (!rows.length) return;
-  const canvas = event.currentTarget;
-  const position = (event.offsetX-4)/(canvas.clientWidth-8);
-  const row = rows[Math.round(position*(count-1))-firstIndex];
-  tooltip.hidden = !row;
-  if (!row) return;
-  const label = trendMetric === 'orders' ? '订购' : '调用';
-  tooltip.textContent = `${row.date}  ${label} ${countFormat.format(row[trendMetric])} 次`;
-  tooltip.style.left = `${Math.max(8,Math.min(canvas.offsetLeft+event.offsetX+12,canvas.parentElement.clientWidth-tooltip.offsetWidth-8))}px`;
+bindProductFilter('buyer-type-filter', value => {
+  if (buyerSelectedType === value) return;
+  buyerSelectedType = value;
+  buyerUsagePage = 1;
+  renderBuyerUsageDetails();
 });
-get('usage-chart').addEventListener('pointerleave',() => { get('usage-tooltip').hidden = true; });
+for (const button of buyerPageButtons) {
+  button.addEventListener('click',() => {
+    const value = button.dataset.page;
+    const page = value === 'prev' ? buyerUsagePage-1 : value === 'next' ? buyerUsagePage+1 : Number(value);
+    if (page === buyerUsagePage) return;
+    buyerUsagePage = page;
+    renderBuyerUsageDetails();
+    if (button.disabled) buyerPageButtons.find(option => option.hasAttribute('aria-current'))?.focus();
+  });
+}
+function bindUsageTooltip(prefix,getSeries,getMetric,orderLabel) {
+  const canvas = get(prefix+'-chart');
+  const tooltip = get(prefix+'-tooltip');
+  canvas.addEventListener('pointermove', event => {
+    const {rows,firstIndex,count} = getSeries();
+    if (!rows.length) return;
+    const position = (event.offsetX-4)/(canvas.clientWidth-8);
+    const row = rows[Math.round(position*(count-1))-firstIndex];
+    tooltip.hidden = !row;
+    if (!row) return;
+    const metric = getMetric();
+    const label = metric === 'orders' ? orderLabel : '调用';
+    tooltip.textContent = `${row.date}  ${label} ${countFormat.format(row[metric])} 次`;
+    tooltip.style.left = `${Math.max(8,Math.min(canvas.offsetLeft+event.offsetX+12,canvas.parentElement.clientWidth-tooltip.offsetWidth-8))}px`;
+  });
+  canvas.addEventListener('pointerleave',() => { tooltip.hidden = true; });
+}
+bindUsageTooltip('usage',() => usageTrendSeries,() => trendMetric,'订购');
+bindUsageTooltip('buyer-usage',() => buyerTrendSeries,() => 'calls');
 
 document.querySelectorAll('[data-range]').forEach(bar => {
   const key = bar.dataset.range;
@@ -918,9 +1311,13 @@ document.querySelectorAll('[data-range]').forEach(bar => {
   const labels = [...summary.querySelectorAll('.date-label')];
   const warning = picker.querySelector('[role=alert]');
   const buttons = [...bar.querySelectorAll('[data-period]')];
-  const presetBounds = period => periodBounds(period,key === 'products' ? productClock.date : snapshot);
+  const isBuyerRange = Object.hasOwn(buyerPeriods,key);
+  const usesCurrentDate = key === 'products' || isBuyerRange;
+  const presetBounds = period => periodBounds(period,usesCurrentDate ? productClock.date : snapshot);
   function applyRange(range, period) {
     if (key === 'products') productPeriod = period;
+    if (isBuyerRange) buyerPeriods[key] = period;
+    if (key === 'buyerProducts' && range.some((date,index) => date !== ranges[key][index])) buyerUsagePage = 1;
     ranges[key] = range;
     buttons.forEach(button => button.setAttribute('aria-pressed',button.dataset.period===period));
     summary.classList.toggle('placeholder',Boolean(period));
@@ -941,7 +1338,7 @@ document.querySelectorAll('[data-range]').forEach(bar => {
       warning.hidden = false;
       return;
     }
-    if (key === 'products' && end>productClock.date) {
+    if (usesCurrentDate && end>productClock.date) {
       warning.textContent = '结束日期不能晚于今天（北京时间）';
       warning.hidden = false;
       return;
@@ -949,35 +1346,43 @@ document.querySelectorAll('[data-range]').forEach(bar => {
     applyRange([start,end],null);
   });
 });
-document.querySelector('.sidebar-toggle').addEventListener('click',event => {
-  const mobile = window.matchMedia('(max-width:620px)').matches;
-  const expanded = mobile
-    ? document.querySelector('.sidebar').classList.toggle('mobile-expanded')
-    : !get('layout').classList.toggle('is-collapsed');
-  event.currentTarget.setAttribute('aria-expanded',String(expanded));
-  event.currentTarget.setAttribute('aria-label',expanded ? '折叠菜单' : '展开菜单');
-});
-if (window.matchMedia('(max-width:620px)').matches) {
-  const toggle = document.querySelector('.sidebar-toggle');
-  toggle.setAttribute('aria-expanded','false');
-  toggle.setAttribute('aria-label','展开菜单');
+const mobileMenu = window.matchMedia('(max-width:620px)');
+const sidebarToggle = document.querySelector('.sidebar-toggle');
+const sidebar = document.querySelector('.sidebar');
+function updateSidebarToggle() {
+  const expanded = mobileMenu.matches
+    ? sidebar.classList.contains('mobile-expanded')
+    : !get('layout').classList.contains('is-collapsed');
+  sidebarToggle.setAttribute('aria-expanded',String(expanded));
+  sidebarToggle.setAttribute('aria-label',expanded ? '折叠菜单' : '展开菜单');
 }
+sidebarToggle.addEventListener('click',() => {
+  if (mobileMenu.matches) sidebar.classList.toggle('mobile-expanded');
+  else get('layout').classList.toggle('is-collapsed');
+  updateSidebarToggle();
+});
+mobileMenu.addEventListener('change',updateSidebarToggle);
+updateSidebarToggle();
 document.addEventListener('click',event => {
   event.target.closest('[data-close-menu]')?.closest('details').removeAttribute('open');
-  document.querySelectorAll('.range-picker[open],.role-select[open],.account[open]').forEach(menu => {
+  document.querySelectorAll('.range-picker[open],.account[open]').forEach(menu => {
     if (!menu.contains(event.target)) menu.open = false;
   });
 });
 document.addEventListener('keydown',event => {
   if (event.key !== 'Escape') return;
-  const menu = document.activeElement?.closest('.range-picker[open],.role-select[open],.account[open]');
+  const menu = document.activeElement?.closest('.range-picker[open],.account[open]');
   if (menu) { menu.open = false; menu.querySelector('summary').focus(); }
 });
 renderOrders();
 renderProducts();
+renderBuyerOrders();
+renderBuyerDemand();
+renderBuyerProducts();
 drawGlobe();
 new ResizeObserver(renderTrend).observe(document.querySelector('.trend-plot'));
 new ResizeObserver(renderUsageTrend).observe(document.querySelector('.usage-chart'));
+new ResizeObserver(renderBuyerTrend).observe(get('buyer-usage-plot'));
 function refreshProductClock() {
   const previousDate = productClock.date;
   productClock = readProductClock();
@@ -987,6 +1392,14 @@ function refreshProductClock() {
   } else {
     renderProductActivity();
   }
+  if (productClock.date !== previousDate) {
+    for (const [key,period] of Object.entries(buyerPeriods)) {
+      if (period) ranges[key] = periodBounds(period,productClock.date);
+    }
+    renderBuyerOrders();
+    renderBuyerDemand();
+  }
+  renderBuyerProducts();
 }
 setInterval(refreshProductClock,30000);
 document.addEventListener('visibilitychange',() => {
