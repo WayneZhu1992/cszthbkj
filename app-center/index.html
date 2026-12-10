@@ -178,6 +178,71 @@ main::before {
 .sales-fill { display:block; height:10px; max-width:calc(100% - 14px); border-radius:4px; background:linear-gradient(90deg,var(--from),var(--to)) }
 .sales-count { color:var(--count); font-weight:700; font-size:14px }
 .no-sales { color:#777; padding-top:10px }
+.usage-trend-card { margin-top:16px; scroll-margin-top:calc(var(--header) + 12px) }
+.usage-chart-tools { display:flex; align-items:center; gap:14px; flex-wrap:wrap }
+.segmented { display:inline-flex; border:1px solid #dce2f2; border-radius:4px; padding:2px; background:#f7f8fc }
+.segmented button { min-width:58px; border:0; border-radius:3px; padding:5px 12px; color:#666; background:transparent; font-size:12px }
+.segmented button[aria-pressed=true] { background:#4964ff; color:white; box-shadow:0 1px 3px #4964ff33 }
+.updated-at { color:#888; font-size:12px; white-space:nowrap }
+.usage-chart { --chart-gutter:49px; height:272px; position:relative; margin-top:10px }
+.usage-chart canvas { position:absolute; inset:8px 8px 30px var(--chart-gutter); width:calc(100% - var(--chart-gutter) - 8px); height:calc(100% - 38px) }
+.usage-y-axis { position:absolute; inset:8px auto 30px 0; width:calc(var(--chart-gutter) - 3px); color:#888; font-size:11px }
+.usage-y-axis span { position:absolute; right:5px; transform:translateY(-50%); font-variant-numeric:tabular-nums }
+.usage-y-axis span:first-child { top:0; transform:none }
+.usage-y-axis span:last-child { top:100% }
+.usage-x-axis { position:absolute; left:var(--chart-gutter); right:8px; bottom:0; height:19px; color:#888; font-size:11px; font-variant-numeric:tabular-nums }
+.usage-x-axis span { position:absolute; white-space:nowrap; transform:translateX(-50%) }
+.usage-x-axis span:first-child { transform:none }
+.usage-x-axis span:last-child { transform:translateX(-100%) }
+.usage-x-axis span:only-child { transform:translateX(-50%) }
+.usage-tooltip { position:absolute; z-index:1; top:18px; max-width:calc(100% - 20px); padding:6px 9px; border:1px solid #e3e7f3; border-radius:4px; background:#fff; box-shadow:0 3px 12px #24326222; color:#444; font-size:12px; pointer-events:none }
+.usage-empty { position:absolute; inset:8px 8px 30px var(--chart-gutter); display:grid; place-items:center; color:#888; font-size:12px; pointer-events:none }
+.product-data-grid { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr); gap:16px; margin-top:16px; align-items:stretch }
+.delivery-card,.company-rank-card { min-width:0 }
+.delivery-card { display:flex; flex-direction:column }
+.delivery-summary {
+  --connector-color:var(--blue); --space-color:#128d7a;
+  flex:1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); align-items:center;
+  gap:clamp(12px,1.6vw,28px); margin-top:12px; padding:18px; background:#f7f8fd;
+  border:1px solid #ebeffa; border-radius:4px;
+}
+.delivery-ring { display:grid; place-items:center; width:min(100%,180px); aspect-ratio:1; margin-inline:auto; border-radius:50%; background:var(--delivery-fill) }
+.delivery-total { display:grid; place-content:center; text-align:center; width:76%; height:76%; border-radius:50%; background:#fff }
+.delivery-total span,.delivery-type-label { color:#5e6572; font-size:12px }
+.delivery-total strong { margin-top:4px; color:var(--blue); font:800 clamp(20px,2vw,32px)/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif }
+.delivery-total .delivery-total-share { margin-top:4px; color:#656d7b; font-size:11px }
+.delivery-total small,.delivery-type small { margin-left:3px; color:#656d7b; font-size:11px; font-weight:400 }
+.delivery-legend { display:grid; gap:10px; margin:0; padding:0; list-style:none }
+.delivery-type { --delivery-color:var(--connector-color); min-width:0; padding:10px 11px; border:1px solid #e7ebf5; border-radius:4px; background:#fff }
+.delivery-type + .delivery-type { --delivery-color:var(--space-color) }
+.delivery-type-label { display:flex; align-items:center; gap:6px }
+.delivery-type-label::before { content:""; width:8px; height:8px; flex:none; border-radius:50%; background:var(--delivery-color) }
+.delivery-type-values { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:1px 8px; margin-top:4px; font-variant-numeric:tabular-nums }
+.delivery-type-values strong { color:var(--delivery-color); font-size:22px }
+.delivery-type-count { color:#444; font-size:14px; font-weight:600 }
+.usage-metrics { border-top:1px solid #eee; padding-top:12px; margin-top:12px }
+.usage-metrics-header { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px }
+.usage-metrics-header h4 { margin:0; font-size:13px; font-weight:500 }
+.usage-metric-tabs { display:flex; flex-wrap:wrap; gap:5px }
+.usage-metric-tabs button { border:1px solid transparent; border-radius:3px; padding:4px 8px; color:#666; background:transparent; font-size:12px }
+.usage-metric-tabs button[aria-pressed=true] { border-color:#dce3ff; color:#3858eb; background:#f1f4ff }
+.usage-stat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px }
+.usage-stat { min-height:63px; min-width:0; padding:8px 9px; border:1px solid #f0f1f4; border-radius:3px }
+.usage-stat.primary { border-color:#dbe4ff; background:#f8faff }
+.usage-stat span { display:block; color:#666; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.usage-stat strong { display:block; margin-top:4px; color:#333; font:700 19px/1.15 "Barlow Condensed","Arial Narrow",Arial,sans-serif; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+.usage-stat.primary strong { color:#4964ff; font-size:23px }
+.usage-stat small { margin-left:4px; color:#777; font:400 11px/1.2 "PingFang SC","Microsoft YaHei",Arial,sans-serif }
+.rank-table-wrap { overflow-x:auto; margin-top:10px }
+.rank-table { width:100%; border-collapse:collapse; text-align:left; font-size:12px; white-space:nowrap }
+.rank-table th { height:34px; padding:0 10px; color:#777; background:#f7f8fb; font-weight:400 }
+.rank-table td { height:38px; padding:0 10px; border-bottom:1px solid #f0f0f0; color:#444; font-variant-numeric:tabular-nums }
+.rank-table th:first-child,.rank-table td:first-child { width:68px; text-align:center }
+.rank-table th:nth-child(2),.rank-table td:nth-child(2) { width:48% }
+.rank-table td:nth-child(n+3) { color:#3d5eff }
+.rank-badge { display:inline-grid; place-items:center; width:23px; height:23px; border-radius:4px; color:#606060; background:#eef1f7 }
+.rank-table tr:nth-child(-n+3) .rank-badge { color:#fff; background:#4964ff }
+.no-ranking { padding:28px 12px; color:#888; text-align:center }
 @media(max-width:1450px) {
   main { padding-right:20px }
   .header-actions { gap:16px }
@@ -188,6 +253,7 @@ main::before {
   .company { display:none }
   .products { grid-template-columns:1fr 1fr }
   .product-overview { grid-column:1/-1 }
+  .product-data-grid { grid-template-columns:1fr 1.2fr }
   .order-state { gap:10px;padding-inline:8px }
   .axis-x { font-size:10px }
 }
@@ -202,6 +268,7 @@ main::before {
   .order-states { grid-template-columns:repeat(3,1fr);grid-template-rows:none }
   .axis-x span:nth-child(even) { visibility:hidden }
   .chart-header { gap:6px }
+  .product-data-grid { grid-template-columns:1fr }
 }
 @media(max-width:620px) {
   :root { --header:58px }
@@ -215,6 +282,18 @@ main::before {
   .header-actions { gap:8px }
   .account { display:none }
   .products { grid-template-columns:1fr }
+  .usage-chart { height:238px }
+  .usage-x-axis { font-size:10px }
+  .usage-metrics-header { align-items:flex-start; flex-direction:column }
+  .usage-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .delivery-summary { padding:12px; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) }
+  .delivery-type { padding:8px }
+  .rank-table { white-space:normal }
+  .rank-table th,.rank-table td { padding:5px 6px }
+  .rank-table th:first-child,.rank-table td:first-child { width:40px; white-space:nowrap }
+  .rank-table th:nth-child(2),.rank-table td:nth-child(2) { width:auto }
+  .rank-table th:nth-child(n+3) { width:64px }
+  .rank-table td:nth-child(n+3) { white-space:nowrap }
   .metric-values { padding-inline:9px }
   .order-state dt { font-size:14px }
   .range-picker summary,.trend-card .range-picker summary { width:238px }
@@ -352,19 +431,84 @@ main::before {
           <p class="no-sales" id="no-sales" hidden>该日期范围暂无销量数据</p>
         </section>
       </div>
+      <section class="card usage-trend-card" id="product-analytics" aria-labelledby="usage-trend-title">
+        <header class="chart-header">
+          <h3 class="red" id="usage-trend-title">产品使用趋势</h3>
+          <div class="usage-chart-tools">
+            <time class="updated-at" id="product-updated"></time>
+            <div class="segmented" id="trend-filter" role="group" aria-label="趋势统计指标">
+              <button type="button" data-value="orders" aria-pressed="true">订购</button>
+              <button type="button" data-value="calls" aria-pressed="false">调用</button>
+            </div>
+          </div>
+        </header>
+        <div class="chart-unit" id="usage-chart-unit" aria-live="polite"></div>
+        <div class="usage-chart">
+          <canvas id="usage-chart" role="img" aria-describedby="usage-chart-unit"></canvas>
+          <div class="usage-y-axis" id="usage-y-axis" aria-hidden="true"></div>
+          <div class="usage-x-axis" id="usage-x-axis" aria-hidden="true"></div>
+          <output class="usage-tooltip" id="usage-tooltip" hidden></output>
+          <div class="usage-empty" id="usage-empty" hidden>该日期范围暂无使用数据</div>
+        </div>
+      </section>
+      <div class="product-data-grid">
+        <section class="card delivery-card" aria-labelledby="product-delivery-title">
+          <h3 class="red" id="product-delivery-title">产品交付占比</h3>
+          <div class="delivery-summary" id="product-delivery" aria-live="polite"></div>
+          <section class="usage-metrics" aria-labelledby="usage-metrics-title">
+            <div class="usage-metrics-header">
+              <h4 id="usage-metrics-title">使用量统计</h4>
+              <div class="usage-metric-tabs" id="usage-filter" role="group" aria-label="使用量产品类型">
+                <button type="button" data-value="dataset" aria-pressed="true">数据集</button>
+                <button type="button" data-value="api" aria-pressed="false">API产品</button>
+                <button type="button" data-value="report" aria-pressed="false">数据报告</button>
+                <button type="button" data-value="application" aria-pressed="false">数据应用</button>
+                <button type="button" data-value="other" aria-pressed="false">其他</button>
+              </div>
+            </div>
+            <div class="usage-stat-grid" id="usage-stats" aria-live="polite"></div>
+          </section>
+        </section>
+        <section class="card company-rank-card" aria-labelledby="company-rank-title">
+          <header class="chart-header">
+            <h3 class="red" id="company-rank-title">企业购买排行 TOP 10</h3>
+            <span class="chart-unit">按订购产品总数降序</span>
+          </header>
+          <div class="rank-table-wrap">
+            <table class="rank-table" aria-labelledby="company-rank-title">
+              <thead><tr><th scope="col">排名</th><th scope="col">企业名称</th><th scope="col">订购产品总数</th><th scope="col">产品调用总次数</th></tr></thead>
+              <tbody id="company-rank"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </section>
   </main>
 </div>
 <script>
-const snapshot = '2026-12-09';
 const dayMs = 86400000;
 const toMs = date => Date.parse(date + 'T00:00:00Z');
 const asDate = millis => new Date(millis).toISOString().slice(0,10);
 const get = id => document.getElementById(id);
+const shanghaiClock = new Intl.DateTimeFormat('en-GB', {
+  timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit',
+  hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'
+});
+function readProductClock() {
+  const instant = new Date();
+  const {year,month,day,hour,minute,second} = Object.fromEntries(
+    shanghaiClock.formatToParts(instant).map(part => [part.type,part.value])
+  );
+  return {instant, date:`${year}-${month}-${day}`, time:`${hour}:${minute}:${second}`,
+    dayFraction:(Number(hour)*3600 + Number(minute)*60 + Number(second))/86400};
+}
+let productClock = readProductClock();
+const snapshot = '2026-12-09';
 const periodDays = {week:7,month:30,year:365};
 const periodNames = {week:'近一周',month:'近一月',year:'近一年'};
-const periodBounds = name => [asDate(toMs(snapshot) - (periodDays[name]-1)*dayMs), snapshot];
-const ranges = {orders:periodBounds('week'),trend:periodBounds('week'),products:periodBounds('year')};
+const periodBounds = (name,end = snapshot) => [asDate(toMs(end) - (periodDays[name]-1)*dayMs), end];
+const ranges = {orders:periodBounds('week'),trend:periodBounds('week'),products:periodBounds('year',productClock.date)};
+let productPeriod = 'year';
 const orderGroups = [
   {date:'2026-12-03', bills:[0,0], delivery:[0,0,0,0,0], states:[0,1,0,5,1,0]},
   {date:'2026-11-18', bills:[480,960], delivery:[3,1,2,0,1], states:[2,3,1,4,1,1]},
@@ -383,6 +527,77 @@ const sales = [
   {name:'加工', dates:['2026-11-24']},
   {name:'示例城市群跨区域政务服务数据', dates:['2026-08-08']}
 ];
+const buyingCompanies = [
+  '楚云产业数据有限公司','江城数联科技有限公司','东湖智研科技有限公司','荆楚信息服务有限公司',
+  '汉江信创技术有限公司','光谷云策科技有限公司','长江产研咨询有限公司','武昌云衡科技有限公司',
+  '襄阳数智运营有限公司','荆门数创服务有限公司','宜昌数据应用有限公司','鄂东云帆科技有限公司'
+];
+const usageMetricDefinitions = {
+  dataset:[['累计计费时长','billingDays','天'],['数据集总条数','datasetRows','条'],['数据集总量','datasetSize','MB',2]],
+  api:[['调用总次数','calls','次'],['调用数据总量','callSize','MB',2],['成功调用总次数','success','次'],
+    ['失败调用总次数','failed','次'],['调用成功率','successRate','%',2],['累计使用时长','apiDays','天']],
+  report:[['数据报告总份数','reports','份'],['数据报告总大小','reportSize','MB',2],['累计使用时长','reportDays','天']],
+  application:[['总次数','applications','次']],
+  other:[['总次数','other','次']]
+};
+const countFormat = new Intl.NumberFormat('zh-CN');
+const decimalFormat = new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+let trendMetric = 'orders';
+let usageType = 'dataset';
+let productActivity = {days:[], companies:[], metrics:{}, connector:0, space:0};
+let usageTrendSeries;
+
+function collectProductActivity(range, clock) {
+  const activity = {days:[],companies:buyingCompanies.map(name => ({name,orders:0,calls:0})),
+    metrics:{billingDays:0,datasetRows:0,datasetSize:0,calls:0,callSize:0,success:0,failed:0,
+      apiDays:0,reports:0,reportSize:0,reportDays:0,applications:0,other:0},connector:0,space:0,orders:0};
+  // Generate stable sample activity for the last 365 days. Today's counters accumulate through the current time.
+  const today = toMs(clock.date);
+  const start = Math.max(toMs(range[0]),today - 364*dayMs);
+  const end = Math.min(toMs(range[1]),today);
+  for (let day = start; day <= end; day += dayMs) {
+    const date = asDate(day);
+    const dayIndex = day/dayMs;
+    const part = day === today ? clock.dayFraction : 1;
+    const demand = 0.72 + 0.24*Math.sin(dayIndex*.15) + 0.14*Math.cos(dayIndex*.047);
+    let orders = 0;
+    let calls = 0;
+    activity.companies.forEach((company,index) => {
+      const variation = (dayIndex*(index+5) + index*11)%23;
+      const companyOrders = Math.floor(((12-index)*.45 + variation%5)*demand*part);
+      const companyCalls = Math.floor(((12-index)*9 + variation*2)*demand*part);
+      company.orders += companyOrders;
+      company.calls += companyCalls;
+      orders += companyOrders;
+      calls += companyCalls;
+    });
+    activity.days.push({date,orders,calls});
+    activity.orders += orders;
+
+    const connector = Math.floor((30 + dayIndex%14)*demand*part);
+    const space = Math.floor((13 + dayIndex%9)*demand*part);
+    const reports = Math.floor((2 + dayIndex%6)*part);
+    const failures = Math.floor(calls*(.027 + (dayIndex%9)*.003));
+    activity.connector += connector;
+    activity.space += space;
+    const metrics = activity.metrics;
+    metrics.billingDays += Math.floor((8 + dayIndex%5)*part);
+    metrics.datasetRows += connector*(320 + dayIndex%530);
+    metrics.datasetSize += connector*(88 + dayIndex%320)/1024;
+    metrics.calls += calls;
+    metrics.callSize += calls*(18 + dayIndex%52)/1024;
+    metrics.success += calls - failures;
+    metrics.failed += failures;
+    metrics.apiDays += Math.floor((7 + dayIndex%4)*part);
+    metrics.reports += reports;
+    metrics.reportSize += reports*(155 + dayIndex%480)/1024;
+    metrics.reportDays += Math.floor((4 + dayIndex%5)*part);
+    metrics.applications += Math.floor((60 + dayIndex%31)*demand*part);
+    metrics.other += Math.floor((5 + dayIndex%8)*part);
+  }
+  activity.metrics.successRate = activity.metrics.calls ? activity.metrics.success/activity.metrics.calls*100 : null;
+  return activity;
+}
 const rankColors = [
   ['#ffe78d','#ffc814','#fff4e5','#e68d00','#ffb928','#ff7653'],
   ['#c6d5e0','#8396a1','#efedf4','#7b7b89','#a8bcf8','#5f82e9'],
@@ -482,6 +697,146 @@ function renderProducts() {
       '<div class="sales-track" style="--from:'+from+';--to:'+to+';--track:'+track+';--count:'+count+'">'+
       '<span class="sales-fill" style="width:'+item.count/ranking[0].count*100+'%"></span><span class="sales-count">'+item.count+'</span></div></li>';
   }).join('');
+  renderProductActivity();
+}
+
+function renderProductActivity() {
+  productActivity = collectProductActivity(ranges.products, productClock);
+  usageTrendSeries = getUsageTrendSeries(productActivity.days, ranges.products, productPeriod === 'year');
+  const updated = get('product-updated');
+  updated.dateTime = productClock.instant.toISOString();
+  updated.textContent = `模拟数据截至 ${productClock.date} ${productClock.time}（北京时间）`;
+  renderUsageTrend();
+  renderDelivery();
+  renderUsageMetrics();
+  renderCompanyRanking();
+}
+
+function getUsageTrendSeries(days, range, monthly) {
+  if (monthly) {
+    const months = new Map();
+    for (const day of days) {
+      const date = day.date.slice(0,7);
+      if (!months.has(date)) months.set(date,{date,orders:0,calls:0});
+      const month = months.get(date);
+      month.orders += day.orders;
+      month.calls += day.calls;
+    }
+    const rows = [...months.values()];
+    return {rows,firstIndex:0,count:rows.length,dateAt:index => rows[index].date,monthly};
+  }
+  const [start,end] = range.map(toMs);
+  const firstIndex = days.length ? (toMs(days[0].date)-start)/dayMs : 0;
+  return {rows:days,firstIndex,count:(end-start)/dayMs+1,dateAt:index => asDate(start+index*dayMs),monthly};
+}
+
+function renderUsageTrend() {
+  const canvas = get('usage-chart');
+  const {width,height} = canvas.getBoundingClientRect();
+  if (!width || !height) return;
+
+  const label = trendMetric === 'orders' ? '订购' : '调用';
+  const total = trendMetric === 'orders' ? productActivity.orders : productActivity.metrics.calls;
+  const {rows,firstIndex,count,dateAt,monthly} = usageTrendSeries;
+  const interval = monthly ? '每月' : '每日';
+  get('usage-chart-unit').textContent = `${interval}${label}次数（次） · 所选周期共 ${countFormat.format(total)} 次`;
+  canvas.setAttribute('aria-label',`${interval}${label}次数趋势，${ranges.products[0]} 至 ${ranges.products[1]}`);
+  get('usage-tooltip').hidden = true;
+  get('usage-empty').hidden = rows.length > 0;
+
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width*ratio);
+  canvas.height = Math.round(height*ratio);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio,ratio);
+  const plotWidth = width - 8;
+  const plotHeight = height - 8;
+  const xFor = index => 4 + (count > 1 ? index/(count-1) : .5)*plotWidth;
+  const peak = Math.max(4,...rows.map(row => row[trendMetric]));
+  const magnitude = 10**Math.floor(Math.log10(peak/4));
+  const step = Math.max(1,Math.ceil(peak/4/magnitude)*magnitude);
+  const top = step*4;
+  get('usage-y-axis').innerHTML = [4,3,2,1,0].map(tick =>
+    `<span style="top:${(4-tick)*25}%">${countFormat.format(tick*step)}</span>`).join('');
+  const maxTicks = monthly ? Math.floor(width/76) : Math.min(8,Math.floor(width/105));
+  const tickCount = Math.min(count,Math.max(2,maxTicks));
+  const ticks = Array.from({length:tickCount},(_,index) =>
+    tickCount === 1 ? 0 : Math.round(index*(count-1)/(tickCount-1)));
+  get('usage-x-axis').innerHTML = ticks.map(index =>
+    `<span style="left:${xFor(index)/width*100}%">${dateAt(index)}</span>`).join('');
+
+  ctx.strokeStyle = '#e8edf5';
+  for (let tick=0; tick<=4; tick++) {
+    const y = 4 + plotHeight*tick/4;
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(width,y);
+    ctx.stroke();
+  }
+  const points = rows.map((row,index) => [xFor(firstIndex+index),4+plotHeight*(1-row[trendMetric]/top)]);
+  if (!points.length) return;
+
+  const fill = ctx.createLinearGradient(0,0,0,height);
+  fill.addColorStop(0,'#4964ff30');
+  fill.addColorStop(1,'#4964ff04');
+  ctx.beginPath();
+  points.forEach(([x,y],index) => index ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.strokeStyle = '#4964ff';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.lineTo(points.at(-1)[0],height-4);
+  ctx.lineTo(points[0][0],height-4);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+
+  const markers = points.length <= 31 ? points : [points.at(-1)];
+  for (const [x,y] of markers) {
+    ctx.beginPath();
+    ctx.arc(x,y,2.7,0,2*Math.PI);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.stroke();
+  }
+}
+
+function renderDelivery() {
+  const {connector,space} = productActivity;
+  const total = connector+space;
+  const connectorShare = total ? connector/total*100 : 0;
+  const connectorPercent = Math.round(connectorShare*10)/10;
+  const spacePercent = total ? 100-connectorPercent : 0;
+  const labels = ['连接器交付传输','空间交付传输'];
+  const percentages = [connectorPercent,spacePercent];
+  const breakdown = [connector,space].map((count,index) => `<li class="delivery-type">
+    <span class="delivery-type-label">${labels[index]}</span>
+    <div class="delivery-type-values"><span class="delivery-type-count">${countFormat.format(count)}<small>次</small></span>
+    <strong>${percentages[index].toFixed(1)}%</strong></div></li>`).join('');
+  const fill = total
+    ? `conic-gradient(var(--connector-color) 0 ${connectorShare}%, var(--space-color) ${connectorShare}% 100%)`
+    : '#e5eaf3';
+  get('product-delivery').innerHTML = `<div class="delivery-ring" style="--delivery-fill:${fill}">
+    <div class="delivery-total"><span>交付总次数</span><strong>${countFormat.format(total)}<small>次</small></strong>
+    <span class="delivery-total-share">${total ? 100 : 0}%</span></div></div>
+    <ul class="delivery-legend">${breakdown}</ul>`;
+}
+
+function renderUsageMetrics() {
+  get('usage-stats').innerHTML = usageMetricDefinitions[usageType].map(([label,key,unit,decimals],index) => {
+    const value = productActivity.metrics[key];
+    const formatted = value === null ? '—' : (decimals ? decimalFormat : countFormat).format(value);
+    return `<div class="usage-stat${index === 0 ? ' primary' : ''}"><span title="${label}">${label}</span>
+      <strong>${formatted}${value === null ? '' : `<small>${unit}</small>`}</strong></div>`;
+  }).join('');
+}
+
+function renderCompanyRanking() {
+  const ranking = productActivity.companies.filter(company => company.orders > 0)
+    .sort((a,b) => b.orders-a.orders || b.calls-a.calls || a.name.localeCompare(b.name,'zh-CN')).slice(0,10);
+  get('company-rank').innerHTML = ranking.length ? ranking.map((company,index) => `<tr>
+    <td><span class="rank-badge">${index+1}</span></td><td>${company.name}</td>
+    <td>${countFormat.format(company.orders)}</td><td>${countFormat.format(company.calls)}</td></tr>`).join('') :
+    '<tr><td colspan="4" class="no-ranking">该日期范围暂无企业购买记录</td></tr>';
 }
 
 function drawGlobe() {
@@ -517,6 +872,36 @@ function drawGlobe() {
   ctx.restore();
 }
 const renders = {orders:renderOrders,trend:renderTrend,products:renderProducts};
+function bindProductFilter(id, onChange) {
+  const buttons = [...get(id).querySelectorAll('button')];
+  buttons.forEach(button => button.addEventListener('click',() => {
+    buttons.forEach(option => option.setAttribute('aria-pressed',String(option === button)));
+    onChange(button.dataset.value);
+  }));
+}
+bindProductFilter('trend-filter', value => {
+  trendMetric = value;
+  renderUsageTrend();
+});
+bindProductFilter('usage-filter', value => {
+  usageType = value;
+  renderUsageMetrics();
+});
+get('usage-chart').addEventListener('pointermove', event => {
+  const tooltip = get('usage-tooltip');
+  const {rows,firstIndex,count} = usageTrendSeries;
+  if (!rows.length) return;
+  const canvas = event.currentTarget;
+  const position = (event.offsetX-4)/(canvas.clientWidth-8);
+  const row = rows[Math.round(position*(count-1))-firstIndex];
+  tooltip.hidden = !row;
+  if (!row) return;
+  const label = trendMetric === 'orders' ? '订购' : '调用';
+  tooltip.textContent = `${row.date}  ${label} ${countFormat.format(row[trendMetric])} 次`;
+  tooltip.style.left = `${Math.max(8,Math.min(canvas.offsetLeft+event.offsetX+12,canvas.parentElement.clientWidth-tooltip.offsetWidth-8))}px`;
+});
+get('usage-chart').addEventListener('pointerleave',() => { get('usage-tooltip').hidden = true; });
+
 document.querySelectorAll('[data-range]').forEach(bar => {
   const key = bar.dataset.range;
   const defaultPeriod = bar.dataset.default;
@@ -533,7 +918,9 @@ document.querySelectorAll('[data-range]').forEach(bar => {
   const labels = [...summary.querySelectorAll('.date-label')];
   const warning = picker.querySelector('[role=alert]');
   const buttons = [...bar.querySelectorAll('[data-period]')];
+  const presetBounds = period => periodBounds(period,key === 'products' ? productClock.date : snapshot);
   function applyRange(range, period) {
+    if (key === 'products') productPeriod = period;
     ranges[key] = range;
     buttons.forEach(button => button.setAttribute('aria-pressed',button.dataset.period===period));
     summary.classList.toggle('placeholder',Boolean(period));
@@ -544,13 +931,18 @@ document.querySelectorAll('[data-range]').forEach(bar => {
     picker.open = false;
     renders[key]();
   }
-  buttons.forEach(button => button.addEventListener('click',() => applyRange(periodBounds(button.dataset.period),button.dataset.period)));
-  picker.querySelector('[data-reset]').addEventListener('click',() => applyRange(periodBounds(defaultPeriod),defaultPeriod));
+  buttons.forEach(button => button.addEventListener('click',() => applyRange(presetBounds(button.dataset.period),button.dataset.period)));
+  picker.querySelector('[data-reset]').addEventListener('click',() => applyRange(presetBounds(defaultPeriod),defaultPeriod));
   picker.querySelector('form').addEventListener('submit',event => {
     event.preventDefault();
     const [start,end] = fields.map(field => field.value);
     if (end<start) {
       warning.textContent = '结束日期不能早于开始日期';
+      warning.hidden = false;
+      return;
+    }
+    if (key === 'products' && end>productClock.date) {
+      warning.textContent = '结束日期不能晚于今天（北京时间）';
       warning.hidden = false;
       return;
     }
@@ -585,6 +977,21 @@ renderOrders();
 renderProducts();
 drawGlobe();
 new ResizeObserver(renderTrend).observe(document.querySelector('.trend-plot'));
+new ResizeObserver(renderUsageTrend).observe(document.querySelector('.usage-chart'));
+function refreshProductClock() {
+  const previousDate = productClock.date;
+  productClock = readProductClock();
+  if (productClock.date !== previousDate && productPeriod) {
+    ranges.products = periodBounds(productPeriod,productClock.date);
+    renderProducts();
+  } else {
+    renderProductActivity();
+  }
+}
+setInterval(refreshProductClock,30000);
+document.addEventListener('visibilitychange',() => {
+  if (!document.hidden) refreshProductClock();
+});
 </script>
 </body>
 </html>
