@@ -387,6 +387,122 @@ main::before {
   .role-select summary { font-size:12px }
   .role-select summary .icon { width:12px }
 }
+.operator-home { display:none }
+[data-app-role=operator] .operator-home { display:block }
+[data-app-role=operator] .supplier-home { display:none }
+.operator-home .panel-header { margin-bottom:14px }
+.operator-banner {
+  position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(8px,1.5vw,22px); padding:14px 35% 14px clamp(10px,1.6vw,24px); margin-bottom:14px; overflow:hidden;
+  background:radial-gradient(circle at 2px 2px,#7fc4ee50 1.5px,transparent 2px) 0 0/12px 12px,
+    linear-gradient(180deg,#e7f0f5,#f9fbfc);
+}
+.operator-banner::after {
+  content:""; position:absolute; z-index:-2; inset:0 0 0 auto; width:37%;
+  background:linear-gradient(180deg,#e7f0f5,#f9fbfc); pointer-events:none;
+}
+.operator-banner-art {
+  position:absolute; z-index:-1; right:0; top:0; height:100%; width:auto; max-width:37%; object-fit:contain;
+  object-position:right center; mask-image:linear-gradient(90deg,transparent,#000 16%); pointer-events:none;
+}
+.operator-user-tile {
+  position:relative; isolation:isolate; overflow:hidden; border:1px solid #e0e4eb; background:#f7f8fc;
+  min-height:92px; display:flex; flex-direction:column; justify-content:center; padding:12px;
+}
+.operator-user-tile::before,.operator-user-tile::after {
+  content:""; position:absolute; z-index:-1; right:-6px; top:-13px; width:84px; height:84px;
+  border:12px solid #dce8fd86; border-bottom-color:#c8ddf782; border-right-color:#e8eeffae;
+  border-radius:8px; transform:rotate(-32deg) skew(7deg,4deg); box-shadow:inset 3px 2px 10px #b0c5ff35;
+}
+.operator-user-tile::after { right:16px; top:-23px; transform:rotate(-32deg) skew(7deg,4deg) scale(.78) }
+.operator-user-tile dt { display:flex; gap:6px; align-items:center; white-space:normal; font-size:14px }
+.operator-user-tile dt .icon { color:#858991 }
+.operator-user-tile dd { margin:4px 0 0 24px }
+.operator-user-tile .blue { color:#007bd6 }
+.operator-chart-meta { display:flex; align-items:center; justify-content:space-between; gap:4px 12px; flex-wrap:wrap }
+.operator-trend-legend { display:flex; gap:4px 12px; flex-wrap:wrap; color:#515151; font-size:12px }
+.operator-trend-legend span { display:inline-flex; align-items:center; gap:6px }
+.operator-trend-legend i { display:block; width:12px; border-top:2px solid var(--series-color) }
+.operator-trend { --chart-gutter:37px; height:166px; margin-top:4px }
+.operator-trend .usage-x-axis span { transform:translateX(-50%) }
+.operator-trend .usage-y-axis span:first-child { transform:translateY(-50%) }
+.operator-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:12px }
+.operator-resource-tile { padding:12px; border:1px solid #dfe7ff; border-radius:4px; background:#f5f7fc }
+.operator-resource-tile dt { color:#3262f6; font-size:15px; margin-bottom:6px }
+.operator-resource-tile:nth-child(2) { background:#fdf9f4; border-color:#ffedd7 }
+.operator-resource-tile:nth-child(2) dt { color:#d97700 }
+.operator-resource-tile:nth-child(3) { background:#f4fafb; border-color:#e0f4f7 }
+.operator-resource-tile:nth-child(3) dt { color:#179aa9 }
+.operator-resource-tile small { color:var(--muted) }
+.operator-industries { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.operator-industry-body { display:grid; grid-template-columns:minmax(0,.94fr) minmax(0,1fr); gap:14px; align-items:center; margin-top:8px }
+.operator-industry-chart { width:100%; height:auto; max-height:246px; aspect-ratio:1.22; margin:0; container-type:inline-size }
+.operator-industry-chart::before { width:94%; height:88%; border-width:5px }
+.operator-industry-chart .donut { width:min(220px,77cqw); height:auto; aspect-ratio:1 }
+.operator-industry-chart .donut::before { inset:5px; width:auto; height:auto; border:4px solid #e0ecfc; background:#fff }
+.operator-industry-chart .donut canvas { width:76%; height:auto }
+.operator-industry-legend { max-width:none }
+.operator-industry-legend li { grid-template-columns:minmax(0,1fr) auto 37px; min-height:34px; gap:7px }
+.operator-industry-name { display:flex; align-items:baseline; gap:5px; line-height:1.3 }
+.operator-industry-name .swatch { flex:none; margin:0 }
+.operator-industry-page { display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:8px; color:#555; font-size:13px }
+.operator-industry-page button { width:29px; height:27px; border:0; border-radius:4px; color:#595959; background:white; font-size:18px; line-height:1 }
+.operator-industry-page button:disabled { opacity:.38; cursor:default }
+.operator-industry-page button:not(:disabled):hover { color:var(--blue); background:#f3f6ff }
+.operator-industry-page output { min-width:34px; padding:3px 5px; text-align:center; border:1px solid #dadada }
+@media(max-width:1180px) {
+  .operator-industries { grid-template-columns:1fr }
+  .operator-industry-chart { max-width:300px; justify-self:center }
+}
+@media(max-width:860px) {
+  .operator-banner { padding:10px; }
+  .operator-banner-art { display:none }
+}
+@media(max-width:480px) {
+  .operator-user-tile { min-height:78px; padding:7px }
+  .operator-user-tile dt { font-size:12px; gap:3px }
+  .operator-user-tile dt .icon { width:13px; height:13px }
+  .operator-user-tile dd { margin-left:16px }
+  .operator-metrics { gap:7px }
+  .operator-resource-tile { padding:8px }
+  .operator-resource-tile dt { font-size:13px }
+  .operator-industry-body { grid-template-columns:1fr; gap:5px }
+  .operator-industry-chart { max-width:238px }
+}
+.operator-analytics { margin-top:20px; padding-top:16px; border-top:1px solid var(--line); scroll-margin-top:calc(var(--header) + 12px) }
+.operator-trend-summary { display:flex; justify-content:space-between; gap:6px 16px; flex-wrap:wrap }
+.operator-operation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:16px; align-items:stretch }
+.operator-operation-grid > .card { display:flex; flex-direction:column }
+.operator-operation-grid > .card > .chart-header:first-child { min-height:34px }
+.operator-delivery-total,.operator-enterprise-total { min-height:80px; border:1px solid #e1e7fb; background:#f5f7fe; border-radius:4px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px }
+.operator-delivery-total dt,.operator-enterprise-total dt { color:#555; white-space:normal }
+.operator-delivery-total strong,.operator-enterprise-total strong { color:var(--blue); font-size:30px; line-height:1.2; font-weight:600; font-variant-numeric:tabular-nums }
+.operator-delivery-total small,.operator-enterprise-total small { color:#777; font-size:12px }
+.operator-enterprise-total { background:#f3faf7; border-color:#dceee6 }
+.operator-enterprise-total strong { color:#159a79 }
+.operator-company-metrics { display:grid; grid-template-columns:1fr; gap:12px }
+.operator-company-metrics.is-buyer { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.operator-company-metrics .operator-enterprise-total { min-width:0 }
+.operator-company-metrics.is-buyer .operator-enterprise-total { flex-wrap:wrap; gap:6px 12px }
+.operator-rank-table.is-buyer th:nth-child(n+3),.operator-rank-table.is-buyer td:nth-child(n+3) { width:24%; text-align:right }
+.operator-rank-table.is-buyer .operator-rank-track { display:none }
+.operator-ranking-header { margin:14px 0 0; min-height:21px }
+.operator-rank-table { table-layout:fixed; white-space:normal }
+.operator-rank-table th:first-child,.operator-rank-table td:first-child { width:52px }
+.operator-rank-table th:nth-child(2),.operator-rank-table td:nth-child(2) { width:auto; overflow-wrap:anywhere }
+.operator-rank-table th:last-child,.operator-rank-table td:last-child { width:42%; text-align:right }
+.operator-rank-table td { height:39px; padding-block:7px }
+.operator-rank-value { display:flex; justify-content:flex-end; align-items:center; gap:10px; font-variant-numeric:tabular-nums }
+.operator-rank-track { height:6px; width:min(80px,35%); border-radius:3px; background:#eef1fa; overflow:hidden }
+.operator-rank-track i { display:block; width:var(--rank-share); height:100%; background:#6a83f8; border-radius:inherit }
+.operator-rank-value strong { min-width:36px; font-weight:500 }
+.operator-stat-note { margin:auto 0 0; padding-top:12px; color:#888; font-size:12px }
+@media(max-width:1020px) { .operator-operation-grid { grid-template-columns:1fr } }
+@media(max-width:480px) {
+  .operator-rank-table th,.operator-rank-table td { padding-inline:6px }
+  .operator-rank-table th:last-child,.operator-rank-table td:last-child { width:37% }
+  .operator-rank-track { display:none }
+}
 </style>
 </head>
 <body>
@@ -403,6 +519,9 @@ main::before {
   <symbol id="pie" viewBox="0 0 24 24"><path d="M11 2.5a10 10 0 1 0 10.5 10.4H11zM13 1.4V11h9.6A10 10 0 0 0 13 1.4z" fill="currentColor"/></symbol>
   <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 4h18M3 20h18M10 9h11m-11 6h11M7 9l-4 3 4 3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
   <symbol id="medal" viewBox="0 0 24 24"><path d="M5 1h5l2 7H7zm9 0h5l-2 7h-5z" fill="var(--ribbon,#fa7853)"/><circle cx="12" cy="15" r="7.5" fill="currentColor"/><circle cx="12" cy="15" r="5.5" stroke="#fff9" fill="none"/></symbol>
+  <symbol id="operator-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 21v-2.8a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="operator-organization" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 21v-3a5 5 0 0 1 5-5h4m6 6 3-2v-4l-3-2-3 2v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="operator-agent" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 21v-3a5 5 0 0 1 5-5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m18 12 1.3 3.1 3.4.3-2.6 2.3.8 3.3-2.9-1.7-2.9 1.7.8-3.3-2.6-2.3 3.4-.3z" fill="currentColor"/></symbol>
 </svg>
 <header class="topbar">
   <a class="brand" href="index.html"><svg class="icon" aria-hidden="true"><use href="#logo"/></svg>楚数智通&nbsp; 可信数据空间</a>
@@ -658,6 +777,110 @@ main::before {
         </div>
       </section>
     </div>
+    <div class="operator-home">
+      <section class="panel" aria-labelledby="operator-users-title">
+        <div class="panel-header"><h2 id="operator-users-title"><svg class="icon" aria-hidden="true"><use href="#operator-user"/></svg>用户管理</h2></div>
+        <div class="operator-banner">
+          <img class="operator-banner-art" src="operator-banner.webp" alt="" width="539" height="229">
+          <dl class="metric operator-user-tile"><dt><svg class="icon" aria-hidden="true"><use href="#operator-user"/></svg>个人用户</dt><dd><strong class="number blue" id="operator-total-personal"></strong></dd></dl>
+          <dl class="metric operator-user-tile"><dt><svg class="icon" aria-hidden="true"><use href="#operator-organization"/></svg>法人用户</dt><dd><strong class="number green" id="operator-total-organization"></strong></dd></dl>
+          <dl class="metric operator-user-tile"><dt><svg class="icon" aria-hidden="true"><use href="#operator-agent"/></svg>法人经办人</dt><dd><strong class="number orange" id="operator-total-agent"></strong></dd></dl>
+        </div>
+        <section class="card" aria-labelledby="operator-trend-title">
+          <div class="chart-header"><h3 id="operator-trend-title">新增用户趋势</h3><div class="range-bar" data-range="operatorUsers" data-default="week"></div></div>
+          <div class="operator-chart-meta">
+            <span class="chart-unit">新增用户数（个）</span>
+            <div class="operator-trend-legend" id="operator-trend-legend"></div>
+          </div>
+          <div class="usage-chart operator-trend" id="operator-user-plot">
+            <canvas id="operator-user-chart" role="img"></canvas>
+            <div class="usage-y-axis" id="operator-y-axis" aria-hidden="true"></div>
+            <div class="usage-x-axis" id="operator-x-axis" aria-hidden="true"></div>
+            <div class="usage-tooltip" id="operator-tooltip" hidden></div>
+          </div>
+        </section>
+      </section>
+      <section class="panel" aria-labelledby="operator-resources-title">
+        <div class="panel-header"><h2 id="operator-resources-title"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>资源管理</h2></div>
+        <div class="operator-metrics">
+          <dl class="metric operator-resource-tile"><dt>数据资源</dt><dd><strong class="number" id="operator-total-resources"></strong><small>个</small></dd></dl>
+          <dl class="metric operator-resource-tile"><dt>数据产品</dt><dd><strong class="number" id="operator-total-products"></strong><small>个</small></dd></dl>
+          <dl class="metric operator-resource-tile"><dt>数据需求</dt><dd><strong class="number">25</strong><small>个</small></dd></dl>
+        </div>
+        <div class="operator-industries">
+          <section class="card" aria-labelledby="operator-resources-chart-title" data-industry="resources">
+            <h3 id="operator-resources-chart-title">数据资源行业分类</h3>
+          </section>
+          <section class="card" aria-labelledby="operator-products-chart-title" data-industry="products">
+            <h3 id="operator-products-chart-title">数据产品行业分类</h3>
+          </section>
+        </div>
+        <section class="operator-analytics" id="operator-product-analytics" aria-labelledby="operator-analytics-title">
+          <header class="panel-header">
+            <h2 id="operator-analytics-title"><svg class="icon" aria-hidden="true"><use href="#pie"/></svg><span class="red">产品运营数据</span></h2>
+            <time class="updated-at" id="operator-product-updated"></time>
+          </header>
+          <section class="card" aria-labelledby="operator-usage-title">
+            <header class="chart-header">
+              <h3 class="red" id="operator-usage-title">产品使用趋势</h3>
+              <div class="usage-chart-tools">
+                <div class="segmented" id="operator-trend-filter" role="group" aria-label="专区产品趋势指标">
+                  <button type="button" data-value="orders" aria-pressed="true">订购</button>
+                  <button type="button" data-value="calls" aria-pressed="false">调用</button>
+                </div>
+                <div class="range-bar" data-range="operatorProducts" data-default="month"></div>
+              </div>
+            </header>
+            <div class="operator-trend-summary">
+              <div class="chart-unit" id="operator-usage-chart-unit" aria-live="polite"></div>
+              <span class="chart-unit">统计范围为本专区全部产品</span>
+            </div>
+            <div class="usage-chart" id="operator-usage-plot">
+              <canvas id="operator-usage-chart" role="img" aria-describedby="operator-usage-chart-unit"></canvas>
+              <div class="usage-y-axis" id="operator-usage-y-axis" aria-hidden="true"></div>
+              <div class="usage-x-axis" id="operator-usage-x-axis" aria-hidden="true"></div>
+              <output class="usage-tooltip" id="operator-usage-tooltip" hidden></output>
+              <div class="usage-empty" id="operator-usage-empty" hidden>该日期范围暂无使用数据</div>
+            </div>
+          </section>
+          <div class="operator-operation-grid">
+            <section class="card" aria-labelledby="operator-delivery-title">
+              <header class="chart-header"><h3 class="red" id="operator-delivery-title">产品交付统计</h3><span class="chart-unit">累计统计</span></header>
+              <dl class="metric operator-delivery-total"><dt>产品交付总次数</dt><dd><strong id="operator-delivery-count"></strong><small>次</small></dd></dl>
+              <header class="chart-header operator-ranking-header"><h4 class="red" id="operator-call-rank-title">产品调用排行 TOP 10</h4><span class="chart-unit">按累计调用次数降序</span></header>
+              <div class="rank-table-wrap">
+                <table class="rank-table operator-rank-table" aria-labelledby="operator-call-rank-title">
+                  <thead><tr><th scope="col">排名</th><th scope="col">产品名称</th><th scope="col">产品调用总次数</th></tr></thead>
+                  <tbody id="operator-call-ranking"></tbody>
+                </table>
+              </div>
+              <p class="operator-stat-note">交付总次数统计本专区全部产品的成功交付记录，同一产品多次交付分别计数。</p>
+            </section>
+            <section class="card" aria-labelledby="operator-company-title">
+              <header class="chart-header">
+                <h3 class="red" id="operator-company-title">企业产品排行 TOP 10</h3>
+                <div class="segmented" id="operator-company-filter" role="group" aria-label="企业产品排行角色">
+                  <button type="button" data-value="supplier" aria-pressed="true">供数方</button>
+                  <button type="button" data-value="buyer" aria-pressed="false">需数方</button>
+                </div>
+              </header>
+              <div class="operator-company-metrics" id="operator-company-metrics" aria-live="polite">
+                <dl class="metric operator-enterprise-total"><dt id="operator-company-total-label">已上架产品总数</dt><dd><strong id="operator-company-total"></strong><small>个</small></dd></dl>
+                <dl class="metric operator-enterprise-total" id="operator-company-orders-metric" hidden><dt>购买产品总次数</dt><dd><strong id="operator-company-orders-total"></strong><small>次</small></dd></dl>
+              </div>
+              <div class="chart-header operator-ranking-header"><span class="chart-unit" id="operator-company-sort"></span></div>
+              <div class="rank-table-wrap">
+                <table class="rank-table operator-rank-table" aria-labelledby="operator-company-title" aria-describedby="operator-company-note">
+                  <thead><tr><th scope="col">排名</th><th scope="col">企业名称</th><th scope="col" id="operator-company-count-label" aria-sort="descending">已上架产品总数</th><th scope="col" id="operator-company-calls-label" hidden>产品调用总次数</th></tr></thead>
+                  <tbody id="operator-company-ranking"></tbody>
+                </table>
+              </div>
+              <p class="operator-stat-note" id="operator-company-note"></p>
+            </section>
+          </div>
+        </section>
+      </section>
+    </div>
   </main>
 </div>
 <script src="../app-navigation.js"></script>
@@ -685,8 +908,8 @@ const periodNames = {week:'近一周',month:'近一月',year:'近一年'};
 const periodBounds = (name,end = snapshot) => [asDate(toMs(end) - (periodDays[name]-1)*dayMs), end];
 const ranges = {orders:periodBounds('week'),trend:periodBounds('week'),products:periodBounds('year',productClock.date)};
 let productPeriod = 'year';
-const buyerPeriods = {buyerOrders:'week',buyerDemand:'week',buyerProducts:'year'};
-for (const [key,period] of Object.entries(buyerPeriods)) ranges[key] = periodBounds(period,productClock.date);
+const currentDatePeriods = {buyerOrders:'week',buyerDemand:'week',buyerProducts:'year',operatorUsers:'week',operatorProducts:'month'};
+for (const [key,period] of Object.entries(currentDatePeriods)) ranges[key] = periodBounds(period,productClock.date);
 const orderGroups = [
   {date:'2026-12-03', bills:[0,0], delivery:[0,0,0,0,0], states:[0,1,0,5,1,0]},
   {date:'2026-11-18', bills:[480,960], delivery:[3,1,2,0,1], states:[2,3,1,4,1,1]},
@@ -1025,8 +1248,7 @@ function renderCompanyRanking() {
     '<tr><td colspan="4" class="no-ranking">该日期范围暂无企业购买记录</td></tr>';
 }
 
-function drawGlobe() {
-  const canvas = get('globe-art');
+function drawGlobe(canvas = get('globe-art')) {
   const ctx = canvas.getContext('2d');
   const center = 85;
   const radius = 70;
@@ -1162,7 +1384,7 @@ function renderBuyerProducts() {
   }).sort((a,b) => b.count-a.count || a.name.localeCompare(b.name,'zh-CN'));
   const daily = [...activity.values()];
   buyerCallTotal = buyerUsageRows.reduce((sum,product) => sum+product.count,0);
-  buyerTrendSeries = getUsageTrendSeries(daily,range,buyerPeriods.buyerProducts === 'year');
+  buyerTrendSeries = getUsageTrendSeries(daily,range,currentDatePeriods.buyerProducts === 'year');
   get('buyer-purchased').textContent = countFormat.format(products.length);
   get('buyer-favorites').textContent = inRange(buyerSavedDate,range) ? '1' : '0';
   const usedProducts = buyerUsageRows.filter(product => product.count);
@@ -1242,8 +1464,295 @@ shortcutOptions.addEventListener('change',() => {
   get('buyer-shortcuts-action').textContent = selected.length ? '调整常用功能' : '立即配置';
 });
 
+const operatorUserTypes = [
+  {id:'personal', label:'个人用户', color:'#007bd6', daily:[]},
+  {id:'organization', label:'法人用户', color:'#00be93', daily:[['2026-03-16',2],['2026-06-09',3],['2026-10-21',2],['2026-11-26',2],['2026-12-02',2]]},
+  {id:'agent', label:'法人经办人', color:'#ff9700', daily:[['2026-03-18',1],['2026-06-11',2],['2026-10-23',1],['2026-11-28',3],['2026-12-03',1]]}
+];
+for (const {id,daily} of operatorUserTypes) {
+  get('operator-total-'+id).textContent = daily.reduce((total,[,count]) => total+count,0);
+}
+get('operator-trend-legend').innerHTML = operatorUserTypes.map(({label,color}) =>
+  `<span><i style="--series-color:${color}" aria-hidden="true"></i>${label}</span>`).join('');
+
+const operatorBucketMonth = date => Number(date.slice(0,4))*12+Number(date.slice(5,7))-1;
+const operatorUserChart = get('operator-user-chart');
+const operatorTooltip = get('operator-tooltip');
+let operatorTrendView;
+function renderOperatorUsers() {
+  const {width,height} = operatorUserChart.getBoundingClientRect();
+  if (!width || !height) return;
+  const range = ranges.operatorUsers;
+  const dayCount = (toMs(range[1])-toMs(range[0]))/dayMs+1;
+  const monthly = dayCount > 45;
+  const firstMonth = operatorBucketMonth(range[0]);
+  const count = monthly ? operatorBucketMonth(range[1])-firstMonth+1 : dayCount;
+  const dateAt = index => {
+    if (!monthly) return asDate(toMs(range[0])+index*dayMs);
+    const month = firstMonth+index;
+    return `${Math.floor(month/12).toString().padStart(4,'0')}-${String(month%12+1).padStart(2,'0')}`;
+  };
+  const indexFor = date => monthly ? operatorBucketMonth(date)-firstMonth : (toMs(date)-toMs(range[0]))/dayMs;
+  const series = operatorUserTypes.map(type => {
+    const counts = new Map();
+    for (const [date,total] of type.daily) {
+      if (!inRange(date,range)) continue;
+      const index = indexFor(date);
+      counts.set(index,(counts.get(index) || 0)+total);
+    }
+    return {...type,counts};
+  });
+  const maximum = Math.max(0,...series.flatMap(({counts}) => [...counts.values()]));
+  const intervals = 5;
+  const step = maximum ? Math.ceil(maximum/intervals) : .2;
+  const top = step*intervals;
+  const plotHeight = height-6;
+  const xAt = index => width*(index+.5)/count;
+  const yAt = total => 2+plotHeight*(1-total/top);
+  operatorTrendView = {count,dateAt,series};
+  operatorTooltip.hidden = true;
+  const totals = series.map(({label,counts}) => `${label} ${[...counts.values()].reduce((sum,n) => sum+n,0)} 个`);
+  operatorUserChart.setAttribute('aria-label',`新增用户趋势，${range[0]} 至 ${range[1]}。${totals.join('，')}`);
+  const ratio = window.devicePixelRatio || 1;
+  operatorUserChart.width = Math.round(width*ratio);
+  operatorUserChart.height = Math.round(height*ratio);
+  const ctx = operatorUserChart.getContext('2d');
+  ctx.scale(ratio,ratio);
+  get('operator-y-axis').innerHTML = Array.from({length:intervals+1},(_,index) => {
+    const value = Number((top-index*step).toFixed(1));
+    const y = yAt(value);
+    ctx.beginPath();
+    ctx.strokeStyle = index === intervals ? '#d0d3d8' : '#e3eaf5';
+    ctx.moveTo(0,y);
+    ctx.lineTo(width,y);
+    ctx.stroke();
+    return `<span style="top:${y}px">${value}</span>`;
+  }).join('');
+  ctx.beginPath();
+  ctx.strokeStyle = '#d0d3d8';
+  ctx.moveTo(.5,yAt(top));
+  ctx.lineTo(.5,yAt(0));
+  ctx.stroke();
+  const tickCount = Math.min(count,Math.max(2,Math.floor(width/(monthly ? 59 : 76))),monthly ? 13 : 7);
+  const tickIndices = Array.from({length:tickCount},(_,index) => Math.round(index*(count-1)/Math.max(1,tickCount-1)));
+  get('operator-x-axis').innerHTML = tickIndices.map(index => {
+    const labelWidth = monthly ? 24 : 32;
+    const labelX = Math.max(labelWidth,Math.min(width-labelWidth,xAt(index)));
+    return `<span style="left:${labelX}px">${dateAt(index)}</span>`;
+  }).join('');
+  for (const {color,counts} of series) {
+    const indices = count <= 31 ? Array.from({length:count},(_,index) => index) : [...new Set([
+      0,count-1,...[...counts.keys()].flatMap(index => [index-1,index,index+1]).filter(index => index>=0 && index<count)
+    ])].sort((a,b) => a-b);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.7;
+    ctx.beginPath();
+    for (const index of indices) ctx.lineTo(xAt(index),yAt(counts.get(index) || 0));
+    ctx.stroke();
+    for (const index of indices) {
+      if (count > 13 && !counts.has(index)) continue;
+      ctx.beginPath();
+      ctx.arc(xAt(index),yAt(counts.get(index) || 0),2.2,0,2*Math.PI);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+}
+operatorUserChart.addEventListener('pointermove',event => {
+  if (!operatorTrendView) return;
+  const {count,dateAt,series} = operatorTrendView;
+  const rect = operatorUserChart.getBoundingClientRect();
+  const x = event.clientX-rect.left;
+  const index = Math.min(count-1,Math.max(0,Math.floor(x/rect.width*count)));
+  operatorTooltip.innerHTML = `<strong>${dateAt(index)}</strong>`+series.map(({label,counts,color}) =>
+    `<div><i class="swatch" style="background:${color}" aria-hidden="true"></i>${label} ${counts.get(index) || 0} 个</div>`).join('');
+  operatorTooltip.hidden = false;
+  const plot = get('operator-user-plot');
+  operatorTooltip.style.left = `${Math.max(0,Math.min(plot.clientWidth-operatorTooltip.offsetWidth,event.clientX-plot.getBoundingClientRect().left+12))}px`;
+});
+operatorUserChart.addEventListener('pointerleave',() => { operatorTooltip.hidden = true; });
+
+const operatorIndustries = {
+  resources:[['金融业',197],['农、林、牧、渔业',8],['信息传输、软件和信息技术服务业',6],['居民服务、修理和其他服务业',5],['交通运输、仓储和邮政业',2],['制造业',1],['批发和零售业',1],['教育',1],['卫生和社会工作',1],['文化、体育和娱乐业',1]],
+  products:[['金融业',14],['房地产业',11],['建筑业',6],['租赁和商务服务业',4],['农、林、牧、渔业',3],['信息传输、软件和信息技术服务业',2],['制造业',2],['批发和零售业',1],['交通运输、仓储和邮政业',1],['居民服务、修理和其他服务业',1]]
+};
+const operatorIndustryColors = ['#1675ea','#efbf44','#8148f6','#16acd8','#ec872d','#55b8a7','#f76746','#cb51d7','#eb696d','#78c85b'];
+function initOperatorIndustry(card) {
+  const key = card.dataset.industry;
+  const entries = operatorIndustries[key];
+  const total = entries.reduce((sum,[,count]) => sum+count,0);
+  get('operator-total-'+key).textContent = total;
+  const title = card.querySelector('h3').textContent;
+  const pageSize = 5;
+  const totalPages = Math.ceil(entries.length/pageSize);
+  const percentages = entries.map(([,count]) => Math.floor(100*count/total));
+  const remaining = 100-percentages.reduce((sum,value) => sum+value,0);
+  // Allocate whole percentages by largest remainder, resolving ties in legend order.
+  entries.map(([,count],index) => ({index,remainder:100*count%total}))
+    .sort((a,b) => b.remainder-a.remainder || a.index-b.index)
+    .slice(0,remaining).forEach(({index}) => { percentages[index]++; });
+  let preceding = 0;
+  const stops = entries.flatMap(([,count],index) => {
+    const start = 100*preceding/total;
+    preceding += count;
+    const end = 100*preceding/total;
+    const divider = Math.min(.22,(end-start)*.35);
+    return [`${operatorIndustryColors[index]} ${start}% ${end-divider}%`,`#fff ${end-divider}% ${end}%`];
+  });
+  card.insertAdjacentHTML('beforeend',`
+    <div class="operator-industry-body">
+      <div class="type-chart operator-industry-chart" role="img" aria-label="${title}，共 ${total} 个，${entries.length} 个行业">
+        <div class="donut" style="background:conic-gradient(${stops.join(',')})"><canvas width="170" height="170" aria-hidden="true"></canvas></div>
+      </div>
+      <div>
+        <ul class="type-legend operator-industry-legend" aria-label="${title}明细"></ul>
+        <nav class="operator-industry-page" aria-label="${title}分页">
+          <button type="button" data-direction="-1" aria-label="上一页">‹</button>
+          <output aria-label="当前页"></output><span aria-hidden="true">/</span><span aria-label="共 ${totalPages} 页">${totalPages}</span>
+          <button type="button" data-direction="1" aria-label="下一页">›</button>
+        </nav>
+      </div>
+    </div>`);
+  drawGlobe(card.querySelector('canvas'));
+  let pageIndex = 0;
+  const legend = card.querySelector('ul');
+  const page = card.querySelector('output');
+  const [previous,next] = card.querySelectorAll('button');
+  function renderPage() {
+    const offset = pageIndex*pageSize;
+    legend.innerHTML = entries.slice(offset,offset+pageSize).map(([name,count],position) => {
+      const index = offset+position;
+      const share = 100*count < total ? '&lt;1%' : `${percentages[index]}%`;
+      return `<li><span class="operator-industry-name"><i class="swatch" style="background:${operatorIndustryColors[index]}" aria-hidden="true"></i><span>${name}</span></span><span>${count} 个</span><span title="${(100*count/total).toFixed(2)}%">${share}</span></li>`;
+    }).join('');
+    page.value = pageIndex+1;
+    previous.disabled = pageIndex === 0;
+    next.disabled = pageIndex === totalPages-1;
+  }
+  for (const button of [previous,next]) {
+    button.addEventListener('click',() => {
+      pageIndex += Number(button.dataset.direction);
+      renderPage();
+      if (button.disabled) (button === previous ? next : previous).focus();
+    });
+  }
+  renderPage();
+}
+
+// Synthetic zone-wide records use the same 45-product catalogue as the resource overview.
+const operatorEnterprises = ['楚天数科有限公司','江汉产业数据有限公司','东湖信息服务有限公司','光谷数字科技有限公司','长江数智有限公司','荆楚数据服务有限公司','汉江科技有限公司','楚联信息有限公司','武昌数创有限公司','鄂西产业服务有限公司','江城数字应用有限公司'];
+const operatorSupplierCounts = [10,8,6,5,4,3,3,2,2,1,1];
+const operatorProductNames = ['企业经营核验','产业园区企业名录','公共信用查询','区域物流运行数据','产业链分析报告','企业风险监测','绿色金融评估','招商线索数据','交通流量监测','区域经济分析','农业生产数据','建筑项目核验','园区资源检索','供应链趋势分析','行业景气度报告'];
+const operatorSampleDate = toMs(productClock.date);
+const operatorSampleInstant = productClock.instant.getTime();
+const operatorProductCatalogue = operatorSupplierCounts.flatMap((count,supplier) => Array.from({length:count},() => ({supplier})));
+operatorProductCatalogue.forEach((product,index) => {
+  product.id = index;
+  product.name = operatorProductNames[index%operatorProductNames.length]+['','（区域版）','（企业版）'][Math.floor(index/operatorProductNames.length)];
+});
+const operatorProductEvents = [];
+for (const product of operatorProductCatalogue) {
+  const orderCount = 4+product.id%7;
+  for (let order=0; order<orderCount; order++) {
+    const daysAgo = (product.id*13+order*37)%365;
+    const orderedAt = operatorSampleDate-daysAgo*dayMs+(9+order%8)*3600000-8*3600000;
+    const deliveredAt = orderedAt+(1+product.id%3)*3600000;
+    const buyer = (product.supplier+1+(order%4+product.id)%10)%operatorEnterprises.length;
+    const base = {product:product.id,buyer};
+    if (orderedAt <= operatorSampleInstant) operatorProductEvents.push({...base,instant:orderedAt,orders:1,calls:0,deliveries:0});
+    if (deliveredAt > operatorSampleInstant) continue;
+    operatorProductEvents.push({...base,instant:deliveredAt,orders:0,calls:0,deliveries:1});
+    for (let use=0; use<4+product.id%6; use++) {
+      const instant = deliveredAt+(use*3+1)*dayMs;
+      if (instant > operatorSampleInstant) continue;
+      operatorProductEvents.push({...base,instant,orders:0,calls:3+(product.id*11+order*7+use*17)%180,deliveries:0});
+    }
+  }
+}
+for (const event of operatorProductEvents) event.date = asDate(event.instant+8*3600000);
+let operatorTrendMetric = 'orders';
+let operatorEnterpriseRole = 'supplier';
+let operatorUsageSeries = {rows:[],firstIndex:0,count:0,dateAt:() => '',monthly:false};
+let operatorUsageTotal = 0;
+function renderOperatorProductTrend() {
+  const range = ranges.operatorProducts;
+  const days = new Map();
+  for (const event of operatorProductEvents) {
+    if (!inRange(event.date,range)) continue;
+    const day = days.get(event.date) || {date:event.date,orders:0,calls:0};
+    day.orders += event.orders;
+    day.calls += event.calls;
+    days.set(event.date,day);
+  }
+  // Include zero-activity dates so gaps remain visible and yearly totals include every month.
+  const rows = Array.from({length:(toMs(range[1])-toMs(range[0]))/dayMs+1},(_,index) => {
+    const date = asDate(toMs(range[0])+index*dayMs);
+    return days.get(date) || {date,orders:0,calls:0};
+  });
+  operatorUsageSeries = getUsageTrendSeries(rows,range,currentDatePeriods.operatorProducts === 'year');
+  operatorUsageTotal = rows.reduce((sum,row) => sum+row[operatorTrendMetric],0);
+  drawOperatorProductTrend();
+}
+function drawOperatorProductTrend() {
+  drawUsageTrend('operator-usage',operatorUsageSeries,ranges.operatorProducts,operatorTrendMetric,
+    operatorTrendMetric === 'orders' ? '订购' : '调用',operatorUsageTotal);
+  get('operator-usage-empty').hidden = operatorUsageTotal > 0;
+}
+function operatorRankRows(rows,includeCalls = false) {
+  const maximum = rows[0]?.count || 1;
+  return rows.slice(0,10).map((row,index) => `<tr><td><span class="rank-badge">${index+1}</span></td><td>${row.name}</td>
+    <td><span class="operator-rank-value"><span class="operator-rank-track" aria-hidden="true"><i style="--rank-share:${100*row.count/maximum}%"></i></span><strong>${countFormat.format(row.count)}</strong></span></td>${includeCalls ? `<td><span class="operator-rank-value"><strong>${countFormat.format(row.calls)}</strong></span></td>` : ''}</tr>`).join('');
+}
+function renderOperatorProductRanks() {
+  const productCalls = operatorProductCatalogue.map(product => ({name:product.name,count:0}));
+  let deliveries = 0;
+  for (const event of operatorProductEvents) {
+    deliveries += event.deliveries;
+    productCalls[event.product].count += event.calls;
+  }
+  get('operator-delivery-count').textContent = countFormat.format(deliveries);
+  get('operator-call-ranking').innerHTML = operatorRankRows(productCalls.filter(row => row.count>0).sort((a,b) => b.count-a.count));
+  renderOperatorEnterpriseRanking();
+}
+function renderOperatorEnterpriseRanking() {
+  const supplier = operatorEnterpriseRole === 'supplier';
+  const productSets = operatorEnterprises.map(() => new Set());
+  const rows = operatorEnterprises.map(name => ({name,count:0,orders:0,calls:0}));
+  if (supplier) {
+    for (const product of operatorProductCatalogue) productSets[product.supplier].add(product.id);
+  } else {
+    for (const event of operatorProductEvents) {
+      if (event.orders) productSets[event.buyer].add(event.product);
+      rows[event.buyer].orders += event.orders;
+      rows[event.buyer].calls += event.calls;
+    }
+  }
+  rows.forEach((row,index) => { row.count = productSets[index].size; });
+  rows.sort((a,b) => b.count-a.count || b.calls-a.calls);
+  get('operator-company-metrics').classList.toggle('is-buyer',!supplier);
+  get('operator-company-orders-metric').hidden = supplier;
+  get('operator-company-calls-label').hidden = supplier;
+  get('operator-company-ranking').closest('table').classList.toggle('is-buyer',!supplier);
+  get('operator-company-ranking').innerHTML = operatorRankRows(rows.filter(row => row.count>0),!supplier);
+  get('operator-company-count-label').textContent = supplier ? '已上架产品总数' : '企业订购产品总数';
+  get('operator-company-total-label').textContent = supplier ? '已上架产品总数' : '购买产品总数';
+  get('operator-company-total').textContent = countFormat.format(rows.reduce((sum,row) => sum+row.count,0));
+  get('operator-company-orders-total').textContent = countFormat.format(rows.reduce((sum,row) => sum+row.orders,0));
+  get('operator-company-sort').textContent = supplier ? '按企业已上架产品总数降序' : '按企业订购产品总数降序，同数按产品调用总次数降序';
+  get('operator-company-note').textContent = supplier
+    ? '统计本专区各供数企业当前已上架产品数量，展示前 10 家企业。'
+    : '累计统计本专区全部需数企业。购买产品总数及企业订购产品总数按企业内产品去重，购买产品总次数包含重复订购，调用按实际次数累计，展示前 10 家企业。';
+}
+function renderOperatorProducts() {
+  get('operator-product-updated').textContent = `累计统计截至 ${productClock.date} ${productClock.time}`;
+  get('operator-product-updated').dateTime = productClock.instant.toISOString();
+  renderOperatorProductTrend();
+  renderOperatorProductRanks();
+}
+
 const renders = {orders:renderOrders,trend:renderTrend,products:renderProducts,
-  buyerOrders:renderBuyerOrders,buyerDemand:renderBuyerDemand,buyerProducts:renderBuyerProducts};
+  buyerOrders:renderBuyerOrders,buyerDemand:renderBuyerDemand,buyerProducts:renderBuyerProducts,operatorUsers:renderOperatorUsers,operatorProducts:renderOperatorProducts};
 function bindProductFilter(id, onChange) {
   const buttons = [...get(id).querySelectorAll('button')];
   buttons.forEach(button => button.addEventListener('click',() => {
@@ -1251,6 +1760,14 @@ function bindProductFilter(id, onChange) {
     onChange(button.dataset.value);
   }));
 }
+bindProductFilter('operator-trend-filter',value => {
+  operatorTrendMetric = value;
+  renderOperatorProductTrend();
+});
+bindProductFilter('operator-company-filter',value => {
+  operatorEnterpriseRole = value;
+  renderOperatorEnterpriseRanking();
+});
 bindProductFilter('trend-filter', value => {
   trendMetric = value;
   renderUsageTrend();
@@ -1292,6 +1809,7 @@ function bindUsageTooltip(prefix,getSeries,getMetric,orderLabel) {
   });
   canvas.addEventListener('pointerleave',() => { tooltip.hidden = true; });
 }
+bindUsageTooltip('operator-usage',() => operatorUsageSeries,() => operatorTrendMetric,'订购');
 bindUsageTooltip('usage',() => usageTrendSeries,() => trendMetric,'订购');
 bindUsageTooltip('buyer-usage',() => buyerTrendSeries,() => 'calls');
 
@@ -1311,12 +1829,12 @@ document.querySelectorAll('[data-range]').forEach(bar => {
   const labels = [...summary.querySelectorAll('.date-label')];
   const warning = picker.querySelector('[role=alert]');
   const buttons = [...bar.querySelectorAll('[data-period]')];
-  const isBuyerRange = Object.hasOwn(buyerPeriods,key);
-  const usesCurrentDate = key === 'products' || isBuyerRange;
+  const hasCurrentDatePeriod = Object.hasOwn(currentDatePeriods,key);
+  const usesCurrentDate = key === 'products' || hasCurrentDatePeriod;
   const presetBounds = period => periodBounds(period,usesCurrentDate ? productClock.date : snapshot);
   function applyRange(range, period) {
     if (key === 'products') productPeriod = period;
-    if (isBuyerRange) buyerPeriods[key] = period;
+    if (hasCurrentDatePeriod) currentDatePeriods[key] = period;
     if (key === 'buyerProducts' && range.some((date,index) => date !== ranges[key][index])) buyerUsagePage = 1;
     ranges[key] = range;
     buttons.forEach(button => button.setAttribute('aria-pressed',button.dataset.period===period));
@@ -1379,7 +1897,11 @@ renderProducts();
 renderBuyerOrders();
 renderBuyerDemand();
 renderBuyerProducts();
+renderOperatorProducts();
 drawGlobe();
+document.querySelectorAll('.operator-home [data-industry]').forEach(initOperatorIndustry);
+new ResizeObserver(drawOperatorProductTrend).observe(get('operator-usage-plot'));
+new ResizeObserver(renderOperatorUsers).observe(get('operator-user-plot'));
 new ResizeObserver(renderTrend).observe(document.querySelector('.trend-plot'));
 new ResizeObserver(renderUsageTrend).observe(document.querySelector('.usage-chart'));
 new ResizeObserver(renderBuyerTrend).observe(get('buyer-usage-plot'));
@@ -1393,13 +1915,15 @@ function refreshProductClock() {
     renderProductActivity();
   }
   if (productClock.date !== previousDate) {
-    for (const [key,period] of Object.entries(buyerPeriods)) {
+    for (const [key,period] of Object.entries(currentDatePeriods)) {
       if (period) ranges[key] = periodBounds(period,productClock.date);
     }
     renderBuyerOrders();
     renderBuyerDemand();
+    renderOperatorUsers();
   }
   renderBuyerProducts();
+  renderOperatorProducts();
 }
 setInterval(refreshProductClock,30000);
 document.addEventListener('visibilitychange',() => {
