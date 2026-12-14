@@ -503,7 +503,23 @@ main::before {
   .operator-rank-table th:last-child,.operator-rank-table td:last-child { width:37% }
   .operator-rank-track { display:none }
 }
+@media(max-width:1320px) {
+  .header-actions { gap:12px }
+  .identity .company { display:none }
+}
+@media(max-width:1180px) { .topbar .space,.topbar .brand-divider { display:none } }
+@media(max-width:980px) { .topbar .brand { font-size:18px } .topbar .account { margin-left:0 } }
+@media(max-width:900px) { .header-actions .account,.header-actions > .identity { display:none } .topbar .brand { font-size:17px } }
+@media(max-width:700px) {
+  .topbar { --header:84px; height:84px; display:flex; flex-wrap:wrap; gap:0; justify-content:center; padding:4px 6px 7px }
+  .topbar .header-actions { flex-basis:100%; justify-content:center; gap:8px }
+  .topbar .header-button,.topbar .role-select summary { padding:0 7px; min-width:0; font-size:12px; height:29px; display:flex; align-items:center }
+  .topbar .role-select summary .icon { width:12px }
+  .topbar .role-select { z-index:7 }
+  :root { --header:84px }
+}
 </style>
+<link rel="stylesheet" href="../demo-switch.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -528,6 +544,10 @@ main::before {
   <span class="brand-divider" aria-hidden="true"></span>
   <div class="space">湖北可信数据空间 <span class="joined">已入驻</span><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></div>
   <div class="header-actions">
+    <a class="platform-switch demo-switch" href="../management/index.html" title="仅供原型演示，正式系统不支持跨平台切换">
+      <span>切换管理平台原型</span>
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+    </a>
     <a class="header-button" href="../index.html">门户</a>
     <details class="role-select">
       <summary><span data-current-role>供数方</span><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>

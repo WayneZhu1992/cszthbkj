@@ -1,0 +1,19 @@
+/* 仅用于原型之间的导航，和系统内的角色、服务对象切换区分。 */
+.demo-switch {
+  display:inline-flex; align-items:center; flex:none; gap:7px; height:32px;
+  padding:0 10px; border:1px dashed #c67c23; border-radius:6px;
+  background:#fffaef; color:#854308; white-space:nowrap;
+  font-size:13px; line-height:1; font-weight:500;
+}
+.demo-tag {
+  display:inline-block; padding:0 6px; border-radius:3px; background:#ffe3af;
+  color:#854008; font-size:12px; line-height:20px; font-weight:600;
+}
+.demo-switch:hover,.demo-switch:focus-visible { background:#fff1d4; border-color:#a65300; color:#723600 }
+.demo-switch:focus-visible { outline:2px solid #984809; outline-offset:2px }
+#back .demo-tag { margin-left:6px; font-size:11px; line-height:18px; padding-inline:4px }
+@media(max-width:700px) {
+  .demo-switch { height:29px; gap:4px; padding:0 6px; font-size:12px }
+  .demo-tag { font-size:11px; padding-inline:4px; line-height:18px }
+  .demo-switch svg { display:none }
+}

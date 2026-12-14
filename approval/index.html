@@ -21,6 +21,15 @@
   .header-actions{margin-left:auto;display:flex;align-items:center;gap:26px;color:#24334f}
   .header-button{white-space:nowrap;padding:5px 18px;color:#3453da;border:1px solid #6b85f5;border-radius:3px;font-size:13px}
   a.header-button:hover{background:#edf2ff}
+  summary{list-style:none;cursor:pointer}
+  summary::-webkit-details-marker{display:none}
+  .role-select{position:relative}
+  .role-select summary{display:flex;align-items:center;gap:4px}
+  .role-select summary .icon{width:13px;height:13px}
+  .role-menu{position:absolute;z-index:6;top:calc(100% + 7px);right:0;min-width:max-content;padding:4px;border:1px solid #e5e8f1;border-radius:4px;background:#fff;box-shadow:0 4px 14px #23315122}
+  .role-menu a{display:block;white-space:nowrap;padding:8px 10px;border-radius:3px}
+  .role-menu a:hover,.role-menu a[aria-current=true]{background:#eef2ff;color:#3654ec}
+  .role-menu a[aria-current=true]{font-weight:600}
   .identity{display:flex;align-items:center;gap:10px;white-space:nowrap}
   .avatar{width:44px;height:44px;border-radius:50%;background:#f9fbff}
   .identity small{display:block;width:max-content;margin-top:4px;color:#3656d6;background:#dbe4ff;border-radius:2px;padding:1px 5px}
@@ -28,16 +37,19 @@
   .workspace::before{content:"";position:absolute;z-index:-2;inset:0 0 auto;height:245px;background:linear-gradient(#a7c0fb72,transparent),linear-gradient(151deg,transparent 26%,#a3c0e254 26.2%,transparent 26.6%),linear-gradient(27deg,transparent 52%,#93b3dc65 52.2%,transparent 52.5%),linear-gradient(157deg,#cad7f780 16%,#e7f1ff80 48%,#d4e4f770 48.2%,#f1f7fd99 97%)}
   .header-art{position:absolute;z-index:-1;right:22px;top:-14px;width:min(31%,500px);height:210px;opacity:.65;pointer-events:none}
   aside{background:#eef0f588;color:#353941;padding-bottom:32px;border-right:1px solid #e9ebef;white-space:nowrap;overflow:hidden}
-  .sidebar-item,.sidebar-heading,.sidebar-sub{display:flex;min-height:39px;align-items:center;gap:10px;padding:0 16px}
-  .sidebar-item .icon{color:#737781}
-  .sidebar-item .chevron{margin-left:auto;width:13px;height:13px}
-  .sidebar-home{border-bottom:1px solid #dce2ee}
-  .sidebar-heading{font-size:12px;color:#727783;margin-top:5px;min-height:36px}
-  .sidebar-group{font-weight:700}
-  .sidebar-sub{padding-left:46px}
-  .sidebar-sub[aria-current]{position:relative;font-weight:700;background:#ffffff9c}
-  .sidebar-sub[aria-current]::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#087add}
-  .sidebar-divider{margin-top:5px;border-top:1px solid #e0e2e8}
+  .nav-row,.nav-heading{display:flex;min-height:39px;align-items:center;gap:10px;padding:0 16px}
+  .nav-row .icon{color:#737781}
+  .nav-row .chevron{margin-left:auto;width:13px;height:13px}
+  .nav-section{border-top:1px solid #e0e2e8}
+  .nav-end{border-bottom:1px solid #e0e2e8}
+  .nav-heading{font-size:12px;font-weight:400;color:#727783;margin:5px 0 0;min-height:36px}
+  details[open] > .nav-row{font-weight:700}
+  details[open] > .nav-row .chevron{transform:rotate(180deg)}
+  .nav-child{padding-left:46px}
+  .nav-row[href]:hover,summary.nav-row:hover{background:#eef2ff;color:var(--blue)}
+  .nav-row[aria-current]{position:relative;font-weight:700;background:#ffffff9c}
+  .nav-row[aria-current]::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#087add}
+  .approval-nav-toggle{display:none}
   main{min-width:0;padding:14px 20px 28px}
   h1{font-size:18px;margin:0 0 18px;font-weight:700}
   .tab-bar{display:flex;gap:32px;border-bottom:1px solid #eff2fa91;margin-bottom:15px}
@@ -159,20 +171,43 @@
   }
   @media(max-width:680px){
     .topbar{height:64px;padding:0 12px;gap:4px}.brand{font-size:16px;gap:5px}.brand .icon{width:20px}
-    .header-actions{gap:8px}.header-button{padding:3px 10px}.role,.identity{display:none}
-    .workspace{display:block;min-height:calc(100vh - 64px)}aside{display:none}
+    .header-actions{gap:8px}.header-button{padding:3px 10px}.identity{display:none}
+    .workspace{display:block;min-height:calc(100vh - 64px)}
+    aside{padding:0;border-right:0;border-bottom:1px solid #e9ebef;background:#fff}
+    .approval-nav-toggle{display:flex;align-items:center;gap:5px;width:100%;min-height:34px;padding:0 12px;border:0;background:#fff;color:#444}
+    .approval-nav-toggle[aria-expanded=false]+nav{display:none}
+    .approval-nav-toggle[aria-expanded=true] .icon{transform:rotate(180deg)}
+    aside nav{max-height:55vh;overflow:auto}
     main{padding:14px 10px 22px}.filters,.panel{padding:12px}.filter-fields label{display:grid;gap:5px}
     .selection{margin-left:0;gap:8px}.toolbar{gap:9px}.panel-title{min-width:100%}
     .header-art{width:58%}
   }
+  @media(max-width:420px){
+    .topbar{padding-inline:9px}.brand{font-size:14px;gap:4px}
+    .header-actions{gap:5px}.role-select summary{padding-inline:7px;font-size:12px}
+  }
+@media(max-width:1320px) {
+  .header-actions { gap:12px }
+  .identity .company { display:none }
+}
+@media(max-width:1100px) { .topbar .space,.topbar .brand-divider { display:none } }
+@media(max-width:900px) { .header-actions .account,.header-actions > .identity { display:none } .topbar .brand { font-size:17px } }
+@media(max-width:700px) {
+  .topbar { --header:84px; height:84px; display:flex; flex-wrap:wrap; gap:0; justify-content:center; padding:4px 6px 7px }
+  .topbar .header-actions { flex-basis:100%; justify-content:center; gap:8px }
+  .topbar .header-button,.topbar .role-select summary { padding:0 7px; min-width:0; font-size:12px; height:29px; display:flex; align-items:center }
+  .topbar .role-select summary .icon { width:12px }
+  .topbar .role-select { z-index:7 }
+  :root { --header:84px }
+}
 </style>
+<link rel="stylesheet" href="../demo-switch.css">
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
   <symbol id="logo" viewBox="0 0 32 32"><path fill="none" stroke="#39d4b0" stroke-width="4" stroke-linecap="round" d="M8 10h9a10 10 0 0 1 10 10v3M12 16h5a5 5 0 0 1 5 5v2"/><circle fill="#ffe258" cx="9" cy="15" r="3"/><circle fill="#79e873" cx="16" cy="24" r="3"/></symbol>
   <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="home" viewBox="0 0 24 24"><path d="M3 4h18v15H3zM3 8h18M7 15l3-3 3 2 4-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="stack" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM7 7h10M7 11h10M7 15h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
   <symbol id="copy-icon" viewBox="0 0 24 24"><path d="M9 3H5v12h4m1-8h9v14h-9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v6m0 3h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -183,8 +218,15 @@
   <span class="brand-divider"></span>
   <div class="space">湖北可信数据空间 <span class="joined">已入驻</span><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></div>
   <div class="header-actions">
+    <a class="platform-switch demo-switch" href="../management/index.html" title="仅供原型演示，正式系统不支持跨平台切换">
+      <span>切换管理平台原型</span>
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+    </a>
     <a class="header-button" href="../index.html">门户</a>
-    <span class="header-button role">全部角色 <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></span>
+    <details class="role-select">
+      <summary class="header-button"><span data-current-role>数据专区运营中心</span><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+      <div class="role-menu" aria-label="可切换角色"></div>
+    </details>
     <div class="identity">
       <svg class="avatar" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#f3f7ff"/><path d="M8 48v-4c0-8 7-13 16-13s16 5 16 13v4" fill="#b7caf0"/><path d="m19 34 5 6 5-6-3-4h-4z" fill="#fff"/><path d="m24 38 3 10h-6z" fill="#4868dd"/><path d="M15 17a9 9 0 0 1 18 0v6a9 9 0 0 1-18 0z" fill="#f4cdb7"/><path d="M14 20v-6a10 10 0 0 1 19-2l1 8-4-5-10 1-4 5z" fill="#465678"/></svg>
       <div>演示用户 <span class="company">　示例数据运营机构</span><small>法人经办人</small></div>
@@ -202,30 +244,8 @@
     <path d="m207 124 12-15 6 9 21-21" stroke="#f1c282" stroke-width="4" stroke-linecap="round"/>
   </svg>
   <aside aria-label="应用中心菜单">
-    <a class="sidebar-item sidebar-home" href="../app-center/index.html"><svg class="icon" aria-hidden="true"><use href="#home"/></svg>首页</a>
-    <div class="sidebar-heading">数据专区运营中心</div>
-    <div class="sidebar-item">用户管理<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></div>
-    <div class="sidebar-item">数据管理<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></div>
-    <div class="sidebar-item">订单管理</div>
-    <div class="sidebar-item">数据服务商管理</div>
-    <div class="sidebar-item sidebar-group">审批管理<svg class="icon chevron" aria-hidden="true" style="transform:rotate(180deg)"><use href="#chevron"/></svg></div>
-    <div class="sidebar-sub">用户角色审批</div>
-    <div class="sidebar-sub">数据资源审批</div>
-    <div class="sidebar-sub" aria-current="page">数据产品审批</div>
-    <div class="sidebar-sub">数据需求审批</div>
-    <div class="sidebar-sub">数据案例审批</div>
-    <div class="sidebar-item">运行监测<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></div>
-    <div class="sidebar-item">全域目录<svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></div>
-    <div class="sidebar-heading sidebar-divider">供方应用中心</div>
-    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>我的数据资源</div>
-    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>我响应的需求</div>
-    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>我的产品</div>
-    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>我的订单</div>
-    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>数字合约管理</div>
-    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>数据使用授权</div>
-    <div class="sidebar-heading sidebar-divider">需方应用中心</div>
-    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>我的需求</div>
-    <div class="sidebar-item"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>我的产品</div>
+    <button class="approval-nav-toggle" type="button" aria-expanded="false" aria-controls="approval-nav">应用中心菜单<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+    <nav id="approval-nav" data-app-navigation="approval" aria-label="角色菜单"></nav>
   </aside>
   <main>
     <h1>数据产品审批</h1>
@@ -331,6 +351,7 @@
   </form>
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
+<script src="../app-navigation.js"></script>
 <script>
   const MAX_SELECTION = 20;
   const $ = id => document.getElementById(id);

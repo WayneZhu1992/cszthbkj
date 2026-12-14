@@ -68,6 +68,7 @@
 
   function renderNavigation() {
     const {label,heading,items} = roles[role];
+    document.querySelector('.platform-switch').href = `../management/index.html?role=${role}`;
     summary.querySelector('[data-current-role]').textContent = label;
     menu.querySelectorAll('[data-role]').forEach(link => {
       if (link.dataset.role === role) link.setAttribute('aria-current','true');
