@@ -29,7 +29,7 @@
       ]
     },
     buyer: {
-      label:'需数方',
+      label:'用数方',
       heading:'需方应用中心',
       items:[
         {label:'我的需求',icon:'notes'}, {label:'我的产品',icon:'grid'},

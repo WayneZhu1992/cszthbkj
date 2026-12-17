@@ -267,9 +267,9 @@ main::before {
 .supplier-analytics .range-popover { width:min(286px,calc(100vw - 80px)) }
 .supplier-analytics .range-popover input { min-width:0; max-width:68% }
 .supplier-analytics .range-picker[open] summary { border-color:var(--blue); color:var(--blue) }
-#supplier-usage-body[data-scope=all] { grid-template-columns:clamp(235px,23%,320px) minmax(0,1fr) }
+#supplier-usage-body { grid-template-columns:clamp(235px,23%,320px) minmax(0,1fr) }
 #supplier-totals { display:grid; gap:10px; padding-block:4px }
-#supplier-totals button { display:flex; align-items:center; gap:16px; min-height:96px; padding:12px 18px; border:1px solid #e6eaf1; border-radius:5px; text-align:left; color:#535d70; font-size:13px; background:#fff }
+#supplier-totals button { display:flex; align-items:center; gap:10px; min-height:96px; padding:12px; border:1px solid #e6eaf1; border-radius:5px; text-align:left; color:#535d70; font-size:13px; background:#fff }
 #supplier-totals .icon { width:38px; height:38px; padding:8px; border-radius:9px; background:#e7eeff; color:#4964ff }
 #supplier-totals button:nth-child(2) .icon { color:#009b86; background:#e3f8f2 }
 #supplier-totals button:nth-child(3) .icon { color:#8961dc; background:#f0ebff }
@@ -280,17 +280,25 @@ main::before {
 #supplier-totals button[aria-pressed=true],#company-rank button[aria-pressed=true] { background:#f2f6ff; border-color:#829aff; color:#3456e7 }
 #supplier-totals button[aria-pressed=true] strong { color:#3659ed }
 #supplier-totals button[aria-pressed=true]::after { border-color:var(--blue) }
+#supplier-ranking { scroll-margin-top:calc(var(--header) + 12px) }
+:is(#supplier-rank-tabs,#operator-company-filter) { display:flex; gap:22px; border-bottom:1px solid #e8ecf3 }
+:is(#supplier-rank-tabs,#operator-company-filter) button { padding:3px 0 9px; color:#606b80; background:none; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; font-size:13px }
+:is(#supplier-rank-tabs,#operator-company-filter) button:hover,:is(#supplier-rank-tabs,#operator-company-filter) button[aria-pressed=true] { color:var(--blue) }
+:is(#supplier-rank-tabs,#operator-company-filter) button[aria-pressed=true] { border-bottom-color:currentColor; font-weight:600 }
 #supplier-top { min-width:0 }
-#trend-filter { display:flex; margin-bottom:8px }
-#trend-filter button { flex:1 }
-@container (width > 555px) {
-  /* 指标切换独占首行，排行表头与趋势标题共用第二行。 */
-  #supplier-usage-body[data-scope=top] { row-gap:8px }
-  #supplier-top:not([hidden]) { display:contents }
-  #trend-filter { margin-bottom:0 }
-  #supplier-top .rank-table { grid-area:2 / 1 }
-  #supplier-usage-body[data-scope=top] .supplier-trend-pane { grid-area:2 / 2; padding-top:0 }
-  #supplier-usage-body[data-scope=top] .supplier-trend-heading { min-height:34px }
+#trend-filter { margin-left:auto }
+#supplier-product-panel .rank-table :is(td,th):last-child { width:94px; padding-right:6px; white-space:nowrap }
+#supplier-product-panel .rank-table :is(td,th):first-child { width:36px }
+.supplier-analytics .supplier-count-help { display:inline-grid; place-items:center; width:14px; height:14px; flex:none; margin-left:4px; vertical-align:1px; padding:0; color:#7c8ba6; border:1px solid currentColor; border-radius:50%; background:transparent; font:600 10px/1 Georgia,serif; cursor:help }
+.supplier-count-help::before { content:'i' }
+.supplier-analytics .supplier-count-help:is(:hover,:focus-visible) { color:var(--blue); background:white }
+#supplier-count-tip { position:fixed; z-index:20; width:min(278px,calc(100vw - 24px)); padding:10px 13px; border-radius:5px; background:#27344b; color:white; font-size:12px; line-height:1.7; box-shadow:0 4px 14px #14234726; pointer-events:none }
+.supplier-analytics .delivery-type-label { gap:4px }
+.supplier-analytics .delivery-type-label .supplier-count-help { margin-left:0 }
+.supplier-analytics .usage-stat>span { display:flex; align-items:center; overflow:visible; line-height:1.4 }
+#supplier-product-panel .supplier-trend-heading { min-height:30px }
+@container (min-width:556px) {
+  .company-rank-card #supplier-product-panel { grid-template-columns:clamp(246px,34%,304px) minmax(0,1fr) }
 }
 .supplier-analytics .delivery-card .range-bar { margin:0; width:100%; justify-content:space-between }
 .supplier-analytics .delivery-card .chart-header { gap:12px }
@@ -315,11 +323,11 @@ main::before {
 .supplier-analytics .usage-stat strong { font-size:clamp(15px,4.6cqi,20px); line-height:1.4 }
 .supplier-analytics .usage-stat small { margin-left:2px }
 #company-rank { display:grid; gap:4px; align-content:start; min-width:0; font-variant-numeric:tabular-nums }
-#company-rank button { display:grid; grid-template-columns:23px minmax(0,1fr); gap:1px 9px; align-items:center; text-align:left; padding:5px 9px; border:1px solid #edf0f5; background:#fff; border-radius:4px; color:#354259 }
+#company-rank button { display:grid; grid-template-columns:23px minmax(0,1fr); gap:1px 7px; align-items:center; text-align:left; padding:5px 7px; border:1px solid #edf0f5; background:#fff; border-radius:4px; color:#354259 }
 #company-rank .rank-badge { grid-row:span 2; font-size:12px }
 #company-rank button:nth-child(-n+3) .rank-badge { background:var(--blue); color:white }
 #company-rank b { font-size:13px; font-weight:500; text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
-#company-rank .supplier-company-values { display:flex; align-items:center; gap:12px; flex-wrap:wrap; color:#717c8f; font-size:11px }
+#company-rank .supplier-company-values { display:flex; align-items:center; gap:4px 8px; flex-wrap:wrap; color:#717c8f; font-size:11px }
 #company-rank strong { font-size:12px; font-weight:500; color:#3d5cd6; margin-left:4px }
 .supplier-company-tools { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:12px }
 .supplier-company-tools h4 { font-weight:600; color:#273650 }
@@ -334,7 +342,7 @@ main::before {
   .supplier-analytics .delivery-type-count { font-size:13px }
 }
 .supplier-insight { display:grid; grid-template-columns:minmax(320px,35%) minmax(0,1fr); gap:20px; margin-top:12px }
-.company-rank-card .supplier-insight { grid-template-columns:clamp(216px,30%,258px) minmax(0,1fr); gap:14px }
+.company-rank-card .supplier-insight { grid-template-columns:clamp(250px,32%,275px) minmax(0,1fr); gap:14px }
 .supplier-insight .rank-table { table-layout:fixed; white-space:normal; font-variant-numeric:tabular-nums }
 .supplier-insight .rank-table :is(td,th) { padding:3px 5px; text-align:right }
 .supplier-insight .rank-table :is(td,th):first-child { width:42px; text-align:center }
@@ -357,12 +365,13 @@ main::before {
   .supplier-analytics .product-data-grid { grid-template-columns:minmax(0,1fr) }
 }
 @container (max-width:555px) {
-  .supplier-analytics .supplier-insight,#supplier-usage-body[data-scope=all] { grid-template-columns:minmax(0,1fr); gap:12px }
+  .supplier-analytics .supplier-insight,#supplier-usage-body { grid-template-columns:minmax(0,1fr); gap:12px }
   .supplier-analytics .company-rank-card .supplier-trend-pane { padding:12px 0 0; border:0; border-top:1px solid #edf0f5 }
+  #trend-filter { margin-left:0 }
   #company-rank { max-height:269px; overflow-y:auto }
   .supplier-analytics .range-bar { width:100%; justify-content:space-between }
   #supplier-totals button { min-height:56px; padding:6px 12px; gap:8px }
-  #supplier-totals button span { display:flex; align-items:center; justify-content:space-between; flex:1; gap:6px; flex-wrap:wrap }
+  #supplier-totals button > span { display:flex; align-items:center; justify-content:space-between; flex:1; gap:6px; flex-wrap:wrap }
   #supplier-totals strong { font-size:20px; margin:0 }
   #supplier-totals .icon { width:30px; height:30px; padding:6px }
   .supplier-trend-pane { padding:0 }
@@ -401,52 +410,94 @@ main::before {
 .buyer-owned .metric dt .icon { color:#858585 }
 .buyer-owned .metric dd { padding:6px 0 0 23px }
 .buyer-analytics { display:grid; gap:12px }
-#buyer-product-analytics,#buyer-product-usage { scroll-margin-top:calc(var(--header) + 12px) }
-.buyer-operation-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
-.buyer-operation-metrics .metric { padding:10px 14px; border:1px solid #e5ebfa; border-radius:4px; background:#f7f9ff }
-.buyer-operation-metrics .metric dd { margin-top:4px }
-.buyer-type-cards { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin-top:12px }
-.buyer-type-card { display:grid; gap:4px; padding:10px 12px; text-align:left; background:#f7f9ff; border:1px solid #e5ebfa; border-radius:4px; color:#515966; cursor:pointer }
-.buyer-type-card:hover,.buyer-type-card[aria-pressed=true] { border-color:#5975f3; background:#eef3ff }
-.buyer-type-card[aria-pressed=true] { box-shadow:inset 0 2px #5975f3; color:#304bc8 }
-.buyer-type-card .number { font-size:20px; font-variant-numeric:tabular-nums }
-.buyer-type-card small { margin-left:4px; color:var(--muted); font-size:12px }
-.buyer-ranking-header { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:5px 12px; margin-top:16px }
-.buyer-ranking-meta,.buyer-pagination { color:var(--muted); font-size:12px }
-.buyer-detail-scroll { max-width:100%; overflow:auto; margin-top:10px }
-.buyer-detail-table { width:100%; min-width:630px; border-collapse:collapse; text-align:left; font-size:13px; font-variant-numeric:tabular-nums }
-.buyer-detail-table th,.buyer-detail-table td { padding:8px 12px; white-space:nowrap; border-bottom:1px solid var(--line) }
-.buyer-detail-table th { background:#f5f7fb; color:#515966; font-weight:500 }
-.buyer-detail-table :is(th,td):nth-child(n+4):nth-child(-n+6) { text-align:right }
-.buyer-detail-table :is(th,td):first-child { width:56px; text-align:center }
-.buyer-detail-table td:nth-child(4) { color:#3858eb; font-weight:600 }
-.buyer-detail-table .buyer-leading-rank { display:inline-grid; place-items:center; min-width:22px; min-height:22px; border-radius:4px; background:#edf2ff; color:#3858eb; font-weight:600 }
-.buyer-detail-table td[colspan] { padding-block:20px; text-align:center; color:var(--muted) }
-.buyer-pagination { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px 12px; margin-top:12px }
-.buyer-page-buttons { display:flex; flex-wrap:wrap; gap:4px }
-.buyer-page-buttons button { min-width:28px; min-height:28px; padding:3px 7px; color:inherit; background:white; border:1px solid var(--line); border-radius:4px; cursor:pointer }
-.buyer-page-buttons button:not(:disabled):hover,.buyer-page-buttons button[aria-current=page] { color:#3858eb; border-color:#5975f3; background:#f3f6ff }
-.buyer-page-buttons button:disabled { color:#9299a6; cursor:default }
-.buyer-operation-note { margin:8px 0 0; color:#666; font-size:12px }
+#buyer-product-analytics,#buyer-product-usage,#buyer-ranking-card { scroll-margin-top:calc(var(--header) + 12px) }
+#buyer-product-analytics { container-type:inline-size }
+#buyer-product-analytics .updated-at { white-space:normal }
+.buyer-analytics .card { container-type:inline-size }
+.buyer-analytics .chart-header { margin-bottom:14px }
+.buyer-caption,.buyer-plot-header,.buyer-rank-tools,.buyer-breakdown,.buyer-breakdown span { display:flex; align-items:center; gap:6px }
+.buyer-analytics .buyer-help { display:inline-grid; place-items:center; padding:0; margin:0; border:1px solid currentColor; border-radius:50%; width:15px; height:15px; color:#8290aa; background:none; cursor:help; font:600 11px Georgia,serif; vertical-align:middle; flex:none }
+.buyer-help:hover,.buyer-help:focus { color:var(--blue) }
+#buyer-rule { position:fixed; z-index:20; width:min(296px,calc(100vw - 32px)); background:#27344b; border-radius:5px; color:white; padding:10px 13px; font-size:12px; line-height:1.7; box-shadow:0 4px 14px #14234726; pointer-events:none }
+.buyer-analytics .range-bar { gap:10px; margin-left:auto; justify-content:flex-end }
+.buyer-analytics .range-presets { gap:12px }
+.buyer-analytics .range-picker summary { width:auto; min-width:84px; height:30px; gap:7px; font-size:12px; padding-inline:9px; color:#5b6577 }
+.buyer-analytics .date-label { min-width:0 }
+.buyer-analytics .placeholder span { display:none }
+.buyer-analytics .placeholder::before { content:'自定义' }
+.buyer-analytics .range-popover { width:min(280px,calc(100vw - 80px)) }
+.buyer-analytics .range-popover input { min-width:0; max-width:68% }
+.buyer-analytics .range-picker[open] summary { border-color:var(--blue); color:var(--blue) }
+.buyer-split { display:grid; grid-template-columns:clamp(248px,24%,320px) minmax(0,1fr); gap:22px }
+.buyer-operation-metrics { display:grid; gap:10px; grid-template-rows:repeat(3,1fr) }
+.buyer-kpi { position:relative; min-height:96px }
+.buyer-kpi>button { width:100%; height:100%; padding:12px 16px; display:flex; align-items:center; gap:14px; text-align:left; border:1px solid #e6eaf1; background:white; border-radius:5px; color:#24324a }
+.buyer-kpi>button::after { content:''; width:6px; height:6px; border:solid #a2acc0; border-width:1.5px 1.5px 0 0; transform:rotate(45deg); margin-left:auto }
+.buyer-kpi .icon { flex:none; width:38px; height:38px; padding:8px; border-radius:9px; background:#e7eeff; color:var(--blue) }
+.buyer-kpi:nth-child(2) .icon { color:#009b86; background:#e3f8f2 }
+.buyer-kpi:nth-child(3) .icon { color:#8961dc; background:#f0ebff }
+.buyer-kpi .buyer-caption { position:absolute; top:calc(50% - 27px); left:69px; color:#535d70; font-size:13px; pointer-events:none }
+.buyer-kpi .buyer-help { pointer-events:auto }
+.buyer-kpi-number { margin-top:23px; font-size:12px; color:#748197 }
+.buyer-kpi-number strong { color:#24324a; font:600 26px/1.2 Arial,sans-serif; margin-right:6px }
+.buyer-kpi>button:hover,.buyer-rank-item:hover { background:#f7f9ff; border-color:#c6d0ff }
+.buyer-kpi>button[aria-pressed=true],.buyer-rank-item[aria-pressed=true] { background:#f2f6ff; border-color:#829aff }
+.buyer-kpi>button[aria-pressed=true] strong,.buyer-kpi>button[aria-pressed=true]+.buyer-caption,.buyer-rank-item[aria-pressed=true] b { color:#3659ed }
+.buyer-chart-pane { display:flex; flex-direction:column; min-width:0; padding:4px 4px 0 }
+.buyer-plot-header { flex-wrap:wrap; justify-content:space-between; margin-bottom:5px; min-height:27px }
+.buyer-plot-header h4 { font-weight:600; color:#273650 }
+.buyer-plot-total { font-size:12px; color:#727e90 }
+.buyer-plot-total strong { color:var(--blue); font-size:20px; font-weight:600 }
+.buyer-chart-pane .usage-chart { flex:1; min-height:230px; margin:16px 0 4px }
+.buyer-chart-pane .usage-tooltip { z-index:2 }
+.buyer-insights { display:grid; grid-template-columns:clamp(340px,31%,460px) minmax(0,1fr); gap:14px }
+#buyer-product-usage { display:flex; flex-direction:column }
+.buyer-donut-area { display:flex; flex:1; flex-direction:column; justify-content:space-evenly; gap:14px }
+#buyer-donut { background:#edf0f4; width:clamp(158px,50cqi,202px); aspect-ratio:1; margin:0 auto; border-radius:50%; display:grid; place-items:center }
+#buyer-donut>div { display:grid; place-content:center; width:73%; aspect-ratio:1; text-align:center; border-radius:50%; background:white; color:#68758a; font-size:12px }
+#buyer-donut strong { color:#273650; font:600 28px/1.4 Arial,sans-serif }
+.buyer-legend-head,#buyer-type-legend>div { display:grid; grid-template-columns:1.15fr 1fr 1fr; gap:6px; padding:8px 10px; color:#465268; border-bottom:1px solid #eff1f6; font-size:12px; font-variant-numeric:tabular-nums }
+.buyer-legend-head { background:#f6f8fc; color:#69778b }
+.buyer-type-table span { display:flex; align-items:center; gap:5px }
+.buyer-type-table span:not(:first-child),.buyer-type-table strong { justify-content:flex-end; text-align:right; font-weight:500 }
+#buyer-type-legend i { width:9px; height:9px; border-radius:3px }
+#buyer-ranking-card .buyer-split { grid-template-columns:clamp(230px,33%,300px) minmax(0,1fr); gap:14px }
+#buyer-ranking-card .buyer-chart-pane { border-left:1px solid #edf0f5; padding:0 0 0 14px }
+.buyer-rank-tools { justify-content:space-between; margin-bottom:8px; color:#667389; font-size:12px }
+#buyer-type-filter { border:1px solid #d9dfea; padding:4px 8px; border-radius:4px; color:#465268; background:white; font:inherit }
+#buyer-usage-details { display:grid; gap:4px }
+.buyer-rank-item { border:1px solid #edf0f5; background:white; border-radius:4px; display:grid; grid-template-columns:23px minmax(0,1fr) auto; text-align:left; gap:6px; padding:4px 7px; align-items:center; min-height:42px; color:#354259; font-size:12px }
+.buyer-rank-item:nth-child(-n+3) .rank-badge { background:var(--blue); color:white }
+.buyer-rank-info { min-width:0; display:grid; gap:1px }
+.buyer-rank-info b,.buyer-rank-info small { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.buyer-rank-info b { font-weight:500; line-height:16px }
+.buyer-rank-info small { font-size:11px; line-height:15px; color:#65748b }
+.buyer-rank-item strong { font-weight:500; color:#3d5cd6; font-variant-numeric:tabular-nums }
+.buyer-breakdown { margin-top:12px; padding:9px 10px; flex-wrap:wrap; gap:6px 12px; justify-content:space-between; background:#f7f9fd; color:#717c8f; font-size:12px; border-radius:4px }
+.buyer-breakdown b { font-weight:500; color:#36455c }
+@container (max-width:940px) { .buyer-insights { grid-template-columns:minmax(0,1fr) } }
+@container (min-width:560px) { .buyer-donut-area { flex-direction:row; align-items:center } .buyer-type-table { flex:1 } }
+@container (max-width:559px) {
+  .buyer-split,#buyer-ranking-card .buyer-split { grid-template-columns:minmax(0,1fr); gap:14px }
+  .buyer-analytics .range-bar { width:100%; justify-content:space-between }
+  .buyer-analytics .range-picker { margin-left:auto }
+  #buyer-ranking-card .buyer-chart-pane { border:0; padding:0 }
+  #buyer-usage-details { max-height:230px; overflow-y:auto }
+  .buyer-kpi { min-height:78px }
+  .buyer-kpi>button { padding-block:7px }
+  .buyer-chart-pane .usage-chart { min-height:215px }
+}
 @media(max-width:1160px) {
   .buyer-main-grid { grid-template-columns:1fr }
-}
-@media(max-width:1020px) {
-  .buyer-type-cards { grid-template-columns:repeat(3,minmax(0,1fr)) }
 }
 @media(max-width:860px) {
   .buyer-order-grid { grid-template-columns:1fr }
   .buyer-order-stats .metric-values { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:8px }
 }
 @media(max-width:480px) {
-  .buyer-type-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .buyer-products-grid { grid-template-columns:1fr }
   .buyer-owned { flex-direction:row; min-height:0; gap:8px }
   .buyer-owned .metric { flex:1 }
-  .buyer-analytics .updated-at { white-space:normal }
-  .buyer-operation-metrics { gap:5px }
-  .buyer-operation-metrics .metric { padding:8px }
-  .buyer-operation-metrics .metric dt { font-size:12px; white-space:normal }
 }
 @media(max-width:1450px) {
   main { padding-right:20px }
@@ -596,38 +647,60 @@ main::before {
   .operator-industry-chart { max-width:238px }
 }
 .operator-analytics { margin-top:20px; padding-top:16px; border-top:1px solid var(--line); scroll-margin-top:calc(var(--header) + 12px) }
-.operator-trend-summary { display:flex; justify-content:space-between; gap:6px 16px; flex-wrap:wrap }
-.operator-operation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:16px; align-items:stretch }
-.operator-operation-grid > .card { display:flex; flex-direction:column }
-.operator-operation-grid > .card > .chart-header:first-child { min-height:34px }
-.operator-delivery-total,.operator-enterprise-total { min-height:80px; border:1px solid #e1e7fb; background:#f5f7fe; border-radius:4px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px }
-.operator-delivery-total dt,.operator-enterprise-total dt { color:#555; white-space:normal }
-.operator-delivery-total strong,.operator-enterprise-total strong { color:var(--blue); font-size:30px; line-height:1.2; font-weight:600; font-variant-numeric:tabular-nums }
-.operator-delivery-total small,.operator-enterprise-total small { color:#777; font-size:12px }
-.operator-enterprise-total { background:#f3faf7; border-color:#dceee6 }
-.operator-enterprise-total strong { color:#159a79 }
-.operator-company-metrics { display:grid; grid-template-columns:1fr; gap:12px }
-.operator-company-metrics.is-buyer { grid-template-columns:repeat(2,minmax(0,1fr)) }
-.operator-company-metrics .operator-enterprise-total { min-width:0 }
-.operator-company-metrics.is-buyer .operator-enterprise-total { flex-wrap:wrap; gap:6px 12px }
-.operator-rank-table.is-buyer th:nth-child(n+3),.operator-rank-table.is-buyer td:nth-child(n+3) { width:24%; text-align:right }
-.operator-rank-table.is-buyer .operator-rank-track { display:none }
-.operator-ranking-header { margin:14px 0 0; min-height:21px }
-.operator-rank-table { table-layout:fixed; white-space:normal }
-.operator-rank-table th:first-child,.operator-rank-table td:first-child { width:52px }
-.operator-rank-table th:nth-child(2),.operator-rank-table td:nth-child(2) { width:auto; overflow-wrap:anywhere }
-.operator-rank-table th:last-child,.operator-rank-table td:last-child { width:42%; text-align:right }
-.operator-rank-table td { height:39px; padding-block:7px }
-.operator-rank-value { display:flex; justify-content:flex-end; align-items:center; gap:10px; font-variant-numeric:tabular-nums }
-.operator-rank-track { height:6px; width:min(80px,35%); border-radius:3px; background:#eef1fa; overflow:hidden }
-.operator-rank-track i { display:block; width:var(--rank-share); height:100%; background:#6a83f8; border-radius:inherit }
-.operator-rank-value strong { min-width:36px; font-weight:500 }
-.operator-stat-note { margin:auto 0 0; padding-top:12px; color:#888; font-size:12px }
-@media(max-width:1020px) { .operator-operation-grid { grid-template-columns:1fr } }
-@media(max-width:480px) {
-  .operator-rank-table th,.operator-rank-table td { padding-inline:6px }
-  .operator-rank-table th:last-child,.operator-rank-table td:last-child { width:37% }
-  .operator-rank-track { display:none }
+.operator-analytics .card { container-type:inline-size; scroll-margin-top:calc(var(--header) + 12px) }
+.operator-analytics .card + .card { margin-top:16px }
+.operator-analytics .chart-header { gap:10px 16px; margin-bottom:12px; justify-content:flex-start }
+.operator-analytics .range-bar { margin-left:auto; gap:12px }
+.operator-analytics .range-picker summary { width:auto; min-width:86px; gap:8px; font-size:12px; height:30px; color:#59667b }
+.operator-analytics .date-label { min-width:0 }
+.operator-analytics .placeholder span { display:none }
+.operator-analytics .placeholder::before { content:'自定义' }
+.operator-analytics .range-popover { width:min(288px,100cqi) }
+.operator-analytics .range-popover input { min-width:0; max-width:67% }
+.operator-analytics .segmented button { padding-inline:10px }
+#operator-company-filter { margin-bottom:14px }
+.operator-metric-info { display:inline-grid; place-items:center; width:14px; height:14px; margin:0 0 0 4px; padding:0; vertical-align:1px; color:#7c8ba6; border:1px solid currentColor; border-radius:50%; background:none; cursor:help; font:600 10px/1 Georgia,serif }
+.operator-metric-info::before { content:'i' }
+.operator-metric-info:is(:hover,:focus-visible) { color:var(--blue); background:white }
+.operator-rank-info .operator-metric-info { width:12px; height:12px; font-size:9px; margin-left:3px }
+#operator-metric-tip { position:fixed; z-index:20; width:min(276px,calc(100vw - 24px)); background:#27344b; border-radius:5px; padding:10px 13px; font-size:12px; color:white; line-height:1.65; box-shadow:0 4px 14px #14234726; pointer-events:none }
+.operator-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:#f6f8fe; padding:12px 0; border-radius:5px; margin-bottom:16px }
+.operator-summary div { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; padding-inline:8px }
+.operator-summary div + div { border-left:1px solid #e1e6f4 }
+.operator-summary dt { font-size:13px; color:#505d74 }
+.operator-summary dd { color:#69778d; font-size:12px; margin:0 }
+.operator-summary strong { margin-right:5px; font:600 24px/1.3 Arial,sans-serif; color:#3457e7 }
+.operator-split { display:grid; grid-template-columns:clamp(312px,30%,420px) minmax(0,1fr); gap:20px }
+.operator-rank-heading,.operator-plot-heading,.operator-plot-meta { display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; min-height:32px; margin-bottom:8px }
+.operator-split h4 { color:#273650; font-size:14px; font-weight:600 }
+.operator-ranking { display:grid; gap:4px; font-variant-numeric:tabular-nums }
+.operator-ranking button { display:grid; grid-template-columns:23px minmax(0,1fr) auto; align-items:center; text-align:left; padding:5px 12px; gap:10px; min-height:44px; background:#fff; color:#354259; border:1px solid #e9edf5; border-radius:4px; font-size:12px }
+.operator-ranking button:hover { background:#f7f9ff; border-color:#c6d0ff }
+.operator-ranking button[aria-pressed=true] { background:#f2f6ff; border-color:#829aff; color:#3456e7 }
+.operator-ranking button:nth-child(-n+3) .rank-badge { background:var(--blue); color:white }
+.operator-rank-info { display:grid; gap:1px; min-width:0 }
+.operator-rank-info b,.operator-rank-info small { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.operator-rank-info b { font-size:13px; line-height:17px; font-weight:500 }
+.operator-rank-info small { color:#687790; font-size:12px; line-height:15px }
+.operator-ranking strong { font-size:14px; font-weight:500; color:#395ddd }
+.operator-plot { min-width:0; border-left:1px solid #edf0f5; padding-left:20px; display:flex; flex-direction:column }
+.operator-plot .usage-chart { flex:1; min-height:248px; margin:14px 4px 4px 0 }
+.operator-plot-meta strong { color:var(--blue); font-size:20px; font-weight:600; margin-inline:4px }
+.operator-overall { background:none; border:0; color:var(--blue); font-size:12px; padding:4px }
+.operator-overall[aria-pressed=true] { background:#edf2ff; border-radius:4px }
+.operator-plot-heading .segmented { margin-left:auto }
+@container (max-width:720px) {
+  .operator-split { grid-template-columns:minmax(0,1fr); gap:16px }
+  .operator-ranking { max-height:240px; overflow-y:auto }
+  .operator-plot { border:0; border-top:1px solid #edf0f5; padding:12px 0 0 }
+  .operator-summary div { flex-direction:column; gap:4px; padding-inline:3px }
+  .operator-summary dt { font-size:12px; text-align:center; text-wrap:balance }
+  .operator-analytics .operator-plot-heading .segmented { display:flex; max-width:100%; flex-wrap:wrap }
+  .operator-summary strong { font-size:19px }
+  .operator-analytics .range-bar { width:100%; justify-content:space-between }
+  .operator-analytics .range-picker { margin-left:auto }
+  .operator-analytics .segmented button { padding-inline:6px }
+  .operator-plot-heading .segmented { margin-left:0 }
 }
 @media(max-width:1320px) {
   .header-actions { gap:12px }
@@ -772,43 +845,30 @@ main::before {
           <h2 id="supplier-analytics-title"><svg class="icon" aria-hidden="true"><use href="#pie"/></svg><span class="red">产品运营数据统计</span></h2>
           <time class="updated-at" id="product-updated"></time>
         </header>
+        <div id="supplier-count-tip" role="tooltip" hidden></div>
         <section class="card usage-trend-card" id="product-analytics" aria-labelledby="usage-trend-title">
           <header class="chart-header">
             <div class="supplier-subtitle">
               <h3 class="red" id="usage-trend-title">产品使用趋势</h3>
               <button type="button" class="supplier-info" aria-label="产品使用趋势统计规则" aria-describedby="usage-trend-rule">i</button>
-              <div role="tooltip" class="supplier-rule" id="usage-trend-rule"><b>全部产品</b>产品总数为周期末已上架的产品数，按产品去重。订购、调用分别累计周期内的订购次数和实际调用次数，重复操作分别计次。<b>TOP10 产品</b>按使用次数或调用次数降序取前 10 名。一次业务使用计一次，可产生多次调用。<b>趋势口径</b>近一年按月展示，其他周期按日展示。产品总数取各期末值，其余指标按期求和。</div>
-            </div>
-            <div class="segmented" id="supplier-scope" role="group" aria-label="产品范围">
-              <button type="button" data-value="all" aria-pressed="true">全部产品</button>
-              <button type="button" data-value="top" aria-pressed="false">TOP10 产品</button>
+              <div role="tooltip" class="supplier-rule" id="usage-trend-rule"><b>全部产品</b>新增上架按首次上架时间统计。新增订购按周期内有新订购记录的产品去重，调用按实际次数累计。<b>趋势口径</b>近一年按月展示，其他周期按日展示。每个时间段独立去重，同一产品可在多个时间段出现。</div>
             </div>
             <div class="range-bar" data-range="supplierUsage" data-default="year" aria-label="产品使用趋势统计周期"></div>
           </header>
-          <div class="supplier-insight" id="supplier-usage-body" data-scope="all">
+          <div class="supplier-insight" id="supplier-usage-body">
             <div id="supplier-totals" role="group" aria-label="全部产品趋势指标">
               <button type="button" data-value="products" aria-controls="usage-plot" aria-pressed="true">
                 <svg class="icon" aria-hidden="true"><use href="#cube"/></svg>
-                <span>产品总数<strong id="supplier-sum-products"></strong></span>
+                <span><span id="supplier-caption-products"></span><strong id="supplier-sum-products"></strong></span>
               </button>
               <button type="button" data-value="orders" aria-controls="usage-plot" aria-pressed="false">
                 <svg class="icon" aria-hidden="true"><use href="#supplier-order"/></svg>
-                <span>产品订购总数<strong id="supplier-sum-orders"></strong></span>
+                <span><span id="supplier-caption-orders"></span><strong id="supplier-sum-orders"></strong></span>
               </button>
               <button type="button" data-value="calls" aria-controls="usage-plot" aria-pressed="false">
                 <svg class="icon" aria-hidden="true"><use href="#supplier-pulse"/></svg>
-                <span>产品调用总数<strong id="supplier-sum-calls"></strong></span>
+                <span><span id="supplier-caption-calls"></span><strong id="supplier-sum-calls"></strong></span>
               </button>
-            </div>
-            <div id="supplier-top" hidden>
-              <div class="segmented" id="trend-filter" role="group" aria-label="产品排行指标">
-                <button type="button" data-value="uses" aria-pressed="true">使用次数</button>
-                <button type="button" data-value="calls" aria-pressed="false">调用次数</button>
-              </div>
-              <table class="rank-table" aria-label="产品使用排行 TOP 10">
-              <thead><tr><th scope="col">排名</th><th scope="col">产品排行 TOP 10</th><th scope="col" id="usage-rank-label" aria-sort="descending">使用次数</th></tr></thead>
-                <tbody id="usage-rank"></tbody>
-              </table>
             </div>
             <div class="supplier-trend-pane" aria-live="polite">
               <div class="supplier-trend-heading">
@@ -851,17 +911,49 @@ main::before {
               <div class="usage-stat-grid" id="usage-stats" aria-live="polite"></div>
             </section>
           </section>
-          <section class="card company-rank-card" aria-labelledby="company-rank-title">
+          <section class="card company-rank-card" id="supplier-ranking" aria-labelledby="company-rank-title">
             <header class="chart-header">
               <div class="supplier-subtitle">
-              <h3 class="red" id="company-rank-title">企业购买排行 TOP 10</h3>
-              <button type="button" class="supplier-info" aria-label="企业购买排行 TOP 10统计规则" aria-describedby="company-rank-rule">i</button>
-              <div role="tooltip" class="supplier-rule" id="company-rank-rule"><b>企业排名</b>统计所选周期内订购本供数方产品的企业，按产品订购总数降序取前 10 名。订购总数相同时，按调用总次数降序排列。<b>企业趋势</b>订购和调用分别按实际次数累计，重复订购分别计次。近一年按月汇总，其他周期按日汇总。切换指标不改变企业排名。</div>
-            </div>
-              <div class="range-bar" data-range="supplierCompany" data-default="year" aria-label="企业购买排行统计周期"></div>
+                <h3 class="red" id="company-rank-title">产品数据排行TOP10</h3>
+                <button type="button" class="supplier-info" aria-label="产品数据排行TOP10统计规则" aria-describedby="company-rank-rule">i</button>
+                <div role="tooltip" class="supplier-rule" id="company-rank-rule"><b>产品使用排行</b>按所选周期内产品被订购或被调用的次数降序取前 10 名。切换指标时，排行与趋势同步更新。<b>用数方购买排行</b>按订购本供数方产品的次数降序取前 10 家用数方，次数相同时按调用次数降序排列。重复订购分别计次，切换趋势指标不影响用数方排名。<b>趋势口径</b>近一年按月汇总，其他周期按日汇总。</div>
+              </div>
+              <div class="range-bar" data-range="supplierRanking" data-default="year" aria-label="产品数据排行TOP10统计周期"></div>
             </header>
-            <div class="supplier-insight">
-              <div id="company-rank" role="group" aria-label="企业购买排名"></div>
+            <div id="supplier-rank-tabs" role="group" aria-label="排行类型">
+              <button type="button" data-value="product" aria-controls="supplier-product-panel" aria-pressed="true">产品使用排行</button>
+              <button type="button" data-value="company" aria-controls="supplier-company-panel" aria-pressed="false">用数方购买排行</button>
+            </div>
+            <div class="supplier-insight" id="supplier-product-panel">
+              <div id="supplier-top">
+                <table class="rank-table" aria-label="产品排行 TOP 10">
+                  <thead><tr><th scope="col">排名</th><th scope="col">产品名称</th><th scope="col" id="product-rank-label" aria-sort="descending">被订购次数</th></tr></thead>
+                  <tbody id="product-rank"></tbody>
+                </table>
+              </div>
+              <div class="supplier-trend-pane" aria-live="polite">
+                <div class="supplier-company-tools">
+                  <h4 id="product-name"></h4>
+                  <div class="segmented" id="trend-filter" role="group" aria-label="产品趋势指标">
+                    <button type="button" data-value="orders" aria-pressed="true">被订购次数</button>
+                    <button type="button" data-value="calls" aria-pressed="false">被调用次数</button>
+                  </div>
+                </div>
+                <div class="supplier-trend-heading">
+                  <span class="chart-unit" id="product-chart-unit"></span>
+                  <span class="chart-unit" id="product-total"></span>
+                </div>
+                <div class="usage-chart" id="product-plot">
+                  <canvas id="product-chart" role="img" aria-describedby="product-name product-chart-unit"></canvas>
+                  <div class="usage-y-axis" id="product-y-axis" aria-hidden="true"></div>
+                  <div class="usage-x-axis" id="product-x-axis" aria-hidden="true"></div>
+                  <output class="usage-tooltip" id="product-tooltip" hidden></output>
+                  <div class="usage-empty" id="product-empty" hidden>该日期范围暂无数据</div>
+                </div>
+              </div>
+            </div>
+            <div class="supplier-insight" id="supplier-company-panel" hidden>
+              <div id="company-rank" role="group" aria-label="用数方购买排名"></div>
               <div class="supplier-trend-pane" aria-live="polite">
                 <div class="supplier-company-tools">
                   <h4 id="company-name"></h4>
@@ -951,47 +1043,105 @@ main::before {
       <section class="panel" id="buyer-product-analytics" aria-labelledby="buyer-analytics-title">
         <header class="panel-header">
           <h2 id="buyer-analytics-title"><svg class="icon" aria-hidden="true"><use href="#pie"/></svg><span class="red">产品运营数据</span></h2>
-          <span class="chart-unit">与「我的产品」共用统计周期</span>
+          <time class="updated-at" id="buyer-updated"></time>
         </header>
         <div class="buyer-analytics">
-          <div class="buyer-operation-metrics" id="buyer-operation-metrics" aria-live="polite"></div>
           <section class="card" aria-labelledby="buyer-trend-title">
             <header class="chart-header">
-              <h3 class="red" id="buyer-trend-title">已购产品调用趋势</h3>
-              <time class="updated-at" id="buyer-updated"></time>
+              <div class="buyer-caption"><h3 class="red" id="buyer-trend-title">产品运营趋势</h3><button type="button" class="buyer-help" aria-label="产品运营趋势统计规则" data-rule="统计本企业新增订单及已购产品的调用情况。近一年按自然月汇总，其他周期按日展示。">i</button></div>
+              <div class="range-bar" data-range="buyerOverview" data-default="year" aria-label="产品运营趋势统计周期"></div>
             </header>
-            <div class="chart-unit" id="buyer-usage-chart-unit" aria-live="polite"></div>
-            <div class="usage-chart" id="buyer-usage-plot">
-              <canvas id="buyer-usage-chart" role="img" aria-describedby="buyer-usage-chart-unit"></canvas>
-              <div class="usage-y-axis" id="buyer-usage-y-axis" aria-hidden="true"></div>
-              <div class="usage-x-axis" id="buyer-usage-x-axis" aria-hidden="true"></div>
-              <output class="usage-tooltip" id="buyer-usage-tooltip" hidden></output>
-              <div class="usage-empty" id="buyer-usage-empty" hidden>该日期范围暂无使用数据</div>
-            </div>
-            <p class="buyer-operation-note">调用按发生时间统计，包含以前购买的产品在所选周期内的调用。</p>
-          </section>
-          <section class="card" id="buyer-product-usage" aria-labelledby="buyer-usage-title">
-            <h3 class="red" id="buyer-usage-title">已购产品使用统计</h3>
-            <div class="buyer-type-cards" id="buyer-type-filter" role="group" aria-label="按产品类型筛选调用排行"></div>
-            <div class="buyer-ranking-header">
-              <h4 class="red" id="buyer-ranking-title">产品调用排行 TOP 20</h4>
-              <span class="buyer-ranking-meta" id="buyer-usage-total" aria-live="polite"></span>
-            </div>
-            <div class="buyer-detail-scroll" tabindex="0" role="region" aria-label="已购产品调用明细">
-              <table class="buyer-detail-table" aria-labelledby="buyer-ranking-title">
-                <thead><tr><th scope="col">排名</th><th scope="col">产品名称</th><th scope="col">产品类型</th><th scope="col" aria-sort="descending">调用总次数</th><th scope="col">成功次数</th><th scope="col">失败次数</th><th scope="col">周期内最近调用</th></tr></thead>
-                <tbody id="buyer-usage-details"></tbody>
-              </table>
-            </div>
-            <nav class="buyer-pagination" aria-label="调用排行分页">
-              <span id="buyer-page-status" aria-live="polite"></span>
-              <div class="buyer-page-buttons" id="buyer-page-buttons">
-                <button type="button" data-page="prev">上一页</button>
-                <button type="button" data-page="next">下一页</button>
+            <div class="buyer-split">
+              <div class="buyer-operation-metrics" id="buyer-operation-metrics" role="group" aria-label="运营趋势指标">
+                <div class="buyer-kpi">
+                  <button type="button" data-value="orders" aria-controls="buyer-usage-plot" aria-pressed="false">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                    <span class="buyer-kpi-number"><strong id="buyer-kpi-orders"></strong>笔</span>
+                  </button>
+                  <div class="buyer-caption"><span id="buyer-label-orders">新增订单数</span><button type="button" class="buyer-help" aria-label="新增订单数统计规则" data-rule="按订单创建日期统计，每笔新建订单计一次。">i</button></div>
+                </div>
+                <div class="buyer-kpi">
+                  <button type="button" data-value="calls" aria-controls="buyer-usage-plot" aria-pressed="true">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                    <span class="buyer-kpi-number"><strong id="buyer-kpi-calls"></strong>次</span>
+                  </button>
+                  <div class="buyer-caption"><span id="buyer-label-calls">已购产品调用总次数</span><button type="button" class="buyer-help" aria-label="已购产品调用总次数统计规则" data-rule="按调用发生时间累计成功和失败次数，含此前已购买并交付的产品。">i</button></div>
+                </div>
+                <div class="buyer-kpi">
+                  <button type="button" data-value="active" aria-controls="buyer-usage-plot" aria-pressed="false">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                    <span class="buyer-kpi-number"><strong id="buyer-kpi-active"></strong>个</span>
+                  </button>
+                  <div class="buyer-caption"><span id="buyer-label-active">有调用的已购产品</span><button type="button" class="buyer-help" aria-label="有调用的已购产品统计规则" data-rule="周期内有过调用的已购产品按产品去重。折线图在每天或每月内分别去重，跨期重复出现的产品在卡片总数中只计一次。">i</button></div>
+                </div>
               </div>
-            </nav>
-            <p class="buyer-operation-note">卡片统计所选周期内的全部调用（含成功和失败）；排行只展示当前类型有调用的前 20 个产品。</p>
+              <div class="buyer-chart-pane">
+                <div class="buyer-plot-header">
+                  <div class="buyer-caption"><h4 id="buyer-usage-name"></h4><button type="button" class="buyer-help" id="buyer-usage-help">i</button></div>
+                  <div class="buyer-plot-total" id="buyer-usage-total"></div>
+                </div>
+                <div class="chart-unit" id="buyer-usage-chart-unit"></div>
+
+                <div class="usage-chart" id="buyer-usage-plot">
+                  <canvas id="buyer-usage-chart" role="img" aria-describedby="buyer-usage-name buyer-usage-chart-unit"></canvas>
+                  <div class="usage-y-axis" id="buyer-usage-y-axis" aria-hidden="true"></div>
+                  <div class="usage-x-axis" id="buyer-usage-x-axis" aria-hidden="true"></div>
+                  <output class="usage-tooltip" id="buyer-usage-tooltip" hidden></output>
+                  <div class="usage-empty" id="buyer-usage-empty" hidden>所选周期暂无数据</div>
+                </div>
+              </div>
+            </div>
           </section>
+          <div class="buyer-insights">
+            <section class="card" id="buyer-product-usage" aria-labelledby="buyer-usage-title">
+              <header class="chart-header">
+                <div class="buyer-caption"><h3 class="red" id="buyer-usage-title">已购产品使用统计</h3><button type="button" class="buyer-help" aria-label="已购产品使用统计统计规则" data-rule="按已购产品类型汇总周期内的调用次数，包含成功和失败调用。占比为该类型调用次数除以全部类型调用总次数。">i</button></div>
+                <div class="range-bar" data-range="buyerTypes" data-default="year" aria-label="已购产品使用统计统计周期"></div>
+              </header>
+              <div class="buyer-donut-area">
+                <div id="buyer-donut" role="img"><div><span>调用总次数<button type="button" class="buyer-help" aria-label="调用总次数统计规则" data-rule="所选周期内五类已购产品的实际调用次数之和，包含成功与失败调用。">i</button></span><strong id="buyer-donut-total"></strong></div></div>
+                <div class="buyer-type-table">
+                  <div class="buyer-legend-head"><span>产品类型</span><span>调用次数<button type="button" class="buyer-help" aria-label="调用次数统计规则" data-rule="该类型全部已购产品在统计周期内的调用次数之和，含失败调用。">i</button></span><span>占比<button type="button" class="buyer-help" aria-label="占比统计规则" data-rule="该类型调用次数占全部类型调用次数的百分比，保留一位小数。">i</button></span></div>
+                  <div id="buyer-type-legend"></div>
+                </div>
+              </div>
+            </section>
+            <section class="card" id="buyer-ranking-card" aria-labelledby="buyer-ranking-title">
+              <header class="chart-header">
+                <div class="buyer-caption"><h3 class="red" id="buyer-ranking-title">产品调用排行 TOP 10</h3><button type="button" class="buyer-help" aria-label="产品调用排行 TOP 10统计规则" data-rule="对所选类型中有调用的已购产品按调用总次数降序排列，取前 10 名。成功与失败调用均计入，次数相同时按产品名称排序。">i</button></div>
+                <div class="range-bar" data-range="buyerRank" data-default="year" aria-label="产品调用排行 TOP 10统计周期"></div>
+              </header>
+              <div class="buyer-split">
+                <div class="buyer-rank-pane">
+                  <div class="buyer-rank-tools">
+                    <select id="buyer-type-filter" aria-label="排行产品类型"><option value="all">全部类型</option></select>
+                    <span>调用次数<button type="button" class="buyer-help" aria-label="产品调用次数统计规则" data-rule="按产品累计所选周期内的成功与失败调用次数。">i</button></span>
+                  </div>
+                  <div id="buyer-usage-details" role="group" aria-label="产品调用排名"></div>
+                </div>
+                <div class="buyer-chart-pane">
+                  <div class="buyer-plot-header">
+                    <div class="buyer-caption"><h4 id="buyer-detail-name"></h4><button type="button" class="buyer-help" id="buyer-detail-help">i</button></div>
+                    <div class="buyer-plot-total" id="buyer-detail-total"></div>
+                  </div>
+                  <div class="chart-unit" id="buyer-detail-chart-unit"></div>
+                  <div class="buyer-breakdown" id="buyer-breakdown">
+                    <span>成功次数<button type="button" class="buyer-help" aria-label="成功次数统计规则" data-rule="所选产品在本周期内返回成功的调用次数。">i</button><b id="buyer-success"></b></span>
+                    <span>失败次数<button type="button" class="buyer-help" aria-label="失败次数统计规则" data-rule="所选产品在本周期内返回失败的调用次数。">i</button><b id="buyer-failed"></b></span>
+                    <span>最近调用<button type="button" class="buyer-help" aria-label="最近调用统计规则" data-rule="所选周期内该产品最后一次被调用的日期。">i</button><b id="buyer-latest"></b></span>
+                  </div>
+                  <div class="usage-chart" id="buyer-detail-plot">
+                    <canvas id="buyer-detail-chart" role="img" aria-describedby="buyer-detail-name buyer-detail-chart-unit"></canvas>
+                    <div class="usage-y-axis" id="buyer-detail-y-axis" aria-hidden="true"></div>
+                    <div class="usage-x-axis" id="buyer-detail-x-axis" aria-hidden="true"></div>
+                    <output class="usage-tooltip" id="buyer-detail-tooltip" hidden></output>
+                    <div class="usage-empty" id="buyer-detail-empty" hidden>所选周期暂无数据</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div id="buyer-rule" role="tooltip" hidden></div>
         </div>
       </section>
     </div>
@@ -1038,64 +1188,85 @@ main::before {
             <h2 id="operator-analytics-title"><svg class="icon" aria-hidden="true"><use href="#pie"/></svg><span class="red">产品运营数据</span></h2>
             <time class="updated-at" id="operator-product-updated"></time>
           </header>
-          <section class="card" aria-labelledby="operator-usage-title">
+          <div id="operator-metric-tip" role="tooltip" hidden></div>
+          <section class="card" id="operator-usage-card" aria-labelledby="operator-usage-title">
             <header class="chart-header">
-              <h3 class="red" id="operator-usage-title">产品使用趋势</h3>
-              <div class="usage-chart-tools">
-                <div class="segmented" id="operator-trend-filter" role="group" aria-label="专区产品趋势指标">
-                  <button type="button" data-value="orders" aria-pressed="true">订购</button>
-                  <button type="button" data-value="calls" aria-pressed="false">调用</button>
-                </div>
-                <div class="range-bar" data-range="operatorProducts" data-default="month"></div>
+              <div class="supplier-subtitle">
+                <h3 class="red" id="operator-usage-title">产品交付统计与使用趋势</h3>
+                <button type="button" class="supplier-info" aria-label="产品交付统计与使用趋势统计规则" aria-describedby="operator-usage-rule">i</button>
+                <div role="tooltip" class="supplier-rule" id="operator-usage-rule"><b>专区汇总</b>按业务发生时间统计本专区全部产品的订购、成功交付和调用次数，重复操作分别计次。<b>产品调用排行 TOP 10</b>按周期内调用总次数从高到低排列，展示前 10 个有调用的产品及其提供方。选择产品查看单品趋势，点击“全部产品”查看专区趋势。<b>趋势统计</b>近一年按月展示，其他周期按日展示。切换指标不改变排名。</div>
               </div>
+              <div class="range-bar" data-range="operatorProducts" data-default="year" aria-label="产品交付统计与使用趋势统计周期"></div>
             </header>
-            <div class="operator-trend-summary">
-              <div class="chart-unit" id="operator-usage-chart-unit" aria-live="polite"></div>
-              <span class="chart-unit">统计范围为本专区全部产品</span>
-            </div>
-            <div class="usage-chart" id="operator-usage-plot">
-              <canvas id="operator-usage-chart" role="img" aria-describedby="operator-usage-chart-unit"></canvas>
-              <div class="usage-y-axis" id="operator-usage-y-axis" aria-hidden="true"></div>
-              <div class="usage-x-axis" id="operator-usage-x-axis" aria-hidden="true"></div>
-              <output class="usage-tooltip" id="operator-usage-tooltip" hidden></output>
-              <div class="usage-empty" id="operator-usage-empty" hidden>该日期范围暂无使用数据</div>
+            <dl class="operator-summary" id="operator-usage-summary" aria-label="专区汇总"></dl>
+            <div class="operator-split">
+              <div>
+                <div class="operator-rank-heading">
+                  <h4 id="operator-usage-rank-title">产品调用排行 TOP 10</h4>
+                  <span class="chart-unit" id="operator-usage-rank-unit"></span>
+                </div>
+                <div class="operator-ranking" id="operator-call-ranking" role="group" aria-labelledby="operator-usage-rank-title"></div>
+              </div>
+              <div class="operator-plot">
+                <div class="operator-plot-heading">
+                  <h4 id="operator-usage-name" aria-live="polite"></h4><button type="button" class="operator-overall" id="operator-all-products" aria-pressed="false" aria-controls="operator-usage-plot">全部产品</button>
+                  <div class="segmented" id="operator-usage-filter" role="group" aria-label="产品趋势指标"></div>
+                </div>
+                <div class="operator-plot-meta chart-unit">
+                  <span id="operator-usage-chart-unit"></span>
+                  <span id="operator-usage-total"></span>
+                </div>
+                <div class="usage-chart" id="operator-usage-plot">
+                  <canvas id="operator-usage-chart" role="img" aria-describedby="operator-usage-name operator-usage-chart-unit"></canvas>
+                  <div class="usage-y-axis" id="operator-usage-y-axis" aria-hidden="true"></div>
+                  <div class="usage-x-axis" id="operator-usage-x-axis" aria-hidden="true"></div>
+                  <output class="usage-tooltip" id="operator-usage-tooltip" hidden></output>
+                  <div class="usage-empty" id="operator-usage-empty" hidden>所选周期暂无数据</div>
+                </div>
+              </div>
             </div>
           </section>
-          <div class="operator-operation-grid">
-            <section class="card" aria-labelledby="operator-delivery-title">
-              <header class="chart-header"><h3 class="red" id="operator-delivery-title">产品交付统计</h3><span class="chart-unit">累计统计</span></header>
-              <dl class="metric operator-delivery-total"><dt>产品交付总次数</dt><dd><strong id="operator-delivery-count"></strong><small>次</small></dd></dl>
-              <header class="chart-header operator-ranking-header"><h4 class="red" id="operator-call-rank-title">产品调用排行 TOP 10</h4><span class="chart-unit">按累计调用次数降序</span></header>
-              <div class="rank-table-wrap">
-                <table class="rank-table operator-rank-table" aria-labelledby="operator-call-rank-title">
-                  <thead><tr><th scope="col">排名</th><th scope="col">产品名称</th><th scope="col">产品调用总次数</th></tr></thead>
-                  <tbody id="operator-call-ranking"></tbody>
-                </table>
-              </div>
-              <p class="operator-stat-note">交付总次数统计本专区全部产品的成功交付记录，同一产品多次交付分别计数。</p>
-            </section>
-            <section class="card" aria-labelledby="operator-company-title">
-              <header class="chart-header">
+          <section class="card" id="operator-company-card" aria-labelledby="operator-company-title">
+            <header class="chart-header">
+              <div class="supplier-subtitle">
                 <h3 class="red" id="operator-company-title">企业产品排行 TOP 10</h3>
-                <div class="segmented" id="operator-company-filter" role="group" aria-label="企业产品排行角色">
-                  <button type="button" data-value="supplier" aria-pressed="true">供数方</button>
-                  <button type="button" data-value="buyer" aria-pressed="false">需数方</button>
+                <button type="button" class="supplier-info" aria-label="企业产品排行 TOP 10统计规则" aria-describedby="operator-company-rule">i</button>
+                <div role="tooltip" class="supplier-rule" id="operator-company-rule"><b>供数方</b>按所选周期末各企业已上架的产品数排名，趋势取每日或每月末的在架数量。按用数方订购、调用该企业产品的实际次数分别计数。<b>用数方</b>按周期内各企业订购的不同产品数排名，同数按调用次数降序。购买产品总数为各企业去重后相加，趋势在每天或每月内单独去重。重复购买分别计次。<b>趋势统计</b>近一年按月展示，其他周期按日展示。切换指标不改变排名。</div>
+              </div>
+              <div class="range-bar" data-range="operatorCompanies" data-default="year" aria-label="企业产品排行 TOP 10统计周期"></div>
+            </header>
+            <div id="operator-company-filter" role="group" aria-label="企业产品排行角色">
+              <button type="button" data-value="supplier" aria-pressed="true">供数方</button>
+              <button type="button" data-value="buyer" aria-pressed="false">用数方</button>
+            </div>
+            <dl class="operator-summary" id="operator-company-summary" aria-label="专区汇总"></dl>
+            <div class="operator-split">
+              <div>
+                <div class="operator-rank-heading">
+                  <h4 id="operator-company-rank-title">企业名称</h4>
+                  <span class="chart-unit" id="operator-company-rank-unit"></span>
                 </div>
-              </header>
-              <div class="operator-company-metrics" id="operator-company-metrics" aria-live="polite">
-                <dl class="metric operator-enterprise-total"><dt id="operator-company-total-label">已上架产品总数</dt><dd><strong id="operator-company-total"></strong><small>个</small></dd></dl>
-                <dl class="metric operator-enterprise-total" id="operator-company-orders-metric" hidden><dt>购买产品总次数</dt><dd><strong id="operator-company-orders-total"></strong><small>次</small></dd></dl>
+                <div class="operator-ranking" id="operator-company-ranking" role="group" aria-labelledby="operator-company-rank-title"></div>
               </div>
-              <div class="chart-header operator-ranking-header"><span class="chart-unit" id="operator-company-sort"></span></div>
-              <div class="rank-table-wrap">
-                <table class="rank-table operator-rank-table" aria-labelledby="operator-company-title" aria-describedby="operator-company-note">
-                  <thead><tr><th scope="col">排名</th><th scope="col">企业名称</th><th scope="col" id="operator-company-count-label" aria-sort="descending">已上架产品总数</th><th scope="col" id="operator-company-calls-label" hidden>产品调用总次数</th></tr></thead>
-                  <tbody id="operator-company-ranking"></tbody>
-                </table>
+              <div class="operator-plot">
+                <div class="operator-plot-heading">
+                  <h4 id="operator-company-name" aria-live="polite"></h4>
+                  <div class="segmented" id="operator-company-trend-filter" role="group" aria-label="企业趋势指标"></div>
+                </div>
+                <div class="operator-plot-meta chart-unit">
+                  <span id="operator-company-chart-unit"></span>
+                  <span id="operator-company-total"></span>
+                </div>
+                <div class="usage-chart" id="operator-company-plot">
+                  <canvas id="operator-company-chart" role="img" aria-describedby="operator-company-name operator-company-chart-unit"></canvas>
+                  <div class="usage-y-axis" id="operator-company-y-axis" aria-hidden="true"></div>
+                  <div class="usage-x-axis" id="operator-company-x-axis" aria-hidden="true"></div>
+                  <output class="usage-tooltip" id="operator-company-tooltip" hidden></output>
+                  <div class="usage-empty" id="operator-company-empty" hidden>所选周期暂无数据</div>
+                </div>
               </div>
-              <p class="operator-stat-note" id="operator-company-note"></p>
-            </section>
-          </div>
+            </div>
+          </section>
         </section>
       </section>
     </div>
@@ -1126,8 +1297,9 @@ const periodNames = {week:'近一周',month:'近一月',year:'近一年'};
 const periodBounds = (name,end = snapshot) => [asDate(toMs(end) - (periodDays[name]-1)*dayMs), end];
 const ranges = {orders:periodBounds('week'),trend:periodBounds('week'),products:periodBounds('year',productClock.date)};
 let productPeriod = 'year';
-const currentDatePeriods = {supplierUsage:'year',supplierCompany:'year',supplierDelivery:'year',
-  buyerOrders:'week',buyerDemand:'week',buyerProducts:'year',operatorUsers:'week',operatorProducts:'month'};
+const currentDatePeriods = {supplierUsage:'year',supplierRanking:'year',supplierDelivery:'year',
+  buyerOverview:'year',buyerTypes:'year',buyerRank:'year',
+  buyerOrders:'week',buyerDemand:'week',buyerProducts:'year',operatorUsers:'week',operatorProducts:'year',operatorCompanies:'year'};
 for (const [key,period] of Object.entries(currentDatePeriods)) ranges[key] = periodBounds(period,productClock.date);
 const orderGroups = [
   {date:'2026-12-03', bills:[0,0], delivery:[0,0,0,0,0], states:[0,1,0,5,1,0]},
@@ -1170,49 +1342,102 @@ const supplierNames = [
 let usageType = 'dataset';
 let deliveryActivity;
 const supplierTrends = {
-  usage:{rangeKey:'supplierUsage', scope:'all', summaryMetric:'products', metric:'uses', selected:null, ranking:[]},
-  company:{rangeKey:'supplierCompany', metric:'orders', selected:null, ranking:[]}
+  usage:{rangeKey:'supplierUsage', metric:'products'},
+  product:{rangeKey:'supplierRanking', metric:'orders', selected:null, ranking:[]},
+  company:{rangeKey:'supplierRanking', metric:'orders', selected:null, ranking:[]}
 };
-const supplierLabels = {products:'产品总数',uses:'使用次数',orders:'产品订购总数',calls:'调用次数'};
-const supplierSummaryLabels = {...supplierLabels,calls:'产品调用总数'};
+const supplierLabels = {
+  usage:{products:'新增上架产品总数',orders:'新增订购产品总数',calls:'产品调用总次数'},
+  product:{orders:'被订购次数',calls:'被调用次数'},
+  company:{orders:'产品订购总数',calls:'产品调用总次数'}
+};
+const supplierRules = {
+  usage:{
+    products:'统计所选周期内首次上架的产品数量。每个产品只计一次，重新上架不重复计入。',
+    orders:'统计所选周期内有新增订购记录的不同产品数。同一产品被多个用数方订购或被重复订购，只计一个。折线图按日或月分别去重。',
+    calls:'汇总所选周期内本供数方全部产品被调用的次数。每次实际调用计一次，包含成功和失败的调用。'
+  },
+  product:{
+    orders:'统计所选周期内该产品被所有用数方订购的次数。同一用数方多次订购，逐次计入。',
+    calls:'统计所选周期内该产品被所有用数方调用的次数。每次实际调用计一次。'
+  },
+  company:{
+    orders:'统计所选周期内该用数方订购本供数方产品的总次数。同一产品重复订购，逐次计入。',
+    calls:'统计所选周期内该用数方调用本供数方产品的总次数，包含此前订购、本期调用的产品。'
+  },
+  delivery:{
+    total:'统计所选周期内成功交付的总次数，等于连接器交付次数加空间交付次数。重复交付分别计次。',
+    connector:'统计通过连接器成功交付的次数。占比为连接器交付次数除以同期交付总次数。',
+    space:'统计通过空间成功交付的次数。占比为空间交付次数除以同期交付总次数。'
+  },
+  metrics:{
+    billingDays:'累计所选周期内各数据集的计费天数。不同用数方或产品的计费时长分别累加。',
+    datasetRows:'汇总所选周期内各次交付的数据集记录条数，重复交付的记录分别计入。',
+    datasetSize:'累计所选周期内各次交付的数据集文件大小，按 MB 展示。',
+    calls:'累计所选周期内 API 产品的调用次数，等于成功调用次数加失败调用次数。',
+    callSize:'汇总所选周期内 API 调用传输的数据量，按 MB 展示。',
+    success:'统计所选周期内 API 调用成功的次数，每成功一次计一次。',
+    failed:'统计所选周期内 API 调用失败的次数，每失败一次计一次。',
+    successRate:'成功调用总次数除以调用总次数，以百分比展示。没有调用时显示“—”。',
+    apiDays:'累计所选周期内各用数方使用 API 产品的时长，按天汇总。',
+    reports:'累计所选周期内交付的数据报告份数，同一报告多次交付分别计入。',
+    reportSize:'汇总所选周期内交付的全部报告文件大小，按 MB 展示。',
+    reportDays:'累计所选周期内各用数方使用数据报告的时长，按天汇总。',
+    applications:'累计所选周期内数据应用的使用次数，每次使用计一次。',
+    other:'累计所选周期内其他类型产品的使用次数，每次使用计一次。'
+  }
+};
+function supplierInfo(group,key,label,inline=false) {
+  const tag = inline ? 'i' : 'button';
+  return `<${tag} ${inline ? 'role="img"' : 'type="button"'} class="supplier-count-help" aria-label="${label}计数规则" data-rule="${supplierRules[group][key]}"></${tag}>`;
+}
+for (const [key,label] of Object.entries(supplierLabels.usage)) {
+  get('supplier-caption-'+key).innerHTML = label+supplierInfo('usage',key,label,true);
+}
 
-// 按日期拆分供数方演示调用量。一次业务使用可产生多次调用。
-function addSupplierDay(products, date, dayIndex, calls) {
-  const weights = products.map((product,i) => (20-i) * (1 + .35*Math.sin(dayIndex*.23+i*2) + .2*Math.cos(dayIndex*.07+i)));
-  const sum = weights.reduce((total,value) => total+value,0);
+// 演示目录按首次上架日期产生新增量。基础产品在近一年开始前已上架。
+const supplierCatalogue = Array.from({length:productGroups.reduce((n,g) => n+g.status[0],0)},(_,id) => {
+  const version = Math.floor(id/supplierNames.length);
+  const name = supplierNames[id%supplierNames.length]+(version ? `（第${version+1}版）` : '');
+  const listed = id < supplierNames.length ? null : asDate(toMs(productClock.date)-((id*137+id%7*11)%364+1)*dayMs);
+  return {id,name,listed};
+});
+// 按当天已上架的产品分配订单与调用，保持两项总次数与用数方侧一致。
+function addSupplierDay(products, date, dayIndex, orders, calls) {
+  const available = products.filter(p => !p.listed || p.listed <= date);
+  const weights = available.map(({id}) => id < supplierNames.length
+    ? (20-id)*(1 + .35*Math.sin(dayIndex*.23+id) + .2*Math.cos(dayIndex*.07+id)) : 1);
+  const sum = weights.reduce((a,b) => a+b,0);
   let cumulative = 0, allocated = 0;
-  products.forEach((product,i) => {
+  const counts = new Map();
+  for (let i=0; i<orders; i++) {
+    const index = (dayIndex*17+i*7)%100 < 72 ? (dayIndex+i*i+3*i)%supplierNames.length : (dayIndex*19+i*13)%available.length;
+    const id = available[index].id;
+    counts.set(id,(counts.get(id) || 0)+1);
+  }
+  available.forEach((product,i) => {
     cumulative += weights[i];
     const target = Math.round(calls*cumulative/sum);
     const count = target-allocated;
     allocated = target;
-    const uses = Math.ceil(count/(2 + i%4 + .6*Math.sin(dayIndex*.12+i)));
-    product.days.push({date,uses,calls:count});
-    product.uses += uses;
+    const ordered = counts.get(product.id) || 0;
+    product.days.push({date,orders:ordered,calls:count});
+    product.orders += ordered;
     product.calls += count;
   });
+  return [...counts.keys()];
 }
 
 function collectProductActivity(range, clock) {
   const activity = {
     summary:{products:0,orders:0,calls:0,days:[]},
-    products:supplierNames.map(name => ({name,uses:0,calls:0,days:[]})),
+    products:supplierCatalogue.map(product => ({...product,orders:0,calls:0,days:[]})),
     companies:buyingCompanies.map(name => ({name,orders:0,calls:0,days:[]})),
     metrics:{billingDays:0,datasetRows:0,datasetSize:0,calls:0,callSize:0,success:0,failed:0,
       apiDays:0,reports:0,reportSize:0,reportDays:0,applications:0,other:0},connector:0,space:0};
   // Generate stable sample activity for the last 365 days. Today's counters accumulate through the current time.
   const today = toMs(clock.date);
-  const listed = productGroups.reduce((sum,group) => sum+group.status[0],0);
-  // 近一年各月的模拟净增量（含下架），从本月向前排列。
-  const changes = [7,12,3,15,-2,9,4,13,8,-3,11,6];
-  const monthIndex = date => Number(date.slice(0,4))*12 + Number(date.slice(5,7));
-  function stockAt(date) {
-    const monthsAgo = monthIndex(clock.date)-monthIndex(date);
-    const endDay = monthsAgo === 0 ? Number(clock.date.slice(8)) : new Date(Date.UTC(Number(date.slice(0,4)),Number(date.slice(5,7)),0)).getUTCDate();
-    const later = changes.slice(0,monthsAgo).reduce((sum,n) => sum+n,0);
-    const partial = Math.round((changes[monthsAgo] || 0)*(endDay-Number(date.slice(8)))/endDay);
-    return Math.max(supplierNames.length,listed-later-partial);
-  }
+  const orderedProducts = new Set();
   const start = Math.max(toMs(range[0]),today - 364*dayMs);
   const end = Math.min(toMs(range[1]),today);
   for (let day = start; day <= end; day += dayMs) {
@@ -1231,12 +1456,12 @@ function collectProductActivity(range, clock) {
       orders += companyOrders;
       calls += companyCalls;
     });
-    addSupplierDay(activity.products,date,dayIndex,calls);
-    // 演示库存从当前上架总数回推，订购与调用沿用全部购买企业的逐日合计。
-    const products = stockAt(date);
-    activity.summary.days.push({date,products,orders,calls});
-    activity.summary.products = products;
-    activity.summary.orders += orders;
+    const orderedIds = addSupplierDay(activity.products,date,dayIndex,orders,calls);
+    for (const id of orderedIds) orderedProducts.add(id);
+    const products = activity.products.filter(p => p.listed === date).length;
+    activity.summary.days.push({date,products,orders:orderedIds.length,orderedIds,calls});
+    activity.summary.products += products;
+    activity.summary.orders = orderedProducts.size;
     activity.summary.calls += calls;
 
     const connector = Math.floor((30 + dayIndex%14)*demand*part);
@@ -1374,7 +1599,7 @@ function renderProductActivity() {
   updated.textContent = `模拟数据截至 ${productClock.date} ${productClock.time}（北京时间）`;
   // 相同时间范围共用一次汇总，不共享筛选和选中状态。
   const cache = new Map();
-  for (const key of ['supplierUsage','supplierDelivery','supplierCompany']) {
+  for (const key of ['supplierUsage','supplierDelivery','supplierRanking']) {
     const period = ranges[key].join('/');
     if (!cache.has(period)) cache.set(period,collectProductActivity(ranges[key],productClock));
     renderSupplierBlock(key,cache.get(period));
@@ -1388,27 +1613,35 @@ function renderSupplierBlock(key,activity = collectProductActivity(ranges[key],p
     renderUsageMetrics();
     return;
   }
-  const prefix = key === 'supplierUsage' ? 'usage' : 'company';
-  const state = supplierTrends[prefix];
-  state.source = prefix === 'usage' ? activity.products : activity.companies;
-  if (prefix === 'usage') {
+  if (key === 'supplierUsage') {
+    const state = supplierTrends.usage;
     state.summary = activity.summary;
     for (const metric of ['products','orders','calls']) {
       const total = countFormat.format(state.summary[metric]);
-      get('supplier-sum-'+metric).innerHTML = `${total}<small>${metric === 'products' ? '个' : '次'}</small>`;
+      get('supplier-sum-'+metric).innerHTML = `${total}<small>${metric === 'calls' ? '次' : '个'}</small>`;
     }
+    renderSupplierTrend('usage');
+    return;
   }
-  renderSupplierRank(prefix);
+  supplierTrends.product.source = activity.products;
+  supplierTrends.company.source = activity.companies;
+  renderSupplierRank('product');
+  renderSupplierRank('company');
 }
 
-function getUsageTrendSeries(days, range, monthly, primary = 'orders') {
+function getUsageTrendSeries(days, range, monthly) {
   if (monthly) {
     const months = new Map();
     for (const day of days) {
       const date = day.date.slice(0,7);
-      if (!months.has(date)) months.set(date,{date,[primary]:0,calls:0});
+      if (!months.has(date)) months.set(date,{date,products:0,orders:0,calls:0});
       const month = months.get(date);
-      month[primary] += day[primary];
+      if (day.orderedIds) {
+        month.orderedIds ??= new Set();
+        for (const id of day.orderedIds) month.orderedIds.add(id);
+        month.orders = month.orderedIds.size;
+        month.products += day.products;
+      } else month.orders += day.orders;
       month.calls += day.calls;
     }
     const rows = [...months.values()];
@@ -1423,7 +1656,7 @@ function renderSupplierRank(prefix) {
   const state = supplierTrends[prefix];
   const company = prefix === 'company';
   const sortKey = company ? 'orders' : state.metric;
-  if (!company) get('usage-rank-label').textContent = supplierLabels[sortKey];
+  if (!company) get('product-rank-label').innerHTML = supplierLabels.product[sortKey]+supplierInfo('product',sortKey,supplierLabels.product[sortKey]);
   const ranking = state.source.filter(item => item[sortKey] > 0)
     .sort((a,b) => b[sortKey]-a[sortKey] || b.calls-a.calls || a.name.localeCompare(b.name,'zh-CN')).slice(0,10);
   state.ranking = ranking;
@@ -1446,25 +1679,22 @@ function renderSupplierRank(prefix) {
 
 function renderSupplierTrend(prefix) {
   const state = supplierTrends[prefix];
-  const all = state.scope === 'all';
+  const all = prefix === 'usage';
   const item = all ? state.summary : state.ranking.find(row => row.name === state.selected);
-  const metric = all ? state.summaryMetric : state.metric;
+  const metric = state.metric;
   const range = ranges[state.rangeKey];
   const monthly = currentDatePeriods[state.rangeKey] === 'year';
   const total = item?.[metric] ?? 0;
-  const label = all ? supplierSummaryLabels[metric] : prefix === 'company' && metric === 'calls' ? '产品调用总次数' : supplierLabels[metric];
-  const unit = metric === 'products' ? '个' : '次';
-  const days = item?.days ?? [];
-  state.series = getUsageTrendSeries(days,range,monthly,all || prefix === 'company' ? 'orders' : 'uses');
-  if (monthly && metric === 'products') {
-    // 月末在架存量取该月最后一天的快照，不能累加每天的库存。
-    const monthEnds = new Map(days.map(day => [day.date.slice(0,7),day.products]));
-    for (const row of state.series.rows) row.products = monthEnds.get(row.date);
-  }
+  const label = supplierLabels[prefix][metric];
+  const unit = all && metric !== 'calls' ? '个' : '次';
+  state.series = getUsageTrendSeries(item?.days ?? [],range,monthly);
   state.plotMetric = metric;
-  get(prefix+'-name').textContent = all ? `${label}变化趋势` : item?.name ?? (prefix === 'company' ? '暂无企业' : '暂无产品');
-  get(prefix+'-total').innerHTML = `${all ? (metric === 'products' ? '期末' : '累计') : label} <strong>${countFormat.format(total)}</strong> ${unit}`;
-  const verb = {products:'产品',uses:'使用',orders:'订购',calls:'调用'}[metric];
+  const info = supplierInfo(prefix,metric,label);
+  const name = get(prefix+'-name');
+  if (all) name.innerHTML = `${label}变化趋势${info}`;
+  else name.textContent = item?.name ?? (prefix === 'company' ? '暂无企业' : '暂无产品');
+  get(prefix+'-total').innerHTML = `${all ? '合计' : label+info} <strong>${countFormat.format(total)}</strong> ${unit}`;
+  const verb = metric === 'calls' ? '调用' : metric === 'orders' ? '订购' : '上架';
   drawUsageTrend(prefix,state.series,range,metric,verb,total);
   get(prefix+'-chart').setAttribute('aria-label',`${label}变化趋势，${range.join(' 至 ')}，单位：${unit}`);
   // 保留首尾日期，隐藏空间不足的中间刻度。
@@ -1558,14 +1788,14 @@ function renderDelivery() {
   const labels = ['连接器交付传输','空间交付传输'];
   const percentages = [connectorPercent,spacePercent];
   const breakdown = [connector,space].map((count,index) => `<li class="delivery-type">
-    <span class="delivery-type-label">${labels[index]}</span>
+    <span class="delivery-type-label">${labels[index]}${supplierInfo('delivery',index ? 'space' : 'connector',labels[index])}</span>
     <div class="delivery-type-values"><span class="delivery-type-count">${countFormat.format(count)}<small>次</small></span>
     <strong>${percentages[index].toFixed(1)}%</strong></div></li>`).join('');
   const fill = total
     ? `conic-gradient(var(--connector-color) 0 ${connectorShare}%, var(--space-color) ${connectorShare}% 100%)`
     : '#e5eaf3';
   get('product-delivery').innerHTML = `<div class="delivery-ring" style="--delivery-fill:${fill}">
-    <div class="delivery-total"><span>交付总次数</span><strong>${countFormat.format(total)}<small>次</small></strong>
+    <div class="delivery-total"><span>交付总次数${supplierInfo('delivery','total','交付总次数')}</span><strong>${countFormat.format(total)}<small>次</small></strong>
     <span class="delivery-total-share">${total ? 100 : 0}%</span></div></div>
     <ul class="delivery-legend">${breakdown}</ul>`;
 }
@@ -1574,7 +1804,7 @@ function renderUsageMetrics() {
   get('usage-stats').innerHTML = usageMetricDefinitions[usageType].map(([label,key,unit,decimals],index) => {
     const value = deliveryActivity.metrics[key];
     const formatted = value === null ? '—' : (decimals ? decimalFormat : countFormat).format(value);
-    return `<div class="usage-stat${index === 0 ? ' primary' : ''}"><span title="${label}">${label}</span>
+    return `<div class="usage-stat${index === 0 ? ' primary' : ''}"><span>${label}${supplierInfo('metrics',key,label)}</span>
       <strong>${formatted}${value === null ? '' : `<small>${unit}</small>`}</strong></div>`;
   }).join('');
 }
@@ -1613,32 +1843,61 @@ function drawGlobe(canvas = get('globe-art')) {
 const buyerSampleDay = toMs(productClock.date);
 const buyerDate = daysAgo => asDate(buyerSampleDay - daysAgo*dayMs);
 const buyerSubscriptions = [
-  {name:'产业园区监测分析',type:'数据应用',subscribed:buyerDate(177),delivered:buyerDate(175),price:480,calls:[168,135,79,27,3]},
-  {name:'企业经营核验',type:'API产品',subscribed:buyerDate(134),delivered:buyerDate(132),price:300,calls:[124,58,12]},
-  {name:'产业链企业名录',type:'数据集',subscribed:buyerDate(92),delivered:buyerDate(87),price:260,calls:[70,15]},
-  {name:'区域产业运行报告',type:'数据报告',subscribed:buyerDate(63),delivered:buyerDate(61),price:180,calls:[43]},
-  {name:'物流需求分析',type:'数据应用',subscribed:buyerDate(37),delivered:buyerDate(33),price:200,calls:[]},
-  {name:'园区配套服务清单',type:'其他',subscribed:buyerDate(14),delivered:null,price:150,calls:[]}
+  {name:'产业园区监测分析',supplier:'江城数字应用有限公司',type:'数据应用',subscribed:buyerDate(177),delivered:buyerDate(175),price:480,calls:[168,135,79,27,3]},
+  {name:'企业经营核验',supplier:'楚天数科有限公司',type:'API产品',subscribed:buyerDate(134),delivered:buyerDate(132),price:300,calls:[124,58,12]},
+  {name:'产业链企业名录',supplier:'江汉产业数据有限公司',type:'数据集',subscribed:buyerDate(92),delivered:buyerDate(87),price:260,calls:[70,15]},
+  {name:'区域产业运行报告',supplier:'长江数智有限公司',type:'数据报告',subscribed:buyerDate(63),delivered:buyerDate(61),price:180,calls:[43]},
+  {name:'物流需求分析',supplier:'光谷数字科技有限公司',type:'数据应用',subscribed:buyerDate(37),delivered:buyerDate(33),price:200,calls:[]},
+  {name:'园区配套服务清单',supplier:'鄂西产业服务有限公司',type:'其他',subscribed:buyerDate(14),delivered:null,price:150,calls:[]}
 ].map(product => ({
   ...product,
   orderCreated:asDate(toMs(product.subscribed)-dayMs),
   calls:product.calls.map(offset => ({date:buyerDate(offset),hour:0,success:offset !== 12}))
 }));
 buyerSubscriptions[0].calls.push({date:buyerDate(0),hour:10,success:true});
-// Exercise both ranking pages and include calls from products below the Top 20.
+// 已购产品的模拟调用记录，覆盖五种产品类型。
 const buyerUsageSamples = {
-  API产品:['企业资质核验','统一社会信用代码校验','企业地址标准化','公共信用查询','企业关联关系查询','专利信息检索','经营异常核验','司法风险核验','招投标信息查询','企业变更记录查询','行业分类核验','企业存续状态核验'],
-  数据集:['重点企业名录','产业园区基础数据','区域物流线路数据'],
-  数据报告:['园区招商分析报告','行业景气度报告','区域用工趋势报告'],
-  数据应用:['企业风险监测','产业地图分析','供应链趋势分析'],
-  其他:['数据字典服务','行业指标口径手册','园区资源检索服务']
+  API产品:[
+    ['企业资质核验','东湖信息服务有限公司'],
+    ['统一社会信用代码校验','荆楚数据服务有限公司'],
+    ['企业地址标准化','光谷数字科技有限公司'],
+    ['公共信用查询','楚天数科有限公司'],
+    ['企业关联关系查询','汉江科技有限公司'],
+    ['专利信息检索','武昌数创有限公司'],
+    ['经营异常核验','东湖信息服务有限公司'],
+    ['司法风险核验','楚联信息有限公司'],
+    ['招投标信息查询','长江数智有限公司'],
+    ['企业变更记录查询','汉江科技有限公司'],
+    ['行业分类核验','荆楚数据服务有限公司'],
+    ['企业存续状态核验','楚天数科有限公司']
+  ],
+  数据集:[
+    ['重点企业名录','江汉产业数据有限公司'],
+    ['产业园区基础数据','鄂西产业服务有限公司'],
+    ['区域物流线路数据','长江数智有限公司']
+  ],
+  数据报告:[
+    ['园区招商分析报告','武昌数创有限公司'],
+    ['行业景气度报告','江汉产业数据有限公司'],
+    ['区域用工趋势报告','鄂西产业服务有限公司']
+  ],
+  数据应用:[
+    ['企业风险监测','楚天数科有限公司'],
+    ['产业地图分析','江城数字应用有限公司'],
+    ['供应链趋势分析','江汉产业数据有限公司']
+  ],
+  其他:[
+    ['数据字典服务','楚联信息有限公司'],
+    ['行业指标口径手册','荆楚数据服务有限公司'],
+    ['园区资源检索服务','东湖信息服务有限公司']
+  ]
 };
 let buyerSampleIndex = 0;
-for (const [type,names] of Object.entries(buyerUsageSamples)) {
-  for (const name of names) {
+for (const [type,products] of Object.entries(buyerUsageSamples)) {
+  for (const [name,supplier] of products) {
     const index = buyerSampleIndex++;
     buyerSubscriptions.push({
-      name,type,orderCreated:buyerDate(117+index),subscribed:buyerDate(116+index),
+      name,supplier,type,orderCreated:buyerDate(117+index),subscribed:buyerDate(116+index),
       delivered:buyerDate(114+index),price:120+index*15,
       calls:Array.from({length:2+(index*7)%23},(_,call) => ({
         date:buyerDate(8+(index*13+call*7)%96),hour:9,success:(index+call)%11 !== 0
@@ -1652,25 +1911,18 @@ const buyerDemands = [
   {date:buyerDate(52),status:'已下架'}, {date:buyerDate(24),status:'上架审核中'},
   {date:buyerDate(19),status:'待提交'}
 ];
-let buyerTrendSeries;
-let buyerCallTotal = 0;
-let buyerUsageRows = [];
-let buyerSelectedType = 'all';
-const buyerRankingLimit = 20;
-const buyerPageSize = 5;
-let buyerUsagePage = 1;
+const buyerMetrics = {
+  orders:{label:'新增订单数',unit:'笔'},calls:{label:'已购产品调用总次数',unit:'次'},
+  active:{label:'有调用的已购产品',unit:'个'},detail:{label:'产品调用次数',unit:'次'}
+};
+const buyerCharts = {
+  'buyer-usage':{key:'buyerOverview',metric:'calls'},
+  'buyer-detail':{key:'buyerRank',metric:'detail'}
+};
 const buyerTypeFilter = get('buyer-type-filter');
-buyerTypeFilter.innerHTML = [['all','全部类型'],...['数据集','API产品','数据报告','数据应用','其他'].map(type => [type,type])]
-  .map(([value,label]) => `<button class="buyer-type-card" type="button" data-value="${value}" aria-controls="buyer-usage-details"
-    aria-pressed="${value === buyerSelectedType}"><span>${label}</span><span>调用 <strong class="number blue">0</strong><small>次</small></span></button>`).join('');
-const buyerTypeCards = [...buyerTypeFilter.querySelectorAll('button')];
-const buyerPageControls = get('buyer-page-buttons');
-buyerPageControls.querySelector('[data-page="next"]').insertAdjacentHTML('beforebegin',
-  Array.from({length:Math.ceil(buyerRankingLimit/buyerPageSize)},(_,index) => {
-    const page = index+1;
-    return `<button type="button" data-page="${page}" aria-label="第 ${page} 页">${page}</button>`;
-  }).join(''));
-const buyerPageButtons = [...buyerPageControls.querySelectorAll('button')];
+const buyerTypes = [['数据集','#4964ff'],['API产品','#18b5a0'],['数据报告','#f5a338'],['数据应用','#9069ed'],['其他','#87a4c4']];
+for (const [type] of buyerTypes) buyerTypeFilter.add(new Option(type,type));
+let buyerRankRows = [], buyerSelection = '';
 
 function renderBuyerOrders() {
   const range = ranges.buyerOrders;
@@ -1691,90 +1943,146 @@ function renderBuyerDemand() {
   setMetrics('buyer-demand-remove',['已下架'],[count('已下架')],['blue']);
 }
 
+function buyerCallsIn(range) {
+  return buyerSubscriptions.filter(product => product.subscribed <= range[1]).map(product => {
+    const calls = product.calls.filter(call => product.delivered && call.date >= product.delivered &&
+      inRange(call.date,range) && (call.date < productClock.date ||
+      (call.date === productClock.date && productClock.dayFraction >= call.hour/24)));
+    return {name:product.name,supplier:product.supplier,type:product.type,count:calls.length,calls};
+  }).filter(product => product.count).sort((a,b) => b.count-a.count || a.name.localeCompare(b.name,'zh-CN'));
+}
+
 function renderBuyerProducts() {
   const range = ranges.buyerProducts;
-  const [start,end] = range;
   const products = buyerSubscriptions.filter(product => inRange(product.subscribed,range));
-  const isReported = call => call.date < productClock.date ||
-    (call.date === productClock.date && productClock.dayFraction >= call.hour/24);
-  const activity = new Map();
-  const firstDay = Math.max(toMs(start),buyerSampleDay - 364*dayMs);
-  for (let day=firstDay; day<=toMs(end); day+=dayMs) {
-    const date = asDate(day);
-    activity.set(date,{date,orders:0,calls:0});
-  }
-  buyerUsageRows = buyerSubscriptions.filter(product => product.subscribed <= end).map(product => {
-    const calls = product.calls.filter(call => product.delivered && call.date >= product.delivered &&
-      inRange(call.date,range) && isReported(call));
-    for (const call of calls) {
-      activity.get(call.date).calls++;
-    }
-    const success = calls.filter(call => call.success).length;
-    return {name:product.name,type:product.type,count:calls.length,success,failed:calls.length-success,
-      latest:calls.reduce((date,call) => date < call.date ? call.date : date,'')};
-  }).sort((a,b) => b.count-a.count || a.name.localeCompare(b.name,'zh-CN'));
-  const daily = [...activity.values()];
-  buyerCallTotal = buyerUsageRows.reduce((sum,product) => sum+product.count,0);
-  buyerTrendSeries = getUsageTrendSeries(daily,range,currentDatePeriods.buyerProducts === 'year');
   get('buyer-purchased').textContent = countFormat.format(products.length);
   get('buyer-favorites').textContent = inRange(buyerSavedDate,range) ? '1' : '0';
-  const usedProducts = buyerUsageRows.filter(product => product.count);
-  renderSalesRanking('buyer-ranking','buyer-no-ranking',usedProducts.slice(0,5));
-  const newOrders = buyerSubscriptions.filter(product => inRange(product.orderCreated,range)).length;
-  const metrics = [
-    ['新增订单数',newOrders,'笔','按订单创建日期统计'],
-    ['已购产品调用总次数',buyerCallTotal,'次','包含成功和失败调用'],
-    ['有调用的已购产品',usedProducts.length,'个','按产品去重']
-  ];
-  get('buyer-operation-metrics').innerHTML = metrics.map(([label,value,unit,description]) =>
-    `<dl class="metric"><dt>${label}</dt><dd><strong class="number blue">${countFormat.format(value)}</strong><small>${unit}</small></dd>
-      <dd class="buyer-operation-note">${description}</dd></dl>`).join('');
+  renderSalesRanking('buyer-ranking','buyer-no-ranking',buyerCallsIn(range).slice(0,5));
+}
+
+// 按日或月分组后再统计活跃产品，避免把同一产品跨日重复计入月度合计。
+function buyerBuckets(key,products,orders = []) {
+  const [start,end] = ranges[key];
+  const monthly = currentDatePeriods[key] === 'year';
+  const bucket = date => monthly ? date.slice(0,7) : date;
+  const groups = new Map();
+  for (let day=Math.max(toMs(start),buyerSampleDay-364*dayMs);day<=toMs(end);day+=dayMs) {
+    const date = bucket(asDate(day));
+    if (!groups.has(date)) groups.set(date,{date,orders:0,calls:0,active:0});
+  }
+  for (const order of orders) groups.get(bucket(order.orderCreated)).orders++;
+  for (const product of products) {
+    const activeDates = new Set();
+    for (const call of product.calls) {
+      const date = bucket(call.date);
+      groups.get(date).calls++;
+      activeDates.add(date);
+    }
+    for (const date of activeDates) groups.get(date).active++;
+  }
+  const rows = [...groups.values()];
+  return {rows,firstIndex:0,count:rows.length,dateAt:index => rows[index]?.date ?? '',monthly};
+}
+
+function renderBuyerOverview() {
+  const chart = buyerCharts['buyer-usage'];
+  const range = ranges[chart.key];
+  const products = buyerCallsIn(range);
+  const orders = buyerSubscriptions.filter(product => inRange(product.orderCreated,range));
+  chart.series = buyerBuckets(chart.key,products,orders);
+  chart.totals = {orders:orders.length,calls:products.reduce((n,p) => n+p.count,0),active:products.length};
+  for (const [metric,total] of Object.entries(chart.totals)) get('buyer-kpi-'+metric).textContent = countFormat.format(total);
+  drawBuyerChart('buyer-usage');
+}
+
+function renderBuyerTypes() {
+  const products = buyerCallsIn(ranges.buyerTypes);
+  const total = products.reduce((n,p) => n+p.count,0);
+  const bands = [];
+  let used = 0;
+  get('buyer-type-legend').innerHTML = buyerTypes.map(([label,color]) => {
+    const count = products.reduce((n,p) => p.type === label ? n+p.count : n,0);
+    const start = used;
+    used += count;
+    if (count) bands.push(`${color} ${100*start/total}% ${100*used/total}%`);
+    const percent = total ? (100*count/total).toFixed(1)+'%' : '—';
+    return `<div><span><i style="background:${color}"></i>${label}</span><span>${countFormat.format(count)} 次</span><strong>${percent}</strong></div>`;
+  }).join('');
+  get('buyer-donut').style.background = total ? `conic-gradient(${bands.join(',')})` : '';
+  get('buyer-donut-total').textContent = countFormat.format(total);
+  get('buyer-donut').setAttribute('aria-label',`已购产品调用总次数 ${total} 次，按产品类型分布`);
+}
+
+function renderBuyerRanking() {
+  const type = buyerTypeFilter.value;
+  buyerRankRows = buyerCallsIn(ranges.buyerRank).filter(p => type === 'all' || p.type === type).slice(0,10);
+  if (!buyerRankRows.some(p => p.name === buyerSelection)) buyerSelection = buyerRankRows[0]?.name ?? '';
+  const list = get('buyer-usage-details');
+  const focused = list.contains(document.activeElement);
+  list.innerHTML = buyerRankRows.map((product,index) =>
+    `<button class="buyer-rank-item" type="button" data-index="${index}" aria-controls="buyer-detail-plot" aria-pressed="${product.name === buyerSelection}">
+      <span class="rank-badge">${index+1}</span>
+      <span class="buyer-rank-info">
+        <b title="${product.name}">${product.name}</b>
+        <small title="供数方：${product.supplier}">供数方：${product.supplier}</small>
+      </span>
+      <strong>${countFormat.format(product.count)}</strong>
+    </button>`).join('') || '<div class="no-ranking">所选周期暂无产品调用</div>';
+  if (focused) list.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+  renderBuyerSelection();
+}
+
+function renderBuyerSelection() {
+  const product = buyerRankRows.find(p => p.name === buyerSelection);
+  const chart = buyerCharts['buyer-detail'];
+  chart.name = product?.name ?? '暂无调用记录';
+  chart.series = buyerBuckets(chart.key,product ? [product] : []);
+  chart.totals = {detail:product?.count ?? 0};
+  get('buyer-breakdown').hidden = !product;
+  if (product) {
+    const success = product.calls.filter(call => call.success).length;
+    get('buyer-success').textContent = success;
+    get('buyer-failed').textContent = product.count-success;
+    get('buyer-latest').textContent = product.calls.reduce((latest,call) => latest > call.date ? latest : call.date,'');
+  }
+  drawBuyerChart('buyer-detail');
+}
+
+function drawBuyerChart(prefix) {
+  const {key,metric,series,totals,name} = buyerCharts[prefix];
+  const {label,unit} = buyerMetrics[metric];
+  const value = metric === 'detail' ? 'calls' : metric;
+  const range = ranges[key];
+  const total = totals[metric];
+  const title = name ?? label+'趋势';
+  get(prefix+'-name').textContent = title;
+  const help = get(prefix+'-help');
+  help.dataset.rule = name ? '按调用时间统计该产品的成功与失败调用次数，包含所选周期前购买的产品。' : get('buyer-label-'+metric).nextElementSibling.dataset.rule;
+  help.setAttribute('aria-label',title+'统计规则');
+  const totalLabel = name ? '调用总次数' : metric === 'active' ? '周期去重' : '周期合计';
+  get(prefix+'-total').innerHTML = `${totalLabel} <strong>${countFormat.format(total)}</strong> ${unit}`;
+  drawUsageTrend(prefix,total ? series : {...series,rows:[]},range,value,label,total);
+  get(prefix+'-chart-unit').textContent = `${range.join(' 至 ')} · 按${series.monthly ? '月' : '日'}${metric === 'active' ? '去重' : '统计'}（${unit}）`;
+  get(prefix+'-chart').setAttribute('aria-label',`${title}，${label} ${total} ${unit}`);
+  const ticks = [...get(prefix+'-x-axis').children];
+  if (ticks.length > 2) {
+    const last = ticks.at(-1).getBoundingClientRect().left;
+    let edge = ticks[0].getBoundingClientRect().right;
+    for (const tick of ticks.slice(1,-1)) {
+      const {left,right} = tick.getBoundingClientRect();
+      tick.hidden = left < edge+8 || right > last-8;
+      if (!tick.hidden) edge = right;
+    }
+  }
+}
+
+function renderBuyerAnalytics() {
   const updated = get('buyer-updated');
   updated.dateTime = productClock.instant.toISOString();
   updated.textContent = `模拟数据截至 ${productClock.date} ${productClock.time}（北京时间）`;
-  renderBuyerTrend();
-  renderBuyerUsageDetails();
-}
-
-function renderBuyerTrend() {
-  drawUsageTrend('buyer-usage',buyerTrendSeries,ranges.buyerProducts,'calls','调用',buyerCallTotal);
-}
-
-function renderBuyerUsageDetails() {
-  const totals = new Map([['all',buyerCallTotal]]);
-  for (const {type,count} of buyerUsageRows) totals.set(type,(totals.get(type) || 0)+count);
-  for (const button of buyerTypeCards) {
-    const total = countFormat.format(totals.get(button.dataset.value) || 0);
-    const number = button.querySelector('.number');
-    if (number.textContent !== total) number.textContent = total;
-  }
-  const called = buyerUsageRows.filter(product => product.count > 0 &&
-    (buyerSelectedType === 'all' || product.type === buyerSelectedType));
-  const ranking = called.slice(0,buyerRankingLimit);
-  const pageCount = Math.ceil(ranking.length/buyerPageSize);
-  buyerUsagePage = Math.min(buyerUsagePage,Math.max(1,pageCount));
-  const offset = (buyerUsagePage-1)*buyerPageSize;
-  const rows = ranking.slice(offset,offset+buyerPageSize);
-  const label = buyerSelectedType === 'all' ? '全部类型' : buyerSelectedType;
-  get('buyer-usage-total').textContent =
-    `${label} · 有调用的产品 ${countFormat.format(called.length)} 个 · 上榜 ${ranking.length} 个`;
-  get('buyer-usage-details').innerHTML = rows.length ? rows.map((product,index) => {
-    const rank = offset+index+1;
-    return `<tr><td><span${rank <= 3 ? ' class="buyer-leading-rank"' : ''}>${rank}</span></td>
-      <td>${product.name}</td><td>${product.type}</td><td>${countFormat.format(product.count)}</td>
-      <td>${countFormat.format(product.success)}</td><td>${countFormat.format(product.failed)}</td><td>${product.latest}</td></tr>`;
-  }).join('') : '<tr><td colspan="7">所选周期内，该范围暂无产品调用记录</td></tr>';
-  get('buyer-page-status').textContent = rows.length ?
-    `第 ${offset+1}–${offset+rows.length} 条，共 ${ranking.length} 条 · 每页 ${buyerPageSize} 条` : '共 0 条';
-  for (const button of buyerPageButtons) {
-    const value = button.dataset.page;
-    const page = Number(value);
-    button.hidden = Number.isFinite(page) && page > Math.max(1,pageCount);
-    button.disabled = !pageCount || (value === 'prev' && buyerUsagePage === 1) ||
-      (value === 'next' && buyerUsagePage === pageCount);
-    if (pageCount && page === buyerUsagePage) button.setAttribute('aria-current','page');
-    else button.removeAttribute('aria-current');
-  }
+  renderBuyerOverview();
+  renderBuyerTypes();
+  renderBuyerRanking();
 }
 
 const buyerShortcuts = [
@@ -2002,90 +2310,205 @@ for (const product of operatorProductCatalogue) {
   }
 }
 for (const event of operatorProductEvents) event.date = asDate(event.instant+8*3600000);
-let operatorTrendMetric = 'orders';
-let operatorEnterpriseRole = 'supplier';
-let operatorUsageSeries = {rows:[],firstIndex:0,count:0,dateAt:() => '',monthly:false};
-let operatorUsageTotal = 0;
-function renderOperatorProductTrend() {
-  const range = ranges.operatorProducts;
-  const days = new Map();
-  for (const event of operatorProductEvents) {
-    if (!inRange(event.date,range)) continue;
-    const day = days.get(event.date) || {date:event.date,orders:0,calls:0};
-    day.orders += event.orders;
-    day.calls += event.calls;
-    days.set(event.date,day);
+// 演示目录没有上架时间，按首次订购前 1 至 14 天模拟上架，确保先上架再订购。
+for (const product of operatorProductCatalogue) {
+  const firstOrder = Math.min(...operatorProductEvents.filter(e => e.product === product.id && e.orders).map(e => e.instant));
+  product.listed = asDate(firstOrder+8*3600000-(1+product.id%14)*dayMs);
+}
+const operatorProductView = {
+  prefix:'operator-usage', key:'operatorProducts', rank:'operator-call-ranking', filter:'operator-usage-filter',
+  metrics:{orders:'订购次数',deliveries:'交付次数',calls:'调用次数'}, metric:'calls', selected:null
+};
+const operatorCompanyView = {
+  prefix:'operator-company', key:'operatorCompanies', rank:'operator-company-ranking', filter:'operator-company-trend-filter',
+  role:'supplier', metric:'products', selected:null
+};
+const operatorViews = [operatorProductView,operatorCompanyView];
+function operatorTotals(events) {
+  const totals = {orders:0,calls:0,deliveries:0};
+  const purchased = new Set();
+  for (const event of events) {
+    totals.orders += event.orders;
+    totals.calls += event.calls;
+    totals.deliveries += event.deliveries;
+    if (event.orders) purchased.add(event.product);
   }
-  // Include zero-activity dates so gaps remain visible and yearly totals include every month.
-  const rows = Array.from({length:(toMs(range[1])-toMs(range[0]))/dayMs+1},(_,index) => {
-    const date = asDate(toMs(range[0])+index*dayMs);
-    return days.get(date) || {date,orders:0,calls:0};
-  });
-  operatorUsageSeries = getUsageTrendSeries(rows,range,currentDatePeriods.operatorProducts === 'year');
-  operatorUsageTotal = rows.reduce((sum,row) => sum+row[operatorTrendMetric],0);
-  drawOperatorProductTrend();
+  return {...totals,products:purchased.size};
 }
-function drawOperatorProductTrend() {
-  drawUsageTrend('operator-usage',operatorUsageSeries,ranges.operatorProducts,operatorTrendMetric,
-    operatorTrendMetric === 'orders' ? '订购' : '调用',operatorUsageTotal);
-  get('operator-usage-empty').hidden = operatorUsageTotal > 0;
+const operatorRules = {
+  zone:{
+    orders:'统计所选周期内本专区全部产品的订购次数。同一用数方多次订购同一产品，每次分别计入。',
+    deliveries:'按交付成功时间统计本专区全部产品的交付次数。每成功交付一次计一次，尚未交付的订单不计入。',
+    calls:'按调用发生时间汇总本专区全部产品的实际调用次数。同一产品被多次调用，逐次计入。'
+  },
+  supplier:{
+    products:'统计所选周期结束时本专区全部供数方仍在架的产品，按产品去重。',
+    orders:'统计所选周期内本专区供数方提供的产品被用数方订购的总次数。同一产品被重复订购，逐次计入。',
+    calls:'统计所选周期内本专区供数方提供的产品被用数方实际调用的总次数。每次调用分别计入。'
+  },
+  buyer:{
+    products:'所选周期内，先对每家用数方购买的产品去重，再将各家数量相加。不同企业购买同一产品，分别计入。',
+    orders:'统计所选周期内本专区全部用数方购买产品的次数。同一企业重复购买同一产品，逐次计入。',
+    calls:'统计所选周期内本专区全部用数方对已购产品的实际调用次数，包含在此前购买、本期调用的产品。'
+  }
+};
+function operatorTrendRule(view,key) {
+  if (view.role === 'supplier') return {
+    products:'合计取所选周期末该企业仍在架的产品数。折线图按日末或月末的在架产品去重计数。',
+    orders:'按订购时间统计该供数方提供的产品被用数方订购的次数，重复订购分别计次。',
+    calls:'按调用时间统计该供数方提供的产品被用数方实际调用的次数，重复调用分别计次。'
+  }[key];
+  if (view.role === 'buyer') return {
+    products:'合计按所选周期内该企业订购的产品去重。折线图按日或月分别去重，因此各期相加可能大于合计。',
+    orders:'统计该用数方在所选周期内订购产品的次数，重复订购分别计次。',
+    calls:'统计该用数方在所选周期内调用已购产品的次数，重复调用分别计次。'
+  }[key];
+  return '按当前选中的单个产品或全部产品统计。'+{
+    orders:'按订购时间计数，每次订购计一次，包含重复订购。',
+    deliveries:'按交付成功时间计数，每次成功交付计一次。',
+    calls:'按调用发生时间计数，每次实际调用计一次。'
+  }[key];
 }
-function operatorRankRows(rows,includeCalls = false) {
-  const maximum = rows[0]?.count || 1;
-  return rows.slice(0,10).map((row,index) => `<tr><td><span class="rank-badge">${index+1}</span></td><td>${row.name}</td>
-    <td><span class="operator-rank-value"><span class="operator-rank-track" aria-hidden="true"><i style="--rank-share:${100*row.count/maximum}%"></i></span><strong>${countFormat.format(row.count)}</strong></span></td>${includeCalls ? `<td><span class="operator-rank-value"><strong>${countFormat.format(row.calls)}</strong></span></td>` : ''}</tr>`).join('');
+function operatorInfo(label,rule,inline=false) {
+  const tag = inline ? 'span' : 'button';
+  return `<${tag} ${inline ? 'role="img"' : 'type="button"'} class="operator-metric-info" aria-label="${label}计数规则" data-rule="${rule}"></${tag}>`;
+}
+function operatorSummary(view,metrics) {
+  const rules = operatorRules[view.role || 'zone'];
+  const el = get(view.prefix+'-summary');
+  const markup = metrics.map(([key,title,count]) =>
+    `<div><dt>${title}${operatorInfo(title,rules[key])}</dt><dd><strong>${countFormat.format(count)}</strong>${key === 'products' ? '个' : '次'}</dd></div>`).join('');
+  if (el.innerHTML !== markup) el.innerHTML = markup;
 }
 function renderOperatorProductRanks() {
-  const productCalls = operatorProductCatalogue.map(product => ({name:product.name,count:0}));
-  let deliveries = 0;
-  for (const event of operatorProductEvents) {
-    deliveries += event.deliveries;
-    productCalls[event.product].count += event.calls;
-  }
-  get('operator-delivery-count').textContent = countFormat.format(deliveries);
-  get('operator-call-ranking').innerHTML = operatorRankRows(productCalls.filter(row => row.count>0).sort((a,b) => b.count-a.count));
-  renderOperatorEnterpriseRanking();
+  const view = operatorProductView;
+  const events = operatorProductEvents.filter(e => inRange(e.date,ranges[view.key]));
+  const totals = operatorTotals(events);
+  operatorSummary(view,[['orders','产品订购总次数',totals.orders],['deliveries','产品交付总次数',totals.deliveries],['calls','产品调用总次数',totals.calls]]);
+  view.overall = {name:'全部产品',events,...totals};
+  const rows = operatorProductCatalogue.map(product => {
+    const records = events.filter(e => e.product === product.id);
+    return {id:product.id,name:product.name,description:'提供方：'+operatorEnterprises[product.supplier],events:records,...operatorTotals(records)};
+  });
+  view.rows = rows.filter(row => row.calls).sort((a,b) => b.calls-a.calls).slice(0,10);
+  renderOperatorRanking(view,'calls','调用次数（次）');
 }
 function renderOperatorEnterpriseRanking() {
-  const supplier = operatorEnterpriseRole === 'supplier';
-  const productSets = operatorEnterprises.map(() => new Set());
-  const rows = operatorEnterprises.map(name => ({name,count:0,orders:0,calls:0}));
-  if (supplier) {
-    for (const product of operatorProductCatalogue) productSets[product.supplier].add(product.id);
-  } else {
-    for (const event of operatorProductEvents) {
-      if (event.orders) productSets[event.buyer].add(event.product);
-      rows[event.buyer].orders += event.orders;
-      rows[event.buyer].calls += event.calls;
+  const view = operatorCompanyView;
+  const supplier = view.role === 'supplier';
+  const range = ranges[view.key];
+  view.metrics = supplier ? {products:'已上架产品数',orders:'被订购次数',calls:'被调用次数'}
+    : {products:'订购产品数',orders:'订购次数',calls:'调用次数'};
+  const callLabel = supplier ? '产品被调用总次数' : '产品调用总次数';
+  const events = operatorProductEvents.filter(e => inRange(e.date,range));
+  const rows = operatorEnterprises.map((name,id) => {
+    const records = events.filter(e => (supplier ? operatorProductCatalogue[e.product].supplier : e.buyer) === id);
+    const row = {id,name,events:records,...operatorTotals(records)};
+    if (supplier) {
+      row.listings = operatorProductCatalogue.filter(p => p.supplier === id && p.listed <= range[1]);
+      row.products = row.listings.length;
     }
+    row.description = `${callLabel}${operatorInfo(callLabel,operatorTrendRule(view,'calls'),true)}：${countFormat.format(row.calls)} 次`;
+    return row;
+  });
+  const total = key => rows.reduce((sum,row) => sum+row[key],0);
+  operatorSummary(view,[['products',supplier ? '已上架产品总数' : '购买产品总数',total('products')],
+    ['orders',supplier ? '产品被订购总次数' : '购买产品总次数',total('orders')],['calls',callLabel,total('calls')]]);
+  view.rows = rows.filter(row => row.products).sort((a,b) => b.products-a.products || b.calls-a.calls).slice(0,10);
+  renderOperatorRanking(view,'products',supplier ? '已上架产品总数（个）' : '企业订购产品总数（个）');
+}
+function renderOperatorRanking(view,key,unit) {
+  const list = get(view.rank);
+  const focused = list.contains(document.activeElement);
+  const rankRule = !view.role ? '按所选周期内单个产品的实际调用次数降序排列，取前 10 名。'
+    : view.role === 'supplier' ? '按周期末各供数方已上架的不同产品数降序排列。数量相同时，按产品被调用次数降序排列。'
+    : '按所选周期内各用数方订购的不同产品数降序排列。数量相同时，按产品调用次数降序排列。';
+  get(view.prefix+'-rank-unit').innerHTML = unit+operatorInfo(unit,rankRule);
+  if (!view.rows.some(row => row.id === view.selected) && !(view.overall && view.selected === 'all')) {
+    view.selected = view.rows[0]?.id ?? null;
   }
-  rows.forEach((row,index) => { row.count = productSets[index].size; });
-  rows.sort((a,b) => b.count-a.count || b.calls-a.calls);
-  get('operator-company-metrics').classList.toggle('is-buyer',!supplier);
-  get('operator-company-orders-metric').hidden = supplier;
-  get('operator-company-calls-label').hidden = supplier;
-  get('operator-company-ranking').closest('table').classList.toggle('is-buyer',!supplier);
-  get('operator-company-ranking').innerHTML = operatorRankRows(rows.filter(row => row.count>0),!supplier);
-  get('operator-company-count-label').textContent = supplier ? '已上架产品总数' : '企业订购产品总数';
-  get('operator-company-total-label').textContent = supplier ? '已上架产品总数' : '购买产品总数';
-  get('operator-company-total').textContent = countFormat.format(rows.reduce((sum,row) => sum+row.count,0));
-  get('operator-company-orders-total').textContent = countFormat.format(rows.reduce((sum,row) => sum+row.orders,0));
-  get('operator-company-sort').textContent = supplier ? '按企业已上架产品总数降序' : '按企业订购产品总数降序，同数按产品调用总次数降序';
-  get('operator-company-note').textContent = supplier
-    ? '统计本专区各供数企业当前已上架产品数量，展示前 10 家企业。'
-    : '累计统计本专区全部需数企业。购买产品总数及企业订购产品总数按企业内产品去重，购买产品总次数包含重复订购，调用按实际次数累计，展示前 10 家企业。';
+  list.innerHTML = view.rows.map((row,index) => `
+    <button type="button" data-id="${row.id}" aria-controls="${view.prefix}-plot">
+      <span class="rank-badge">${index+1}</span>
+      <span class="operator-rank-info"><b title="${row.name}">${row.name}</b><small>${row.description}</small></span>
+      <strong>${countFormat.format(row[key])}</strong>
+    </button>`).join('') || '<div class="no-ranking">所选周期暂无排行数据</div>';
+  const filter = get(view.filter);
+  const markup = Object.entries(view.metrics).map(([key,label]) =>
+    `<button type="button" data-value="${key}" aria-pressed="${key===view.metric}">${label}</button>`).join('');
+  if (filter.innerHTML !== markup) filter.innerHTML = markup;
+  renderOperatorSelection(view);
+  if (focused) list.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+}
+function renderOperatorSelection(view) {
+  const all = view.selected === 'all';
+  if (view.overall) get('operator-all-products').setAttribute('aria-pressed',all);
+  for (const button of get(view.rank).querySelectorAll('button')) {
+    button.setAttribute('aria-pressed',Number(button.dataset.id) === view.selected);
+  }
+  const item = all ? view.overall : view.rows.find(row => row.id === view.selected);
+  view.item = item;
+  get(view.prefix+'-name').textContent = item?.name ?? '暂无数据';
+  const [start,end] = ranges[view.key];
+  const monthly = currentDatePeriods[view.key] === 'year';
+  const buckets = new Map();
+  const bucketKey = date => monthly ? date.slice(0,7) : date;
+  // 先按日或月分组，再计算组内去重数及期末在架数。
+  if (item) {
+    const stop = toMs(end);
+    for (let t=toMs(start); t<=stop; t+=dayMs) {
+      const date = asDate(t), key = bucketKey(date);
+      if (!buckets.has(key)) buckets.set(key,{date:key,events:[]});
+      buckets.get(key).end = date;
+    }
+    for (const event of item.events) buckets.get(bucketKey(event.date)).events.push(event);
+  }
+  const rows = [...buckets.values()].map(bucket => {
+    const row = {date:bucket.date,...operatorTotals(bucket.events)};
+    if (item.listings) row.products = item.listings.filter(p => p.listed<=bucket.end).length;
+    return row;
+  });
+  view.series = {rows,monthly,firstIndex:0,count:rows.length,dateAt:i => rows[i].date};
+  drawOperatorTrend(view);
+}
+function drawOperatorTrend(view) {
+  const {prefix,metric,series,item} = view;
+  const range = ranges[view.key];
+  const label = view.metrics[metric];
+  const unit = metric === 'products' ? '个' : '次';
+  const value = item?.[metric] ?? 0;
+  drawUsageTrend(prefix,series,range,metric,label,value);
+  get(prefix+'-chart-unit').textContent = `${range.join(' 至 ')} · 按${series.monthly ? '月' : '日'}统计（${unit}）`;
+  get(prefix+'-total').innerHTML = item ? `${label}${operatorInfo(label,operatorTrendRule(view,metric))}<strong>${countFormat.format(value)}</strong>${unit}` : '';
+  get(prefix+'-chart').setAttribute('aria-label',`${item?.name ?? '暂无数据'} ${label}变化趋势，${range.join(' 至 ')}`);
+  // 在专区趋势图上等距标注日期，给左右两端的完整日期留出空间。
+  const axis = get(prefix+'-x-axis');
+  const count = series.count;
+  if (count > 1 && axis.clientWidth) {
+    const spacing = series.monthly ? 74 : 98;
+    const slots = Math.max(1,Math.floor(axis.clientWidth/spacing)-1);
+    const step = Math.ceil((count-1)/slots);
+    const indexes = [0];
+    for (let i=step; i<count-1; i+=step) {
+      if (count-1-i >= step*0.8) indexes.push(i);
+    }
+    indexes.push(count-1);
+    axis.innerHTML = indexes.map(i =>
+      `<span style="left:${100*i/(count-1)}%">${series.dateAt(i)}</span>`).join('');
+  }
 }
 function renderOperatorProducts() {
-  get('operator-product-updated').textContent = `累计统计截至 ${productClock.date} ${productClock.time}`;
+  get('operator-product-updated').textContent = `统计截至 ${productClock.date} ${productClock.time}`;
   get('operator-product-updated').dateTime = productClock.instant.toISOString();
-  renderOperatorProductTrend();
   renderOperatorProductRanks();
+  renderOperatorEnterpriseRanking();
 }
 
 const renders = {orders:renderOrders,trend:renderTrend,products:renderProducts,
   supplierUsage:() => renderSupplierBlock('supplierUsage'),supplierDelivery:() => renderSupplierBlock('supplierDelivery'),
-  supplierCompany:() => renderSupplierBlock('supplierCompany'),
-  buyerOrders:renderBuyerOrders,buyerDemand:renderBuyerDemand,buyerProducts:renderBuyerProducts,operatorUsers:renderOperatorUsers,operatorProducts:renderOperatorProducts};
+  supplierRanking:() => renderSupplierBlock('supplierRanking'),
+  buyerOverview:renderBuyerOverview,buyerTypes:renderBuyerTypes,buyerRank:renderBuyerRanking,
+  buyerOrders:renderBuyerOrders,buyerDemand:renderBuyerDemand,buyerProducts:renderBuyerProducts,operatorUsers:renderOperatorUsers,operatorProducts:renderOperatorProductRanks,operatorCompanies:renderOperatorEnterpriseRanking};
 function bindProductFilter(id, onChange) {
   const buttons = [...get(id).querySelectorAll('button')];
   buttons.forEach(button => button.addEventListener('click',() => {
@@ -2093,26 +2516,101 @@ function bindProductFilter(id, onChange) {
     onChange(button.dataset.value);
   }));
 }
-bindProductFilter('operator-trend-filter',value => {
-  operatorTrendMetric = value;
-  renderOperatorProductTrend();
+const operatorPanel = get('operator-product-analytics');
+const operatorTip = get('operator-metric-tip');
+function hideOperatorRule() {
+  operatorTip.hidden = true;
+}
+function showOperatorRule(event) {
+  const help = event.target.closest('.operator-metric-info');
+  if (help) positionOperatorRule(help);
+}
+function positionOperatorRule(help) {
+  const box = help.getBoundingClientRect();
+  operatorTip.textContent = help.dataset.rule;
+  operatorTip.hidden = false;
+  const left = box.left + (box.width-operatorTip.offsetWidth)/2;
+  operatorTip.style.left = Math.max(12,Math.min(left,innerWidth-operatorTip.offsetWidth-12))+'px';
+  operatorTip.style.top = (box.bottom+operatorTip.offsetHeight+16 <= innerHeight ? box.bottom+8 : box.top-operatorTip.offsetHeight-8)+'px';
+}
+operatorPanel.addEventListener('mouseover',showOperatorRule);
+operatorPanel.addEventListener('focusin',showOperatorRule);
+operatorPanel.addEventListener('mouseout',hideOperatorRule);
+operatorPanel.addEventListener('focusout',hideOperatorRule);
+operatorPanel.addEventListener('keydown',event => { if (event.key === 'Escape') hideOperatorRule(); });
+window.addEventListener('scroll',() => {
+  if (operatorTip.hidden) return;
+  const help = operatorPanel.querySelector('.operator-metric-info:hover');
+  if (help) positionOperatorRule(help);
+  else hideOperatorRule();
+},{passive:true,capture:true});
+window.addEventListener('resize',hideOperatorRule);
+for (const view of operatorViews) {
+  get(view.rank).addEventListener('click',event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (event.target.closest('.operator-metric-info')) return;
+    view.selected = Number(button.dataset.id);
+    renderOperatorSelection(view);
+  });
+  get(view.filter).addEventListener('click',event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    view.metric = button.dataset.value;
+    for (const option of get(view.filter).children) option.setAttribute('aria-pressed',option === button);
+    drawOperatorTrend(view);
+  });
+}
+get('operator-all-products').addEventListener('click',() => {
+  operatorProductView.selected = 'all';
+  renderOperatorSelection(operatorProductView);
 });
 bindProductFilter('operator-company-filter',value => {
-  operatorEnterpriseRole = value;
+  if (operatorCompanyView.role === value) return;
+  operatorCompanyView.role = value;
+  operatorCompanyView.metric = 'products';
+  operatorCompanyView.selected = null;
   renderOperatorEnterpriseRanking();
 });
-bindProductFilter('supplier-scope',scope => {
-  supplierTrends.usage.scope = scope;
-  get('supplier-usage-body').dataset.scope = scope;
-  get('supplier-totals').hidden = scope !== 'all';
-  get('supplier-top').hidden = scope !== 'top';
-  renderSupplierTrend('usage');
+const supplierPanel = get('supplier-product-analytics');
+const supplierTip = get('supplier-count-tip');
+function showSupplierRule(event) {
+  const help = event.target.closest('.supplier-count-help');
+  if (!help) return;
+  supplierTip.textContent = help.dataset.rule;
+  supplierTip.hidden = false;
+  const box = help.getBoundingClientRect();
+  const x = box.left+(box.width-supplierTip.offsetWidth)/2;
+  supplierTip.style.left = Math.max(12,Math.min(x,innerWidth-supplierTip.offsetWidth-12))+'px';
+  supplierTip.style.top = (box.bottom+supplierTip.offsetHeight+16 <= innerHeight ? box.bottom+8 : box.top-supplierTip.offsetHeight-8)+'px';
+}
+function hideSupplierRule() { supplierTip.hidden = true; }
+supplierPanel.addEventListener('mouseover',showSupplierRule);
+supplierPanel.addEventListener('focusin',showSupplierRule);
+supplierPanel.addEventListener('mouseout',hideSupplierRule);
+supplierPanel.addEventListener('focusout',hideSupplierRule);
+supplierPanel.addEventListener('keydown',event => { if (event.key === 'Escape') hideSupplierRule(); });
+supplierPanel.addEventListener('click',event => {
+  if (event.target.closest('.supplier-count-help')) event.stopPropagation();
+},true);
+window.addEventListener('scroll',() => {
+  if (supplierTip.hidden) return;
+  const target = supplierPanel.querySelector('.supplier-count-help:hover');
+  if (target) showSupplierRule({target});
+  else hideSupplierRule();
+},{passive:true,capture:true});
+window.addEventListener('resize',hideSupplierRule);
+bindProductFilter('supplier-rank-tabs',prefix => {
+  get('supplier-product-panel').hidden = prefix !== 'product';
+  get('supplier-company-panel').hidden = prefix !== 'company';
+  renderSupplierTrend(prefix);
 });
 bindProductFilter('supplier-totals',metric => {
-  supplierTrends.usage.summaryMetric = metric;
+  supplierTrends.usage.metric = metric;
   renderSupplierTrend('usage');
 });
-for (const [prefix,state] of Object.entries(supplierTrends)) {
+for (const prefix of ['product','company']) {
+  const state = supplierTrends[prefix];
   const list = get(prefix+'-rank');
   list.addEventListener('click',event => {
     const button = event.target.closest('button') || event.target.closest('tr')?.querySelector('button');
@@ -2121,9 +2619,9 @@ for (const [prefix,state] of Object.entries(supplierTrends)) {
     for (const option of list.querySelectorAll('button')) option.setAttribute('aria-pressed',option === button);
     renderSupplierTrend(prefix);
   });
-  bindProductFilter(prefix === 'usage' ? 'trend-filter' : 'company-trend-filter',value => {
+  bindProductFilter(prefix === 'product' ? 'trend-filter' : 'company-trend-filter',value => {
     state.metric = value;
-    if (prefix === 'usage') renderSupplierRank(prefix);
+    if (prefix === 'product') renderSupplierRank(prefix);
     else renderSupplierTrend(prefix);
   });
 }
@@ -2131,23 +2629,39 @@ bindProductFilter('usage-filter', value => {
   usageType = value;
   renderUsageMetrics();
 });
-bindProductFilter('buyer-type-filter', value => {
-  if (buyerSelectedType === value) return;
-  buyerSelectedType = value;
-  buyerUsagePage = 1;
-  renderBuyerUsageDetails();
-});
-for (const button of buyerPageButtons) {
+const buyerRule = get('buyer-rule');
+for (const help of document.querySelectorAll('#buyer-product-analytics .buyer-help')) {
+  function showRule() {
+    buyerRule.textContent = help.dataset.rule;
+    buyerRule.hidden = false;
+    const box = help.getBoundingClientRect();
+    buyerRule.style.left = `${Math.max(10,Math.min(box.left-10,innerWidth-buyerRule.offsetWidth-20))}px`;
+    buyerRule.style.top = `${box.bottom+buyerRule.offsetHeight+15 < innerHeight ? box.bottom+7 : box.top-buyerRule.offsetHeight-7}px`;
+  }
+  help.addEventListener('mouseenter',showRule);
+  help.addEventListener('focus',showRule);
+  for (const event of ['mouseleave','blur']) help.addEventListener(event,() => { buyerRule.hidden = true; });
+  help.addEventListener('keydown',event => { if (event.key === 'Escape') buyerRule.hidden = true; });
+}
+window.addEventListener('scroll',() => { buyerRule.hidden = true; },{passive:true});
+const buyerButtons = [...get('buyer-operation-metrics').querySelectorAll('button[data-value]')];
+for (const button of buyerButtons) {
+  button.setAttribute('aria-labelledby','buyer-label-'+button.dataset.value+' buyer-kpi-'+button.dataset.value);
   button.addEventListener('click',() => {
-    const value = button.dataset.page;
-    const page = value === 'prev' ? buyerUsagePage-1 : value === 'next' ? buyerUsagePage+1 : Number(value);
-    if (page === buyerUsagePage) return;
-    buyerUsagePage = page;
-    renderBuyerUsageDetails();
-    if (button.disabled) buyerPageButtons.find(option => option.hasAttribute('aria-current'))?.focus();
+    for (const option of buyerButtons) option.setAttribute('aria-pressed',option === button);
+    buyerCharts['buyer-usage'].metric = button.dataset.value;
+    drawBuyerChart('buyer-usage');
   });
 }
-function bindUsageTooltip(prefix,getSeries,getMetric,orderLabel) {
+buyerTypeFilter.addEventListener('change',renderBuyerRanking);
+get('buyer-usage-details').addEventListener('click',event => {
+  const button = event.target.closest('.buyer-rank-item');
+  if (!button) return;
+  buyerSelection = buyerRankRows[button.dataset.index].name;
+  for (const option of get('buyer-usage-details').children) option.setAttribute('aria-pressed',option === button);
+  renderBuyerSelection();
+});
+function bindUsageTooltip(prefix,getSeries,getMetric,orderLabel,formatValue) {
   const canvas = get(prefix+'-chart');
   const tooltip = get(prefix+'-tooltip');
   canvas.addEventListener('pointermove', event => {
@@ -2159,17 +2673,26 @@ function bindUsageTooltip(prefix,getSeries,getMetric,orderLabel) {
     if (!row) return;
     const metric = getMetric();
     const label = metric === 'uses' ? '使用' : metric === 'orders' ? orderLabel : '调用';
-    tooltip.textContent = metric === 'products' ? `${row.date}  产品总数 ${countFormat.format(row.products)} 个`
+    tooltip.textContent = formatValue ? formatValue(row,metric) : metric === 'products' ? `${row.date}  产品总数 ${countFormat.format(row.products)} 个`
       : `${row.date}  ${label} ${countFormat.format(row[metric])} 次`;
     tooltip.style.left = `${Math.max(8,Math.min(canvas.offsetLeft+event.offsetX+12,canvas.parentElement.clientWidth-tooltip.offsetWidth-8))}px`;
   });
   canvas.addEventListener('pointerleave',() => { tooltip.hidden = true; });
 }
-bindUsageTooltip('operator-usage',() => operatorUsageSeries,() => operatorTrendMetric,'订购');
-for (const [prefix,state] of Object.entries(supplierTrends)) {
-  bindUsageTooltip(prefix,() => state.series,() => state.plotMetric,'订购');
+for (const view of operatorViews) {
+  bindUsageTooltip(view.prefix,() => view.series,() => view.metric,null,(row,metric) =>
+    `${row.date}  ${view.metrics[metric]} ${countFormat.format(row[metric])} ${metric === 'products' ? '个' : '次'}`);
 }
-bindUsageTooltip('buyer-usage',() => buyerTrendSeries,() => 'calls');
+for (const [prefix,state] of Object.entries(supplierTrends)) {
+  bindUsageTooltip(prefix,() => state.series,() => state.plotMetric,null,(row,metric) =>
+    `${row.date}  ${supplierLabels[prefix][metric]} ${countFormat.format(row[metric])} ${prefix === 'usage' && metric !== 'calls' ? '个' : '次'}`);
+}
+for (const [prefix,chart] of Object.entries(buyerCharts)) {
+  bindUsageTooltip(prefix,() => chart.series,() => chart.metric,null,(row,metric) => {
+    const {label,unit} = buyerMetrics[metric];
+    return `${row.date}  ${label} ${countFormat.format(row[metric === 'detail' ? 'calls' : metric])} ${unit}`;
+  });
+}
 
 document.querySelectorAll('[data-range]').forEach(bar => {
   const key = bar.dataset.range;
@@ -2193,7 +2716,6 @@ document.querySelectorAll('[data-range]').forEach(bar => {
   function applyRange(range, period) {
     if (key === 'products') productPeriod = period;
     if (hasCurrentDatePeriod) currentDatePeriods[key] = period;
-    if (key === 'buyerProducts' && range.some((date,index) => date !== ranges[key][index])) buyerUsagePage = 1;
     ranges[key] = range;
     buttons.forEach(button => button.setAttribute('aria-pressed',button.dataset.period===period));
     summary.classList.toggle('placeholder',Boolean(period));
@@ -2256,16 +2778,21 @@ renderProductActivity();
 renderBuyerOrders();
 renderBuyerDemand();
 renderBuyerProducts();
+renderBuyerAnalytics();
 renderOperatorProducts();
 drawGlobe();
 document.querySelectorAll('.operator-home [data-industry]').forEach(initOperatorIndustry);
-new ResizeObserver(drawOperatorProductTrend).observe(get('operator-usage-plot'));
+for (const view of operatorViews) {
+  new ResizeObserver(() => drawOperatorTrend(view)).observe(get(view.prefix+'-plot'));
+}
 new ResizeObserver(renderOperatorUsers).observe(get('operator-user-plot'));
 new ResizeObserver(renderTrend).observe(document.querySelector('.trend-plot'));
 for (const prefix of Object.keys(supplierTrends)) {
   new ResizeObserver(() => renderSupplierTrend(prefix)).observe(get(prefix+'-plot'));
 }
-new ResizeObserver(renderBuyerTrend).observe(get('buyer-usage-plot'));
+for (const prefix of Object.keys(buyerCharts)) {
+  new ResizeObserver(() => drawBuyerChart(prefix)).observe(get(prefix+'-plot'));
+}
 function refreshProductClock() {
   const previousDate = productClock.date;
   productClock = readProductClock();
@@ -2283,6 +2810,7 @@ function refreshProductClock() {
   }
   renderProductActivity();
   renderBuyerProducts();
+  renderBuyerAnalytics();
   renderOperatorProducts();
 }
 setInterval(refreshProductClock,30000);
