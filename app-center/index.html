@@ -662,7 +662,6 @@ main::before {
 .operator-metric-info { display:inline-grid; place-items:center; width:14px; height:14px; margin:0 0 0 4px; padding:0; vertical-align:1px; color:#7c8ba6; border:1px solid currentColor; border-radius:50%; background:none; cursor:help; font:600 10px/1 Georgia,serif }
 .operator-metric-info::before { content:'i' }
 .operator-metric-info:is(:hover,:focus-visible) { color:var(--blue); background:white }
-.operator-rank-info .operator-metric-info { width:12px; height:12px; font-size:9px; margin-left:3px }
 #operator-metric-tip { position:fixed; z-index:20; width:min(276px,calc(100vw - 24px)); background:#27344b; border-radius:5px; padding:10px 13px; font-size:12px; color:white; line-height:1.65; box-shadow:0 4px 14px #14234726; pointer-events:none }
 .operator-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:#f6f8fe; padding:12px 0; border-radius:5px; margin-bottom:16px }
 .operator-summary div { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; padding-inline:8px }
@@ -1194,7 +1193,7 @@ main::before {
               <div class="supplier-subtitle">
                 <h3 class="red" id="operator-usage-title">产品交付统计与使用趋势</h3>
                 <button type="button" class="supplier-info" aria-label="产品交付统计与使用趋势统计规则" aria-describedby="operator-usage-rule">i</button>
-                <div role="tooltip" class="supplier-rule" id="operator-usage-rule"><b>专区汇总</b>按业务发生时间统计本专区全部产品的订购、成功交付和调用次数，重复操作分别计次。<b>产品调用排行 TOP 10</b>按周期内调用总次数从高到低排列，展示前 10 个有调用的产品及其提供方。选择产品查看单品趋势，点击“全部产品”查看专区趋势。<b>趋势统计</b>近一年按月展示，其他周期按日展示。切换指标不改变排名。</div>
+                <div role="tooltip" class="supplier-rule" id="operator-usage-rule"><b>专区汇总</b>按业务发生时间统计本专区全部产品的订购、成功交付和调用次数，重复操作分别计次。<b>产品排行 TOP 10</b>切换订购、交付或调用次数时，按所选周期内该指标从高到低重新排名，展示前 10 个有相应记录的产品及其提供方。<b>趋势统计</b>选择产品查看单品趋势，点击“全部产品”查看专区趋势。近一年按月展示，其他周期按日展示。</div>
               </div>
               <div class="range-bar" data-range="operatorProducts" data-default="year" aria-label="产品交付统计与使用趋势统计周期"></div>
             </header>
@@ -1231,7 +1230,7 @@ main::before {
               <div class="supplier-subtitle">
                 <h3 class="red" id="operator-company-title">企业产品排行 TOP 10</h3>
                 <button type="button" class="supplier-info" aria-label="企业产品排行 TOP 10统计规则" aria-describedby="operator-company-rule">i</button>
-                <div role="tooltip" class="supplier-rule" id="operator-company-rule"><b>供数方</b>按所选周期末各企业已上架的产品数排名，趋势取每日或每月末的在架数量。按用数方订购、调用该企业产品的实际次数分别计数。<b>用数方</b>按周期内各企业订购的不同产品数排名，同数按调用次数降序。购买产品总数为各企业去重后相加，趋势在每天或每月内单独去重。重复购买分别计次。<b>趋势统计</b>近一年按月展示，其他周期按日展示。切换指标不改变排名。</div>
+                <div role="tooltip" class="supplier-rule" id="operator-company-rule"><b>企业排行 TOP 10</b>切换指标时，按所选指标从高到低重新排名，仅展示有相应记录的企业。近一年按月展示趋势，其他周期按日展示。<b>供数方</b>已上架产品数取周期末在架数量，趋势取每日或每月末的在架数量。被订购、被调用次数按实际发生次数统计。<b>用数方</b>订购产品数按企业在所选周期内去重，趋势按日或月分别去重。重复订购、调用分别计次。</div>
               </div>
               <div class="range-bar" data-range="operatorCompanies" data-default="year" aria-label="企业产品排行 TOP 10统计周期"></div>
             </header>
@@ -2369,9 +2368,8 @@ function operatorTrendRule(view,key) {
     calls:'按调用发生时间计数，每次实际调用计一次。'
   }[key];
 }
-function operatorInfo(label,rule,inline=false) {
-  const tag = inline ? 'span' : 'button';
-  return `<${tag} ${inline ? 'role="img"' : 'type="button"'} class="operator-metric-info" aria-label="${label}计数规则" data-rule="${rule}"></${tag}>`;
+function operatorInfo(label,rule) {
+  return `<button type="button" class="operator-metric-info" aria-label="${label}计数规则" data-rule="${rule}"></button>`;
 }
 function operatorSummary(view,metrics) {
   const rules = operatorRules[view.role || 'zone'];
@@ -2386,12 +2384,11 @@ function renderOperatorProductRanks() {
   const totals = operatorTotals(events);
   operatorSummary(view,[['orders','产品订购总次数',totals.orders],['deliveries','产品交付总次数',totals.deliveries],['calls','产品调用总次数',totals.calls]]);
   view.overall = {name:'全部产品',events,...totals};
-  const rows = operatorProductCatalogue.map(product => {
+  view.source = operatorProductCatalogue.map(product => {
     const records = events.filter(e => e.product === product.id);
     return {id:product.id,name:product.name,description:'提供方：'+operatorEnterprises[product.supplier],events:records,...operatorTotals(records)};
   });
-  view.rows = rows.filter(row => row.calls).sort((a,b) => b.calls-a.calls).slice(0,10);
-  renderOperatorRanking(view,'calls','调用次数（次）');
+  renderOperatorRanking(view);
 }
 function renderOperatorEnterpriseRanking() {
   const view = operatorCompanyView;
@@ -2408,29 +2405,37 @@ function renderOperatorEnterpriseRanking() {
       row.listings = operatorProductCatalogue.filter(p => p.supplier === id && p.listed <= range[1]);
       row.products = row.listings.length;
     }
-    row.description = `${callLabel}${operatorInfo(callLabel,operatorTrendRule(view,'calls'),true)}：${countFormat.format(row.calls)} 次`;
     return row;
   });
   const total = key => rows.reduce((sum,row) => sum+row[key],0);
   operatorSummary(view,[['products',supplier ? '已上架产品总数' : '购买产品总数',total('products')],
     ['orders',supplier ? '产品被订购总次数' : '购买产品总次数',total('orders')],['calls',callLabel,total('calls')]]);
-  view.rows = rows.filter(row => row.products).sort((a,b) => b.products-a.products || b.calls-a.calls).slice(0,10);
-  renderOperatorRanking(view,'products',supplier ? '已上架产品总数（个）' : '企业订购产品总数（个）');
+  view.source = rows;
+  renderOperatorRanking(view);
 }
-function renderOperatorRanking(view,key,unit) {
+function renderOperatorRanking(view) {
   const list = get(view.rank);
   const focused = list.contains(document.activeElement);
-  const rankRule = !view.role ? '按所选周期内单个产品的实际调用次数降序排列，取前 10 名。'
-    : view.role === 'supplier' ? '按周期末各供数方已上架的不同产品数降序排列。数量相同时，按产品被调用次数降序排列。'
-    : '按所选周期内各用数方订购的不同产品数降序排列。数量相同时，按产品调用次数降序排列。';
-  get(view.prefix+'-rank-unit').innerHTML = unit+operatorInfo(unit,rankRule);
+  const key = view.metric;
+  const label = view.metrics[key];
+  const unit = key === 'products' ? '个' : '次';
+  // 每次从周期内的完整数据重新取前十，避免沿用上一个指标的入榜范围。
+  view.rows = view.source.filter(row => row[key] > 0)
+    .sort((a,b) => b[key]-a[key] || (key === 'products' ? b.calls-a.calls : 0)).slice(0,10);
+  if (view === operatorProductView) {
+    get(view.prefix+'-rank-title').textContent = `产品${label.replace('次数','')}排行 TOP 10`;
+  }
+  const rankRule = `按${label}从高到低排列，取前 10 名。` +
+    (key === 'products' ? `数量相同时，按${view.metrics.calls}从高到低排列。` : '') +
+    (view.role ? operatorTrendRule(view,key) : '每个产品分别统计所选周期内的'+label+'。');
+  get(view.prefix+'-rank-unit').innerHTML = `${label}（${unit}）${operatorInfo(label,rankRule)}`;
   if (!view.rows.some(row => row.id === view.selected) && !(view.overall && view.selected === 'all')) {
     view.selected = view.rows[0]?.id ?? null;
   }
   list.innerHTML = view.rows.map((row,index) => `
     <button type="button" data-id="${row.id}" aria-controls="${view.prefix}-plot">
       <span class="rank-badge">${index+1}</span>
-      <span class="operator-rank-info"><b title="${row.name}">${row.name}</b><small>${row.description}</small></span>
+      <span class="operator-rank-info"><b title="${row.name}">${row.name}</b>${row.description ? `<small>${row.description}</small>` : ''}</span>
       <strong>${countFormat.format(row[key])}</strong>
     </button>`).join('') || '<div class="no-ranking">所选周期暂无排行数据</div>';
   const filter = get(view.filter);
@@ -2549,7 +2554,6 @@ for (const view of operatorViews) {
   get(view.rank).addEventListener('click',event => {
     const button = event.target.closest('button');
     if (!button) return;
-    if (event.target.closest('.operator-metric-info')) return;
     view.selected = Number(button.dataset.id);
     renderOperatorSelection(view);
   });
@@ -2558,7 +2562,7 @@ for (const view of operatorViews) {
     if (!button) return;
     view.metric = button.dataset.value;
     for (const option of get(view.filter).children) option.setAttribute('aria-pressed',option === button);
-    drawOperatorTrend(view);
+    renderOperatorRanking(view);
   });
 }
 get('operator-all-products').addEventListener('click',() => {
