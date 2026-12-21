@@ -90,7 +90,7 @@ body:has(#objects[open]){overflow:hidden}
 @media(max-width:390px){#object-groups{gap:12px}#object-groups span{display:none}}
 /* 产品运营统计 */
 .ops{margin-top:20px;scroll-margin-top:calc(var(--head) + 12px);font-variant-numeric:tabular-nums;--ops-line:#e5eaf1;--ops-muted:#738095;--ops-blue:#166de5}
-.ops-head,.ops-context,.ops-heading,.ops-paging,.ops-switch,#ops-tabs,#ops-kind,#ops-pages,#ops-scope{display:flex;align-items:center;flex-wrap:wrap}
+.ops-head,.ops-context,.ops-heading,.ops-paging,.ops-switch,#ops-tabs,#ops-pages,#ops-scope{display:flex;align-items:center;flex-wrap:wrap}
 .ops-head{gap:10px 16px}.ops-head h2{color:#ff483a;margin:0;white-space:nowrap}.ops-head .filters{margin-left:auto}.ops-head .range{z-index:4}.ops-head .range summary{color:#45516b;font-size:13px;width:236px}
 #ops-scope{gap:6px;font-size:13px;color:var(--ops-blue);padding-left:14px;border-left:1px solid #dbe1e9;text-align:left}#ops-scope svg{width:16px;height:16px}#ops-scope:hover{text-decoration:underline}
 .ops-context{margin:11px 0 16px;color:var(--ops-muted);gap:7px 14px;font-size:13px}.ops-context #ops-help{color:var(--ops-blue);margin-left:auto}.ops-context #ops-help:after{content:'';display:inline-block;width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;transform:translateY(-3px) rotate(45deg);margin:0 3px 0 8px}.ops-context #ops-help[aria-expanded=true]:after{transform:rotate(225deg)}
@@ -105,12 +105,12 @@ body:has(#objects[open]){overflow:hidden}
 #ops-split{display:flex;align-items:center;justify-content:space-evenly;gap:18px;min-height:230px;container-type:inline-size}.ops-ring{width:clamp(116px,37cqw,170px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none}.ops-ring-inner{width:76%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:white;border-radius:50%;color:#68768b;font-size:12px}.ops-ring-inner strong{font-size:clamp(17px,5cqw,24px);font-weight:600;color:#24354e}
 .ops-legend{flex:1;max-width:265px;display:grid;gap:13px}.ops-legend dt{color:#56677d;font-size:13px}.ops-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px}.ops-legend dd{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600;padding:3px 0 0 16px;gap:7px}.ops-legend dd span{color:#75849b;font-size:13px;font-weight:400}
 .ops-detail{margin-top:14px}#ops-tabs{border-bottom:1px solid var(--ops-line);gap:0 26px}#ops-tabs button{height:44px;border-bottom:2px solid transparent;color:#485364;font-size:14px;margin-bottom:-1px}#ops-tabs button[aria-pressed=true]{color:var(--ops-blue);border-bottom-color:currentColor;font-weight:600}#ops-tabs button:hover{color:var(--ops-blue)}
-.ops-detail .ops-heading{margin:10px 0;color:var(--ops-muted);font-size:12px}#ops-kind{gap:4px}#ops-kind button{border-radius:3px;padding:4px 10px;color:#65758c;font-size:13px}#ops-kind button[aria-pressed=true],#ops-kind button:hover{color:var(--ops-blue);background:#edf4ff}
+.ops-detail .ops-heading{margin:10px 0;color:var(--ops-muted);font-size:12px}
 .ops-paging{margin-top:12px;font-size:12px;color:var(--ops-muted)}#ops-pages{gap:6px}#ops-pages button{height:27px;min-width:27px;border-radius:4px;border:1px solid #e1e6ed;color:#4f5e73;padding:0 6px}#ops-pages button[aria-current],#ops-pages button:not(:disabled):hover{background:#f0f5ff;color:var(--ops-blue);border-color:#638ff5}#ops-pages button:disabled{color:#bac1ce;cursor:not-allowed}
 @media(max-width:1450px){.ops-number{padding:11px 12px}.ops-number strong{font-size:22px}.ops-graphs{grid-template-columns:minmax(0,1.5fr) minmax(350px,1fr)}#ops-metrics{gap:9px}.ops-box{padding-inline:13px}}
 @media(max-width:1280px){#ops-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}#ops-metrics:has(.ops-number:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}.ops-graphs{grid-template-columns:minmax(0,1fr) minmax(310px,.78fr)}.ops-switch button{padding-inline:9px}#ops-tabs{gap:0 17px}.ops-legend dd{padding-left:0}}
 @media(max-width:1090px){.ops-graphs{grid-template-columns:1fr}.ops-head .filters{margin-left:0;flex-basis:100%;justify-content:flex-start;flex-wrap:wrap;height:auto}.ops-head .range .dropdown{right:auto;left:0}#ops-metrics:has(.ops-number:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}#ops-split{min-height:190px}}
-@media(max-width:700px){.ops{padding:12px}.ops-head h2{font-size:16px}#ops-metrics,#ops-metrics:has(.ops-number:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}#ops-scope{border:0;padding:0}.ops-head .range{width:100%}.ops-head .range summary{width:100%}.ops .range .dropdown{width:min(100%,280px)}.ops-number h3{font-size:13px}.ops-number h3 svg{display:none}.ops-number strong{font-size:20px}.ops-number{padding:10px}.ops-box{padding:12px 10px}.ops-context{font-size:12px}.ops .ops-heading{gap:8px}.ops-switch button,#ops-kind button{padding-inline:8px;font-size:12px}#ops-tabs{gap:0 12px}#ops-tabs button{font-size:13px;height:36px}#ops-split{gap:10px;min-height:175px}.ops-legend dd{font-size:15px}.ops-legend dt,.ops-legend dd span{font-size:12px}#ops-chart{height:184px}.ops-paging{gap:6px}.ops-number p{overflow-wrap:anywhere}}
+@media(max-width:700px){.ops{padding:12px}.ops-head h2{font-size:16px}#ops-metrics,#ops-metrics:has(.ops-number:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}#ops-scope{border:0;padding:0}.ops-head .range{width:100%}.ops-head .range summary{width:100%}.ops .range .dropdown{width:min(100%,280px)}.ops-number h3{font-size:13px}.ops-number h3 svg{display:none}.ops-number strong{font-size:20px}.ops-number{padding:10px}.ops-box{padding:12px 10px}.ops-context{font-size:12px}.ops .ops-heading{gap:8px}.ops-switch button{padding-inline:8px;font-size:12px}#ops-tabs{gap:0 12px}#ops-tabs button{font-size:13px;height:36px}#ops-split{gap:10px;min-height:175px}.ops-legend dd{font-size:15px}.ops-legend dt,.ops-legend dd span{font-size:12px}#ops-chart{height:184px}.ops-paging{gap:6px}.ops-number p{overflow-wrap:anywhere}}
 @media(max-width:370px){#ops-split{flex-direction:column;padding-top:8px}.ops-legend{width:90%}.ops .range label{flex-wrap:wrap}}
 .ops.is-connector .ops-graphs{grid-template-columns:minmax(0,1fr)}
 .ops.is-connector .ops-number{padding:16px 20px;background:linear-gradient(108deg,#f3f8ff,#fbfdff)}
@@ -166,7 +166,6 @@ body:has(#objects[open]){overflow:hidden}
 .ops:not(.is-connector) .ops-visual svg[role=img]{position:absolute;inset:0;display:block}
 .ops-detail-head{border-bottom:1px solid var(--ops-line);padding-bottom:0}
 .ops-detail #ops-tabs{border:0}#ops-tabs button{white-space:nowrap}
-.ops-detail #ops-kind{margin-top:12px}
 #ops-usage{overflow-x:auto;margin-top:16px}
 #ops-usage table{width:100%;border-collapse:collapse;font-size:13px;text-align:right;white-space:nowrap;color:#39475b}
 #ops-usage :is(th,td){padding:13px 14px;border-bottom:1px solid #edf0f4;font-weight:400}
@@ -192,6 +191,35 @@ body:has(#objects[open]){overflow:hidden}
 @media(max-width:1190px){.ops:not(.is-connector) .ops-graphs{grid-template-columns:minmax(0,1fr)}#ops-split{flex-direction:row;min-height:160px}.ops-ring{width:144px}.ops-legend{max-width:320px}.ops #ops-split-period{width:auto;gap:12px}#ops-split-period .range{width:224px}}
 @media(max-width:760px){.ops:not(.is-connector) .ops-box{padding:12px}.ops #ops-split-period,#ops-split-period .range{width:100%}.ops #ops-split-period{row-gap:8px}#ops-split{flex-direction:column}.ops-legend dd{gap:6px}.ops-local .range input{min-width:0;max-width:65%}}
 
+#ops-role{border:1px solid #dfe7f5;gap:3px;background:#f3f6fb}
+#ops-role button{padding:1px 20px;font-size:14px}
+#ops-role button[aria-pressed=true]{background:var(--ops-blue);color:white}
+.ops.is-user .ops-ring-inner strong{font-size:clamp(18px,6cqw,24px);color:var(--ops-blue)}
+.ops.is-user .ops-ring-inner small{color:var(--ops-muted);margin-top:3px}
+.ops.is-user .ops-legend dd span{min-width:58px}
+.ops.is-user .ops-card{gap:3px;height:auto;min-height:50px}
+.ops.is-user #ops-cards{grid-template-rows:repeat(4,1fr);gap:12px}
+.ops.is-user #ops-details{margin-top:14px}
+.ops.is-user .ops-detail{margin:0}
+.ops.is-user .ops-detail-head{border:0;padding:0;min-height:32px}
+#ops-user-rank-title{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+#ops-user-usage{display:flex;flex-direction:column}
+#ops-pie{flex:1;display:flex;align-items:center;justify-content:space-evenly;gap:14px;padding-top:16px}
+#ops-pie svg{width:clamp(142px,44cqw,174px);flex:none;aspect-ratio:1}
+#ops-pie path:hover{opacity:.8}
+#ops-pie .ops-legend{max-width:360px;gap:7px}
+#ops-pie .ops-legend dd{font-size:14px}
+#ops-pie .ops-pie-total{border-bottom:1px solid var(--ops-line);padding-bottom:6px}
+#ops-pie .ops-pie-total dd{color:var(--ops-blue);font-size:16px}
+@container (max-width:675px){
+  .ops.is-user #ops-cards{gap:7px}
+  .ops.is-user .ops-card{min-height:44px}
+  #ops-pie{flex-direction:column}
+  #ops-usage-period{width:100%;justify-content:space-between;row-gap:6px}
+  #ops-usage-period .range,#ops-usage-period summary{width:100%}
+}
+@container (max-width:810px){.ops.is-user .ops-card{font-size:12px;padding-inline:8px}.ops.is-user .ops-card strong{font-size:16px}}
+@media(max-width:760px){.ops.is-user #ops-caption{order:1;flex-basis:100%}}
 #ops-tooltip{position:fixed;z-index:50;width:min(292px,calc(100vw - 24px));padding:11px 14px;border-radius:6px;color:#fff;background:#24344e;box-shadow:0 5px 16px #11294726;font-size:13px;line-height:1.65;text-align:left}
 #ops-tooltip b{display:block;font-weight:600;margin-bottom:3px}#ops-tooltip p{color:#edf3fc}
 #ops-tooltip::after{content:'';position:absolute;left:var(--arrow);top:100%;border:6px solid transparent;border-top-color:#24344e;transform:translateX(-50%)}
@@ -246,6 +274,10 @@ body:has(#objects[open]){overflow:hidden}
         <div class="filters" id="ops-period" role="group" aria-label="产品运营统计周期"></div>
       </header>
       <div class="ops-context">
+        <div id="ops-role" class="ops-switch" role="group" aria-label="用户统计角色" hidden>
+          <button type="button" data-role="supplier">供数方</button>
+          <button type="button" data-role="buyer">用数方</button>
+        </div>
         <span id="ops-caption"></span><button id="ops-help" aria-expanded="false" aria-controls="ops-notes">统计口径</button>
       </div>
       <div id="ops-notes" hidden></div>
@@ -266,12 +298,13 @@ body:has(#objects[open]){overflow:hidden}
           <div id="ops-split"></div>
         </section>
       </div>
+      <div id="ops-details">
       <section class="ops-detail ops-box" aria-label="产品运营明细">
         <div class="ops-detail-head">
+          <h3 id="ops-user-rank-title" hidden></h3>
           <div id="ops-tabs" role="group" aria-label="统计明细分类"></div>
           <div class="filters ops-local" id="ops-rank-period" role="group" aria-label="排行统计周期"></div>
         </div>
-        <div id="ops-kind" role="group" aria-label="产品类型筛选"></div>
         <div id="ops-usage" role="region" aria-label="分类使用量明细" tabindex="0" hidden>
           <table aria-label="分类使用量"><thead></thead><tbody></tbody></table>
         </div>
@@ -288,6 +321,14 @@ body:has(#objects[open]){overflow:hidden}
           </div>
         </div>
       </section>
+      <section class="ops-box" id="ops-user-usage" aria-labelledby="ops-usage-title" hidden>
+        <div class="ops-heading">
+          <h3 id="ops-usage-title"></h3>
+          <div class="filters ops-local" id="ops-usage-period" role="group" aria-label="分类使用量统计周期"></div>
+        </div>
+        <div id="ops-pie"></div>
+      </section>
+      </div>
     </section>
   </main>
 </div>
@@ -708,7 +749,8 @@ function createProductOperations(){
     listed:['已上架产品总数','个','cube','统计期末仍在架的产品，包含期初以前上架的产品。趋势取每日或每月末的在架数量。'],
     orders:['新增订单数','笔','order','按订单创建时间统计，每个订单号只计一笔，包含已生效、待生效和已取消的订单。'],
     purchased:['购买产品总数','个','case','按购买方和产品标识组合去重，同一买家重复购买同一产品只计一个。'],
-    related:['关联订购产品数','个','case','对当前用户参与的有效订购按产品标识去重。'],
+    newlyListed:['新增上架产品数','个','cube','按首次上架时间统计本期新上架的产品，同一产品只计一次。'],
+    related:['订购产品数','个','case','按所选周期内有效订购涉及的产品标识去重，重复订购同一产品只计一个。'],
     purchases:['购买产品总次数','次','contract','只统计有效订购，重复订购分别计次，待生效和已取消的订单不计入。'],
     shipments:['交付总次数','次','layers','按成功交付时间统计。同一订单多次成功交付分别计次，同一交付记录重复上报只计一次。'],
     active:['有调用的产品数','个','grid','按有调用记录的产品标识去重，包含仅有失败调用的产品。'],
@@ -720,12 +762,36 @@ function createProductOperations(){
     return `<button type="button" class="ops-rule" data-rule="${label}" aria-label="${label}统计规则" data-description="${description}"></button>`;
   }
   $('#ops-trend-title').insertAdjacentHTML('beforeend',ruleButton('产品使用趋势'));
-  $('#ops-split-title').insertAdjacentHTML('beforeend',ruleButton('产品交付占比'));
   const newPeriod=()=>({days:30,first:end-29*day,last:end});
-  const periods=Object.fromEntries(['connector','trend','split',...Object.keys(views)].map(key=>[key,newPeriod()]));
+  const periods=Object.fromEntries(['connector','trend','split','userUsage',...Object.keys(views)].map(key=>[key,newPeriod()]));
   const monthly=range=>range.days===365||range.last-range.first>180*day;
-  let object,connector,user,scope,trend='calls',connectorTrend='calls',view='zones',kind='全部',page=1;
+  let object,connector,user,scope,trend='calls',connectorTrend='calls',view='zones',page=1;
   const rankMetrics={},selected={};
+  // 同一用户可以同时提供和订购产品。用户视角只按当前角色取数，其他对象的口径不变。
+  const userRoles={
+    supplier:{
+      name:'供数方',caption:'统计该用户在各专区上架的产品及其被订购、被调用情况。',
+      labels:{newlyListed:'新增上架产品数',related:'被订购产品数',purchases:'产品被订购总次数',calls:'产品被调用总次数'},
+      split:'在架产品被订购占比',base:'已上架产品数',parts:['本期被订购','本期未被订购'],
+      splitRule:'本期被有效订购的产品数 ÷ 期末在架产品数。每个产品只计一次，多人订购同一产品不重复计数。',
+      baseRule:'统计该用户截至所选期末仍在架的产品，包含此前上架的产品。'
+    },
+    buyer:{
+      name:'用数方',caption:'统计该用户在各专区新增的订单、订购的产品及其调用情况。',
+      labels:{orders:'新增订单数',related:'订购产品数',purchases:'产品订购总次数',calls:'产品调用总次数'},
+      split:'已购产品调用占比',base:'已购产品数',parts:['本期已调用','本期未调用'],
+      splitRule:'本期调用过的已购产品数 ÷ 截至期末累计有效订购的产品数。包含此前购买、本期调用的产品，按产品标识去重。',
+      baseRule:'截至所选期末，该用户有效订购过的产品数。按产品标识去重，包含此前订购的产品。'
+    }
+  };
+  let userRole;
+  const supplying=()=>userRole===userRoles.supplier;
+  function metricRule(key){
+    if(!user)return metrics[key][3];
+    if(key==='shipments')return supplying()?'该用户提供的产品每成功交付一次计一次，按交付时间统计。':'该用户订购的产品每成功接收一次计一次，按交付成功时间统计。';
+    const scope=supplying()?'仅统计该用户提供的产品。':'仅统计该用户作为用数方的业务。';
+    return scope+metrics[key][3];
+  }
   const tip=document.createElement('div');
   tip.id='ops-tooltip';tip.setAttribute('role','tooltip');tip.hidden=true;
   tip.innerHTML='<b></b><p></p>';document.body.append(tip);
@@ -737,12 +803,12 @@ function createProductOperations(){
   function showRule(button){
     hideRule();
     const label=button.dataset.rule;
-    const scope=button.closest('.ops-detail')?views[view]:connector?'当前连接器':user?'当前用户':object===platform?'各数据专区汇总':'当前专区';
+    const scope=user?userRole.name:button.closest('.ops-detail')?views[view]:connector?'当前连接器':object===platform?'各数据专区汇总':'当前专区';
     let text=button.dataset.description||rules[label];
     if(label==='产品使用趋势'){
       const metric=connector?connectorTrend:trend;
       const range=periods[connector?'connector':'trend'];
-      text=`按${monthly(range)?'月':'日'}${connector?'汇总':'展示'}${metricLabel(metric)}。${metrics[metric][3]}`;
+      text=`按${monthly(range)?'月':'日'}${connector?'汇总':'展示'}${metricLabel(metric)}。${metricRule(metric)}`;
     }
     else if(connector)text+='仅计当前连接器上报的记录。';
     tip.querySelector('b').textContent=`${label} · ${scope}`;
@@ -775,15 +841,17 @@ function createProductOperations(){
   function updateScope(){
     connector=object.type==='接入连接器';user=['个人','法人'].includes(object.type);
     if(connector){scope=connectorReports.get(object.id);return}
-    const includes=row=>user ? row.buyer===object||row.product.supplier===object : object===platform||row.product.zone===object;
+    const includes=row=>user ? (supplying()?row.product.supplier===object:row.buyer===object)
+      : object===platform||row.product.zone===object;
+    const provided=catalog.filter(p=>user?supplying()&&p.supplier===object:object===platform||p.zone===object);
     const created=orders.filter(includes);
-    scope={listed:user?[]:catalog.filter(p=>object===platform||p.zone===object).map(product=>({product,time:product.listed})),
+    scope={listed:provided.map(product=>({product,time:product.listed})),
       orders:created,purchases:created.filter(row=>row.state==='已生效'),shipments:shipments.filter(includes),calls:calls.filter(includes)};
   }
-  function metricLabel(key){return key==='purchases'&&user?'有效订购次数':metrics[key][0]}
+  function metricLabel(key){return user?userRole.labels[key]:metrics[key][0]}
   const distinct=key=>['purchased','related','active'].includes(key);
   function records(key,range){
-    const source={purchased:'purchases',related:'purchases',active:'calls'}[key]||key;
+    const source={newlyListed:'listed',purchased:'purchases',related:'purchases',active:'calls'}[key]||key;
     return (connector?scope:scope[source]).filter(r=>r.time<=range.last&&(key==='listed'||r.time>=range.first));
   }
   function measure(rows,key){
@@ -804,7 +872,7 @@ function createProductOperations(){
     return {labels:[...bins.keys()],values:[...bins.values()].map(batch=>key==='listed'?(stock+=batch.length):measure(batch,key))};
   }
   function metricInfo(label,key,rank=false){
-    const desc=(rank?'按所选指标从高到低排名。':'')+metrics[key][3]+(distinct(key)?'合计按整个周期去重，趋势按日或月分别去重。':'');
+    const desc=(rank?'按所选指标从高到低排名。':'')+metricRule(key)+(distinct(key)?'合计按整个周期去重，趋势按日或月分别去重。':'');
     return ruleButton(label,desc);
   }
   function renderConnectorCards(rows){
@@ -817,6 +885,15 @@ function createProductOperations(){
     const title=object===platform?`查看全部 · ${zones.length} 个数据专区`:object.type==='个人'?`${object.name} · ${object.id}`:object.name;
     $('#ops-scope').innerHTML=`${icon(typeIcons[object.type])}<span>${title}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 9H3l5-5M3 15h18l-5 5"/></svg>`;
     root.classList.toggle('is-connector',connector);
+    root.classList.toggle('is-user',user);
+    $('#ops-role').hidden=!user;
+    $('#ops-details').classList.toggle('ops-graphs',user);
+    $('#ops-user-rank-title').hidden=$('#ops-user-usage').hidden=!user;
+    $('#ops-tabs').hidden=user;
+    const splitTitle=user?userRole.split:'产品交付占比';
+    $('#ops-split-title').innerHTML=splitTitle+ruleButton(splitTitle,user?userRole.splitRule:'');
+    $('#ops-split-period').setAttribute('aria-label',splitTitle+'统计周期');
+    $('#ops-split-period summary').setAttribute('aria-label','自定义'+splitTitle+'统计周期');
     for(const el of root.querySelectorAll('#ops-period,#ops-metrics,#ops-trends'))el.hidden=!connector;
     for(const el of root.querySelectorAll('#ops-cards,#ops-chart-meta,#ops-trend-period,.ops-detail,.ops-box:has(#ops-split)'))el.hidden=connector;
     if(connector){
@@ -831,9 +908,18 @@ function createProductOperations(){
       renderConnectorCards(scope.filter(row=>row.time>=first&&row.time<=last));
       return;
     }
-    $('#ops-caption').textContent=object===platform?'汇总各数据专区的产品运营数据，接入连接器独立上报的数据另行统计。':user?'仅统计该用户在各数据专区作为供数方或需数方参与的业务。':'仅统计本专区产品的上架、订购、交付和调用。';
-    $('#ops-notes').innerHTML=`<p><b>统计范围：</b>各模块独立选择周期，按北京时间统计。${user?'同一笔业务只计一次。分类使用量中的已上架产品包括该用户提供或有效订购的在架产品。':'已上架产品数取期末在架数量。供数方和需数方按企业排名，个人购买计入整体统计。'}</p>
-      <p><b>订单与订购：</b>新增订单含待生效和已取消订单。有效订购按明细计次，重复购买分别计次。${user?'关联订购产品数按产品标识去重。':'购买产品总数按购买方和产品标识组合去重。'}</p>
+    if(user){
+      for(const b of $('#ops-role').children)b.setAttribute('aria-pressed',userRoles[b.dataset.role]===userRole);
+      $('#ops-caption').textContent=userRole.caption;
+      $('#ops-notes').innerHTML=`<p><b>${userRole.name}：</b>${userRole.caption}趋势、占比、排行和分类使用量均按当前角色统计，各自使用所选时间范围。</p>
+        <p><b>${supplying()?'上架与被订购':'订单与订购'}：</b>${supplying()?metrics.newlyListed[3]:metrics.orders[3]}有效订购按产品去重统计产品数，重复订购分别计次。待生效及已取消订单不计入订购。</p>
+        <p><b>${userRole.split}：</b>${userRole.splitRule}</p>
+        <p><b>趋势与明细：</b>按业务发生时间统计，历史订单本期发生的调用也计入。近一年按月展示，去重指标的周期合计与各时间点分别去重。</p>`;
+      return;
+    }
+    $('#ops-caption').textContent=object===platform?'汇总各数据专区的产品运营数据，接入连接器独立上报的数据另行统计。':'仅统计本专区产品的上架、订购、交付和调用。';
+    $('#ops-notes').innerHTML=`<p><b>统计范围：</b>各模块独立选择周期，按北京时间统计。已上架产品数取期末在架数量。供数方和需数方按企业排名，个人购买计入整体统计。</p>
+      <p><b>订单与订购：</b>新增订单含待生效和已取消订单。有效订购按明细计次，重复购买分别计次。购买产品总数按购买方和产品标识组合去重。</p>
       <p><b>交付与调用：</b>按成功交付记录计次，连接器传输与空间传输互斥。调用含成功与失败的记录，历史订单在本期发生的交付和调用也计入本期。</p>
       <p><b>趋势与排行：</b>选择指标后按该指标降序排名。近一年按月统计，其他预设周期按日统计。去重指标按整个周期计算合计，每个时间点单独去重。</p>`;
   }
@@ -844,7 +930,7 @@ function createProductOperations(){
       drawTrend($('#ops-chart'),rows,connectorTrend,periods.connector,trends[connectorTrend]);
       return;
     }
-    const keys=user?['orders','related','purchases','shipments','active','calls']:['listed','orders','purchased','purchases','shipments','calls'];
+    const keys=user?Object.keys(userRole.labels):['listed','orders','purchased','purchases','shipments','calls'];
     if(!keys.includes(trend))trend='calls';
     const range=periods.trend;
     const cards=keys.map(k=>{
@@ -858,13 +944,29 @@ function createProductOperations(){
     const range=periods.trend;
     drawTrend($('#ops-chart'),records(trend,range),trend,range,metricLabel(trend));
   }
+  // 占比与分类表共用期末产品集合。用数方包含历史订购，避免漏计本期仍在调用的产品。
+  function productBase(range){
+    const rows=user&&!supplying()?scope.purchases.filter(r=>r.time<=range.last):records('listed',range);
+    return new Set(rows.map(r=>r.product));
+  }
   function renderSplit(){
+    if(user){
+      const range=periods.split,base=productBase(range);
+      const used=counted(records(supplying()?'purchases':'calls',range).filter(r=>base.has(r.product)));
+      const splits=[[userRole.parts[0],used],[userRole.parts[1],base.size-used]];
+      const center=`<span>${userRole.base}</span><strong>${format(base.size)}</strong><small>${supplying()?'期末在架':'截至期末'}</small>`;
+      renderRing(splits,base.size,center,'个',['#367ef2','#c6d9f6']);
+      return;
+    }
     const delivered=records('shipments',periods.split);
     const all=delivered.length,viaConnector=delivered.filter(o=>o.viaConnector).length;
     const splits=[['连接器交付传输',viaConnector],['空间交付传输',all-viaConnector]];
-    const colors=['#367ef2','#28bca3'];let angle=0;
+    renderRing(splits,all,`<span>交付总次数</span><strong>${format(all)}</strong>`,'次',['#367ef2','#28bca3']);
+  }
+  function renderRing(splits,all,center,unit,colors){
+    let angle=0;
     const stops=splits.map(([,n],i)=>{const start=angle;angle+=all?n/all*100:0;return `${colors[i]} ${start}% ${angle}%`});
-    $('#ops-split').innerHTML=`<div class="ops-ring" style="background:${all?`conic-gradient(${stops.join(',')})`:'#eef2f7'}"><div class="ops-ring-inner"><span>交付总次数</span><strong>${format(all)}</strong></div></div><dl class="ops-legend">${splits.map(([label,n],i)=>`<div><dt><i style="background:${colors[i]}"></i>${label}</dt><dd>${format(n)} 次<span>${percent(n,all)}</span></dd></div>`).join('')}</dl>`;
+    $('#ops-split').innerHTML=`<div class="ops-ring" style="background:${all?`conic-gradient(${stops.join(',')})`:'#eef2f7'}"><div class="ops-ring-inner">${center}</div></div><dl class="ops-legend">${splits.map(([label,n],i)=>`<div><dt><i style="background:${colors[i]}"></i>${label}</dt><dd>${format(n)} ${unit}<span>${percent(n,all)}</span></dd></div>`).join('')}</dl>`;
   }
   const charts=new Map();
   function drawTrend(plot,rows,key,range,label,name=''){
@@ -923,7 +1025,7 @@ function createProductOperations(){
   function rankOptions(){
     switch(view){
       case 'zones':return {calls:'调用次数',orders:'新增订单数',shipments:'交付次数',listed:'已上架产品数'};
-      case 'products':return {calls:'调用次数'};
+      case 'products':return {calls:user&&supplying()?'被调用次数':'调用次数'};
       case 'supply':return {listed:'已上架产品数',purchases:'被订购次数',calls:'被调用次数'};
       case 'demand':return {purchased:'订购产品数',purchases:'订购次数',calls:'调用次数'};
     }
@@ -932,7 +1034,7 @@ function createProductOperations(){
     const {product,buyer}=row;
     switch(view){
       case 'zones':return product.zone;
-      case 'products':return kind==='全部'||kind===product.kind?product:null;
+      case 'products':return product;
       case 'supply':return product.supplier;
       case 'demand':return buyer.type==='法人'?buyer:null;
     }
@@ -944,18 +1046,41 @@ function createProductOperations(){
     if(type==='数据报告')return `<span>${format(total-sum(rows,'failed'))} 份</span> · <span>${size}</span>`;
     return `${format(total)} 次`;
   }
+  // 分类占比按全部调用记录计算，不受排行截取和分页影响。
+  function renderUserUsage(){
+    const rows=records('calls',periods.userUsage),total=sum(rows,'count');
+    const label=supplying()?'被调用次数':'调用次数';
+    const colors=['#347df1','#1cb6a0','#f5af41','#8873e8','#79bbed'];
+    $('#ops-usage-title').innerHTML='分类使用量'+ruleButton('分类使用量',`各产品类型的${label}占本期全部产品${label}的比例，包含全部产品，不限于排行前 20 名。`+metricRule('calls'));
+    let start=0;
+    const slices=[],legend=[];
+    const point=angle=>`${100+99*Math.sin(angle)} ${100-99*Math.cos(angle)}`;
+    kinds.forEach((type,i)=>{
+      const count=sum(rows.filter(r=>r.product.kind===type),'count'),share=percent(count,total);
+      const color=colors[i];
+      if(count){
+        const end=start+2*Math.PI*count/total;
+        const title=`<title>${type}：${format(count)} 次（${share}）</title>`;
+        slices.push(count===total?`<circle cx="100" cy="100" r="99" fill="${color}">${title}</circle>`:
+          `<path d="M100 100 L${point(start)} A99 99 0 ${count>total/2?1:0} 1 ${point(end)} Z" fill="${color}">${title}</path>`);
+        start=end;
+      }
+      legend.push(`<div><dt><i style="background:${color}"></i>${type}</dt><dd>${format(count)} 次<span>${share}</span></dd></div>`);
+    });
+    $('#ops-pie').innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="各类型${label}占比，合计 ${format(total)} 次" stroke="white" stroke-width="1.5">
+      ${total?slices.join(''):'<circle cx="100" cy="100" r="99" fill="#f2f5fa"/><text x="100" y="105" text-anchor="middle" stroke="none" fill="#738095">本期暂无调用</text>'}</svg>
+      <dl class="ops-legend"><div class="ops-pie-total"><dt>${metricLabel('calls')}</dt><dd>${format(total)} 次</dd></div>${legend.join('')}</dl>`;
+  }
   function renderUsage(){
     const range=periods.usage, purchases=records('purchases',range),calls=records('calls',range);
-    // 在架产品是期末存量，用户此前已订购的在架产品也应计入，重复订购不重复计数。
-    const listed=user?new Set(catalog.filter(p=>p.supplier===object&&p.listed<=range.last))
-      :new Set(records('listed',range).map(r=>r.product));
-    if(user)for(const r of scope.purchases){
-      if(r.time<=range.last&&r.product.listed<=range.last)listed.add(r.product);
-    }
+    const listed=productBase(range);
+    const base=user?userRole.base:'已上架产品数';
     const columns=[['序号'],['产品类型'],
-      ['已上架产品数',user?'截至所选期末，该用户提供或有效订购且仍在架的产品，按产品标识去重。':'截至所选期末，当前范围内该类型仍在架的产品数，按产品标识去重。'],
-      ['占比','该类型已上架产品数 ÷ 当前范围全部类型已上架产品数 × 100%。没有在架产品时显示“—”。'],
-      ['有调用的产品数',metrics.active[3]],['订购次数',metrics.purchases[3]],['调用总次数',metrics.calls[3]],
+      [base,user?userRole.baseRule:'截至所选期末，当前范围内该类型仍在架的产品数，按产品标识去重。'],
+      ['占比',`该类型${base} ÷ 当前范围全部类型${base} × 100%。没有${user&&!supplying()?'已购':'在架'}产品时显示“—”。`],
+      [user?metricLabel('active'):'有调用的产品数',metricRule('active')],
+      [user&&supplying()?'被订购次数':'订购次数',metricRule('purchases')],
+      [user&&supplying()?'被调用总次数':'调用总次数',metricRule('calls')],
       ['使用量','数据集统计传输条数和数据量，API产品统计流量，数据报告统计份数和大小，数据应用及其他统计调用次数。']];
     $('#ops-usage thead').innerHTML='<tr>'+columns.map(([label,rule])=>
       `<th scope="col">${label}${rule?ruleButton(label,rule):''}</th>`).join('')+'</tr>';
@@ -968,10 +1093,8 @@ function createProductOperations(){
     }).join('');
   }
   function renderDetails(){
-    const tabs=user?['products','usage']:Object.keys(views).filter(v=>v!=='zones'||object===platform);
+    const tabs=user?[]:Object.keys(views).filter(v=>v!=='zones'||object===platform);
     $('#ops-tabs').innerHTML=tabs.map(v=>`<button data-view="${v}" aria-pressed="${v===view}">${views[v]}</button>`).join('');
-    $('#ops-kind').hidden=view!=='products';
-    $('#ops-kind').innerHTML=['全部',...kinds].map(k=>`<button data-kind="${k}" aria-pressed="${k===kind}">${k}</button>`).join('');
     $('#ops-usage').hidden=view!=='usage';
     root.querySelector('.ops-comparison').hidden=view==='usage';
     if(view==='usage')renderUsage();
@@ -993,7 +1116,7 @@ function createProductOperations(){
     // 先按当前指标聚合再取前 N 名，排行和曲线共享该行的原始记录。
     ranking=Array.from(grouped,([item,rows])=>{
       const {id,name}=item;
-      const detail=view==='products'?`${item.kind} · ${item.supplier.name}`:'';
+      const detail=view==='products'?`${item.kind} · ${user&&supplying()?item.zone.name:item.supplier.name}`:'';
       return {id,name,detail,rows,value:measure(rows,key)};
     }).sort((a,b)=>b.value-a.value||a.id.localeCompare(b.id,'zh-CN')).slice(0,limit);
     const ix=ranking.findIndex(r=>r.id===selected[view]);
@@ -1002,7 +1125,11 @@ function createProductOperations(){
     const toggle=$('#ops-rank-trends');
     toggle.hidden=Object.keys(options).length<2;
     toggle.innerHTML=Object.entries(options).map(([k,title])=>`<button data-rank="${k}" aria-pressed="${key===k}">${title}</button>`).join('');
-    $('#ops-sort').textContent=listNames[view]+(view==='zones'?'排行':`排行 TOP ${limit}`);
+    if(user){
+      const title=`${supplying()?'产品被调用':'已购产品调用'}排行 TOP ${limit}`;
+      $('#ops-user-rank-title').innerHTML=title+ruleButton(title,`按所选周期内全部产品的${label}从高到低排列，最多展示 ${limit} 个产品。`+metricRule(key));
+      $('#ops-sort').textContent='产品名称';
+    }else $('#ops-sort').textContent=listNames[view]+(view==='zones'?'排行':`排行 TOP ${limit}`);
     $('#ops-rank-unit').innerHTML=`${label}（${metrics[key][1]}）${metricInfo(label,key,true)}`;
     renderPage();
   }
@@ -1057,9 +1184,18 @@ function createProductOperations(){
   bindRange('#ops-period',()=> 'connector',()=>{renderSummary();renderTrend()});
   bindRange('#ops-trend-period',()=> 'trend',renderTrend);
   bindRange('#ops-split-period',()=> 'split',renderSplit);
+  bindRange('#ops-usage-period',()=> 'userUsage',renderUserUsage);
   const syncRankRange=bindRange('#ops-rank-period',()=>view,renderDetails);
   $('#ops-scope').onclick=()=>$('.object-switch').click();
   $('#ops-help').onclick=e=>{const notes=$('#ops-notes');notes.hidden=!notes.hidden;e.currentTarget.setAttribute('aria-expanded',!notes.hidden)};
+  $('#ops-role').onclick=e=>{
+    const next=userRoles[e.target.dataset.role];
+    if(!user||!next||next===userRole)return;
+    userRole=next;
+    if(trend==='newlyListed'||trend==='orders')trend=supplying()?'newlyListed':'orders';
+    selected.products=null;
+    refreshOperations();
+  };
   $('#ops-trends').onclick=e=>{if(e.target.dataset.trend){connectorTrend=e.target.dataset.trend;renderTrend()}};
   $('#ops-cards').onclick=e=>{
     const button=e.target.closest('[data-trend]');if(!button)return;
@@ -1068,7 +1204,6 @@ function createProductOperations(){
     drawSummaryChart();
   };
   $('#ops-tabs').onclick=e=>{if(e.target.dataset.view){view=e.target.dataset.view;syncRankRange();renderDetails()}};
-  $('#ops-kind').onclick=e=>{if(e.target.dataset.kind){kind=e.target.dataset.kind;selected.products=null;renderDetails()}};
   $('#ops-rank-trends').onclick=e=>{if(e.target.dataset.rank){rankMetrics[view]=e.target.dataset.rank;renderRanking()}};
   $('#ops-rows').onclick=e=>{
     const button=e.target.closest('[data-id]');if(!button)return;
@@ -1079,11 +1214,16 @@ function createProductOperations(){
   $('#ops-pages').onclick=e=>{if(e.target.dataset.to){page=Number(e.target.dataset.to);selected[view]=ranking[(page-1)*maxRows].id;renderPage()}};
   const observer=new ResizeObserver(entries=>entries.forEach(entry=>paint(entry.target)));
   root.querySelectorAll('.plot').forEach(plot=>observer.observe(plot));
-  return next=>{
-    object=next;kind='全部';view=object===platform?'zones':'products';
-    for(const key of Object.keys(views)){delete selected[key];delete rankMetrics[key]}
+  function refreshOperations(){
     hideRule();updateScope();renderSummary();renderTrend();
     if(!connector){renderSplit();syncRankRange();renderDetails()}
+    if(user)renderUserUsage();
+  }
+  return next=>{
+    object=next;view=object===platform?'zones':'products';
+    userRole=catalog.some(p=>p.supplier===object)?userRoles.supplier:userRoles.buyer;
+    for(const key of Object.keys(views)){delete selected[key];delete rankMetrics[key]}
+    refreshOperations();
   };
 }
 const renderProductOperations=createProductOperations();
