@@ -1,0 +1,43 @@
+/* 应用中心首页和数据产品审批共用侧栏，顶部留白与导航栏高度同步。 */
+:root { --sidebar:220px; --header:78px }
+.topbar { height:var(--header); position:sticky; top:0; z-index:5 }
+.layout { display:grid; grid-template-columns:var(--sidebar) minmax(0,1fr); min-height:calc(100vh - var(--header)) }
+.sidebar {
+  display:flex; flex-direction:column; align-self:start; position:sticky; top:var(--header);
+  min-width:0; color:#444; font:14px/1.45 "PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  height:calc(100dvh - var(--header)); background:#fff; border-right:1px solid #ededef;
+}
+.sidebar nav { overflow:auto; min-height:0; flex:1; scrollbar-width:thin }
+.nav-row { min-height:40px; display:flex; align-items:center; gap:10px; padding:0 16px; white-space:nowrap }
+.nav-row .icon { width:20px; height:20px; color:#858585 }
+.nav-row .chevron { width:14px; height:14px; margin-left:auto; color:#5e5e5e }
+.sidebar details[open] > summary .chevron { transform:rotate(180deg) }
+.nav-row[href]:hover,summary.nav-row:hover { background:#f4f6ff; color:var(--blue) }
+.nav-row[aria-current] { box-shadow:inset 4px 0 var(--blue); color:var(--blue); font-weight:600 }
+.nav-row[aria-current] .icon { color:var(--blue) }
+.nav-child { padding-left:46px }
+.nav-section { border-top:1px solid #f0f0f0 }
+.nav-heading { margin:0; padding:16px 16px 10px; font-size:12px; font-weight:400; color:#777 }
+.nav-end { border-bottom:1px solid #f0f0f0 }
+.sidebar-toggle { flex:none; text-align:left; height:44px; background:#f4f6f8; border:0; color:#858585; padding:0 16px }
+.layout.is-collapsed { --sidebar:58px }
+.is-collapsed .sidebar nav { visibility:hidden }
+.sidebar-toggle[aria-expanded="false"] .icon { transform:scaleX(-1) }
+
+@media(max-width:1160px) {
+  :root { --sidebar:185px }
+}
+@media(max-width:860px) {
+  :root { --sidebar:155px; --header:66px }
+}
+@media(max-width:700px) {
+  :root { --header:84px }
+}
+@media(max-width:620px) {
+  .layout,.layout.is-collapsed { grid-template-columns:minmax(0,1fr) }
+  .sidebar { position:relative; top:auto; height:auto; border:0; max-height:62vh; }
+  .sidebar:not(.mobile-expanded) nav { display:none }
+  .is-collapsed .sidebar nav { visibility:visible }
+  .sidebar-toggle { height:34px; background:#fff }
+  .sidebar nav { order:2; flex:0 1 auto }
+}

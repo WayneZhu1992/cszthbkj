@@ -110,9 +110,24 @@
       summary.focus();
     }
   });
-  const sidebarToggle = document.querySelector('.approval-nav-toggle');
-  sidebarToggle?.addEventListener('click',() => {
-    sidebarToggle.setAttribute('aria-expanded',String(sidebarToggle.getAttribute('aria-expanded') !== 'true'));
+
+  const mobileMenu = window.matchMedia('(max-width:620px)');
+  const sidebarToggle = document.querySelector('.sidebar-toggle');
+  const sidebar = navigation.closest('.sidebar');
+  const layout = sidebar.closest('.layout');
+  function updateSidebarToggle() {
+    const expanded = mobileMenu.matches
+      ? sidebar.classList.contains('mobile-expanded')
+      : !layout.classList.contains('is-collapsed');
+    sidebarToggle.setAttribute('aria-expanded',String(expanded));
+    sidebarToggle.setAttribute('aria-label',expanded ? '折叠菜单' : '展开菜单');
+  }
+  sidebarToggle.addEventListener('click',() => {
+    if (mobileMenu.matches) sidebar.classList.toggle('mobile-expanded');
+    else layout.classList.toggle('is-collapsed');
+    updateSidebarToggle();
   });
+  mobileMenu.addEventListener('change',updateSidebarToggle);
+  updateSidebarToggle();
   renderNavigation();
 })();

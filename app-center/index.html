@@ -7,7 +7,7 @@
 <style>
 :root {
   --blue:#4964ff; --ink:#282828; --muted:#777; --line:#eaeaea;
-  --green:#00be93; --orange:#ff9700; --red:#ff483a; --sidebar:220px; --header:78px;
+  --green:#00be93; --orange:#ff9700; --red:#ff483a;
 }
 * { box-sizing:border-box }
 body { margin:0; color:var(--ink); background:#f2f2f2; font:14px/1.45 "PingFang SC","Microsoft YaHei",Arial,sans-serif }
@@ -20,7 +20,7 @@ a { text-decoration:none; color:inherit }
 svg { display:inline-block; vertical-align:middle }
 .icon { width:18px; height:18px; flex:none }
 .topbar {
-  height:var(--header); position:sticky; top:0; z-index:5; display:flex; align-items:center;
+  display:flex; align-items:center;
   padding:0 42px; gap:8px; white-space:nowrap; color:white;
   background:linear-gradient(104deg,#4055d3 0%,#4058dc 12%,#91b3f8 51%,#f9f9fa 100%);
 }
@@ -51,27 +51,6 @@ summary::-webkit-details-marker { display:none }
 .avatar { width:42px; height:42px; border-radius:50% }
 .identity small { display:block; width:max-content; margin-top:4px; background:#cbd9ff; border:1px solid #a6b7fc; color:#3654ec; padding:1px 4px }
 .identity .icon { width:12px; height:12px; margin-left:3px; color:#7f8490 }
-.layout { display:grid; grid-template-columns:var(--sidebar) minmax(0,1fr); min-height:calc(100vh - var(--header)) }
-.sidebar {
-  display:flex; flex-direction:column; align-self:start; position:sticky; top:var(--header);
-  height:calc(100dvh - var(--header)); background:#fff; border-right:1px solid #ededef;
-}
-.sidebar nav { overflow:auto; min-height:0; flex:1; scrollbar-width:thin }
-.nav-row { min-height:40px; display:flex; align-items:center; gap:10px; padding:0 16px; color:#444; white-space:nowrap }
-.nav-row .icon { width:20px; height:20px; color:#858585 }
-.nav-row .chevron { width:14px; height:14px; margin-left:auto; color:#5e5e5e }
-details[open] > summary .chevron { transform:rotate(180deg) }
-.nav-row[href]:hover,.nav-row:is(summary):hover { background:#f4f6ff; color:var(--blue) }
-.nav-row[aria-current] { padding-left:12px; border-left:4px solid var(--blue); color:var(--blue); font-weight:600 }
-.nav-row[aria-current] .icon { color:var(--blue) }
-.nav-child { padding-left:46px }
-.nav-section { border-top:1px solid #f0f0f0 }
-.nav-heading { margin:0; padding:16px 16px 10px; font-size:12px; font-weight:400; color:#777 }
-.nav-end { border-bottom:1px solid #f0f0f0 }
-.sidebar-toggle { flex:none; text-align:left; height:44px; background:#f4f6f8; border:0; color:#858585; padding:0 16px }
-.layout.is-collapsed { --sidebar:58px }
-.is-collapsed .sidebar nav { visibility:hidden }
-.is-collapsed .sidebar-toggle { transform:scaleX(-1); text-align:right }
 main { min-width:0; position:relative; isolation:isolate; padding:16px 34px 20px 20px }
 main::before {
   content:""; position:absolute; z-index:-2; inset:0 0 auto; height:132px;
@@ -505,7 +484,6 @@ main::before {
   .topbar { padding-inline:26px }
 }
 @media(max-width:1160px) {
-  :root { --sidebar:185px }
   .company { display:none }
   .products { grid-template-columns:1fr 1fr }
   .product-overview { grid-column:1/-1 }
@@ -514,7 +492,6 @@ main::before {
   .axis-x { font-size:10px }
 }
 @media(max-width:860px) {
-  :root { --sidebar:155px; --header:66px }
   .topbar { padding-inline:14px }
   .brand { font-size:18px; gap:6px }
   .brand-divider,.space { display:none }
@@ -527,13 +504,6 @@ main::before {
   .product-data-grid { grid-template-columns:1fr }
 }
 @media(max-width:620px) {
-  :root { --header:58px }
-  .layout,.layout.is-collapsed { grid-template-columns:minmax(0,1fr) }
-  .sidebar { position:relative; top:auto; height:auto; border:0; max-height:62vh; }
-  .sidebar:not(.mobile-expanded) nav { display:none }
-  .is-collapsed .sidebar nav { visibility:visible }
-  .sidebar-toggle { height:34px; background:#fff }
-  .sidebar nav { order:2 }
   .header-button { min-width:48px; padding:0 9px }
   .role-select summary { min-width:0; padding:0 7px }
   .header-actions { gap:8px }
@@ -709,15 +679,15 @@ main::before {
 @media(max-width:980px) { .topbar .brand { font-size:18px } .topbar .account { margin-left:0 } }
 @media(max-width:900px) { .header-actions .account,.header-actions > .identity { display:none } .topbar .brand { font-size:17px } }
 @media(max-width:700px) {
-  .topbar { --header:84px; height:84px; display:flex; flex-wrap:wrap; gap:0; justify-content:center; padding:4px 6px 7px }
+  .topbar { display:flex; flex-wrap:wrap; gap:0; justify-content:center; padding:4px 6px 7px }
   .topbar .header-actions { flex-basis:100%; justify-content:center; gap:8px }
   .topbar .header-button,.topbar .role-select summary { padding:0 7px; min-width:0; font-size:12px; height:29px; display:flex; align-items:center }
   .topbar .role-select summary .icon { width:12px }
   .topbar .role-select { z-index:7 }
-  :root { --header:84px }
 }
 </style>
 <link rel="stylesheet" href="../demo-switch.css">
+<link rel="stylesheet" href="../app-sidebar.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -1271,7 +1241,7 @@ main::before {
     </div>
   </main>
 </div>
-<script src="../app-navigation.js"></script>
+<script src="../app-navigation.js?v=2"></script>
 <script>
 const dayMs = 86400000;
 const toMs = date => Date.parse(date + 'T00:00:00Z');
@@ -2748,23 +2718,6 @@ document.querySelectorAll('[data-range]').forEach(bar => {
     applyRange([start,end],null);
   });
 });
-const mobileMenu = window.matchMedia('(max-width:620px)');
-const sidebarToggle = document.querySelector('.sidebar-toggle');
-const sidebar = document.querySelector('.sidebar');
-function updateSidebarToggle() {
-  const expanded = mobileMenu.matches
-    ? sidebar.classList.contains('mobile-expanded')
-    : !get('layout').classList.contains('is-collapsed');
-  sidebarToggle.setAttribute('aria-expanded',String(expanded));
-  sidebarToggle.setAttribute('aria-label',expanded ? '折叠菜单' : '展开菜单');
-}
-sidebarToggle.addEventListener('click',() => {
-  if (mobileMenu.matches) sidebar.classList.toggle('mobile-expanded');
-  else get('layout').classList.toggle('is-collapsed');
-  updateSidebarToggle();
-});
-mobileMenu.addEventListener('change',updateSidebarToggle);
-updateSidebarToggle();
 document.addEventListener('click',event => {
   event.target.closest('[data-close-menu]')?.closest('details').removeAttribute('open');
   document.querySelectorAll('.range-picker[open],.account[open]').forEach(menu => {
